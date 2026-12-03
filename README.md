@@ -34,6 +34,13 @@ To take a question out of practice without deleting it, change its `"status"` fr
 
 To run it on your own computer: `python3 -m http.server` in this folder, then open http://localhost:8000. (Opening `index.html` straight from your files won't load the questions.)
 
-## License
+## Licensing
 
-[CC BY-NC-SA 4.0](LICENSE). Free to use and share with credit; not for sale. Source facts from OpenStax, © Rice University, CC BY-NC-SA 4.0.
+This project uses two licenses, one for the questions and one for the code.
+
+| Part | License | What it means |
+|---|---|---|
+| Questions (`questions.json`) and docs | [CC BY-NC-SA 4.0](LICENSE) | Free to use and share with credit. Not for sale. Adaptations must use the same license. |
+| App code (`index.html`, `config.js`, `tools/`, `supabase/`, workflows) | [AGPL-3.0-or-later](LICENSE-CODE) | Anyone can use, change and host the app, but if they run a changed version for others, they must share their code under the same license. |
+
+**Why the split:** the questions build on OpenStax textbooks (© Rice University, CC BY-NC-SA 4.0), so they keep that license and stay free. The code uses the AGPL so that any improved version someone hosts stays open for everyone to learn from and build on.
