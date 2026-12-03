@@ -1,0 +1,24 @@
+# Checks every pull request: questions.json must match the schema in tools/SCHEMA.md
+# and must hold only live questions with no private drafting notes.
+name: Check questions
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate question format
+        run: node tools/validate.mjs questions.json
+      - name: Public file has no drafts or author notes
+        run: |
+          node -e '
+          const q = require("./questions.json");
+          const bad = q.filter(x => x.authorNote !== undefined || x.status === "draft");
+          if (bad.length) { console.log("Remove before publishing:", bad.map(x => x.id).join(", ")); process.exit(1); }
+          console.log("OK: no drafts or author notes");'

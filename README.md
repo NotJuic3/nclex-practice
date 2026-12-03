@@ -1,1 +1,39 @@
-# nclex-practice
+# NCLEX Practice
+
+A free NCLEX-RN style practice tool for nursing students. 121 reviewed questions, each with a rationale for every answer choice, the priority framework it tests, and the textbook sources behind it.
+
+**Use it:** https://notjuic3.github.io/nclex-practice/ (live once GitHub Pages is turned on)
+
+## What it does
+
+- Filter by NCLEX client-needs category or topic, or practice a random mix
+- Serves questions you haven't seen first
+- Answers and rationales at the end of a set, like the real exam, or after each question if you prefer
+- Strengths and weak spots by category, a day streak, and "retry the ones I missed"
+- **Report this question** on every item, plus a **Send feedback** button. Both open a short Google Form. No sign-in, no contact info needed.
+
+Your progress is saved only in your own browser on your own device. Nothing about you is sent anywhere. Switching phones or clearing your browser data starts you over.
+
+## How the questions are made
+
+Questions are drafted with AI (Claude), checked by a separate AI review step against a written item-writing rubric, and reviewed by a nursing student. Facts are checked against the free [OpenStax](https://openstax.org) nursing textbooks, FDA drug labels (DailyMed), and the NCSBN 2026 NCLEX-RN test plan.
+
+**This is a study aid, not official NCLEX material.** It is not affiliated with NCSBN. Never use it for patient-care decisions. If you find an error, please report it with the button in the app.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The whole app: one page, no build step |
+| `questions.json` | The approved question bank (live questions only) |
+| `tools/SCHEMA.md` | The format every question follows |
+| `tools/validate.mjs` | Checks `questions.json` against that format: `node tools/validate.mjs questions.json` |
+| `.github/workflows/validate.yml` | Runs that check automatically on every pull request |
+
+To take a question out of practice without deleting it, change its `"status"` from `"live"` to `"pulled"`.
+
+To run it on your own computer: `python3 -m http.server` in this folder, then open http://localhost:8000. (Opening `index.html` straight from your files won't load the questions.)
+
+## License
+
+[CC BY-NC-SA 4.0](LICENSE). Free to use and share with credit; not for sale. Source facts from OpenStax, © Rice University, CC BY-NC-SA 4.0.

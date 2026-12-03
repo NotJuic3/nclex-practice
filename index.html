@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCLEX Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical and calm, a study tool used at 3 a.m. on a phone between calls.
+   IDEA: the patient chart. Each question is a chart sheet clipped under a coloured header band.
+   PICTURE: the working tool itself: the picker, then the question sheet, nothing drawn beside it.
+   COLOUR and TYPE: scrub teal header field, white sheets, coral only for wrong answers and reports. Atkinson Hyperlegible, made for low-vision reading.
+   LAYOUT: one column, 680px max, stacked; big tap targets; sticky action bar on the question. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef2f2,#0e1617);--sheet:light-dark(#ffffff,#162224);--ink:light-dark(#13252a,#e4eeee);--mute:light-dark(#53666b,#9db1b4);
+ --line:light-dark(#d5dfe0,#2a3a3d);--teal:#0d5c66;--teal2:light-dark(#0d5c66,#5fc2cc);--tealbg:light-dark(#e3f1f2,#123a3f);
+ --coral:light-dark(#c7401f,#ff8a6b);--coralbg:light-dark(#fbe9e4,#3d1e17);--band:#0d5c66;--bandink:#f2fbfb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+.band{background:var(--band);color:var(--bandink);padding:22px max(5vw,16px) 64px}
+.band .in{max-width:680px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+.sub{margin:0;opacity:.85}
+.wrap{max-width:680px;margin:-44px auto 0;padding:0 max(3vw,12px) 40px}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,28px);margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.stat b{display:block;font-size:clamp(26px,6vw,36px);line-height:1}
+.stat span{font-size:14px;opacity:.85}
+.grp{margin:14px 0 4px;font-size:14px;color:var(--mute);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;text-align:left}
+.chip[aria-pressed=true]{background:var(--tealbg);border-color:var(--teal2);color:var(--teal2);font-weight:700}
+.chip:disabled{opacity:.45;cursor:default}
+.chip small{opacity:.7;margin-left:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{min-height:48px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--teal2);background:transparent;color:var(--teal2);font-weight:700;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{border-color:var(--line);color:var(--ink);font-weight:400}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.tog{display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;margin-top:2px;accent-color:var(--teal)}
+select{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--sheet);font-size:16px}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;margin:8px 0}
+.meter .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--teal2)}
+.meter .bar i.low{background:var(--coral)}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;color:var(--mute);margin-bottom:12px}
+.prog{height:6px;background:var(--line);border-radius:3px;margin-bottom:16px;overflow:hidden}.prog i{display:block;height:100%;background:var(--teal2);transition:width .3s}
+.stem{font-size:19px;margin:0 0 18px}
+.sata{font-size:15px;font-weight:700;color:var(--teal2);margin:-8px 0 14px}
+.opt{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;width:100%;text-align:left;padding:12px 14px;margin:0 0 10px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;min-height:52px;align-items:start}
+.opt .k{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;border:1.5px solid var(--line);font-weight:700}
+.sata-q .opt .k{border-radius:6px}
+.opt[aria-pressed=true]{border-color:var(--teal2);background:var(--tealbg)}
+.opt[aria-pressed=true] .k{background:var(--teal2);border-color:var(--teal2);color:var(--sheet)}
+.opt.ok{border-color:var(--teal2);background:var(--tealbg)}
+.opt.bad{border-color:var(--coral);background:var(--coralbg)}
+.opt .why{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.opt .tag{font-size:13px;font-weight:700;display:block;margin-top:6px}
+.opt.ok .tag{color:var(--teal2)}.opt.bad .tag{color:var(--coral)}
+.opt:disabled{cursor:default;color:inherit}
+.verdict{font-size:20px;font-weight:700;margin:4px 0 14px}.verdict.ok{color:var(--teal2)}.verdict.bad{color:var(--coral)}
+.note{font-size:15px;padding:10px 14px;border-left:3px solid var(--teal2);background:var(--tealbg);border-radius:0 8px 8px 0;margin:10px 0}
+details{margin-top:12px;font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--teal2);font-weight:700}
+details ul{margin:4px 0;padding-left:20px}details li{margin-bottom:6px}details li em{color:var(--mute);font-style:normal;display:block}
+.meta{font-size:13px;color:var(--mute);margin-top:10px}
+.bar-act{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 max(12px,env(safe-area-inset-bottom))}
+.bar-act .btn{width:100%}
+.link{background:none;border:0;padding:8px 0;min-height:44px;color:var(--teal2);text-decoration:underline;cursor:pointer;font-size:15px}
+.link.flag{color:var(--coral)}
+.big{font-size:clamp(48px,14vw,80px);font-weight:700;line-height:1;color:var(--teal2)}
+.rev{border-top:1px solid var(--line);padding:10px 0}
+.rev>button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;align-items:flex-start}
+.mk{flex:none;font-weight:700;width:1.4em}.mk.ok{color:var(--teal2)}.mk.bad{color:var(--coral)}
+dialog{border:0;border-radius:14px;padding:22px;max-width:min(520px,92vw);background:var(--sheet);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+footer{max-width:680px;margin:0 auto;padding:0 max(3vw,12px) 40px;font-size:13px;color:var(--mute)}
+footer a{color:var(--teal2)}
+.empty{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band"><div class="in" id="head"><h1>NCLEX Practice</h1><p class="sub">Loading questions…</p></div></div>
+<main class="wrap" id="app"></main>
+<footer>
+<p><b>Study aid, not official NCLEX material.</b> Questions are drafted by AI (Claude) and reviewed by a nursing student against NCLEX standards and drug references. Not affiliated with NCSBN. Never use it for patient-care decisions. Report any error you find.</p>
+<p>Facts are checked against the OpenStax nursing textbooks, © Rice University, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> and free at <a href="https://openstax.org">openstax.org</a>, plus FDA drug labels (DailyMed) and the NCSBN 2026 NCLEX-RN test plan. All question wording is original. Free to use; not for sale.</p>
+<p>Your progress is saved in this browser on this device only. <button class="link" data-fb style="font-size:13px;min-height:0;padding:0">Send feedback</button></p>
+</footer>
+<dialog id="dlg"></dialog>
+<script>
+{
+// Question reports and general feedback go to this Google Form. The question ID is appended to the URL.
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd9Szv9ORJsaTfi1RydSATp33Us4bEbvgRxrXGbBIt360zd2w/viewform?usp=pp_url&entry.1035303072="; // question id is appended
+const PARENTS = {"Safe and Effective Care Environment":["Management of Care","Safety and Infection Prevention and Control"],
+ "Health Promotion and Maintenance":["Health Promotion and Maintenance"],"Psychosocial Integrity":["Psychosocial Integrity"],
+ "Physiological Integrity":["Basic Care and Comfort","Pharmacological and Parenteral Therapies","Reduction of Risk Potential","Physiological Adaptation"]};
+const $ = s => document.querySelector(s), app = $('#app'), head = $('#head'), dlg = $('#dlg');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => new Date().toLocaleDateString('en-CA');
+let ALL = [];
+let S = load(), sel = {cn:new Set(), tp:new Set()}, run = null;
+
+function load(){ try { return Object.assign({hist:{},days:[],count:10,instant:false}, JSON.parse(localStorage.getItem('nclexp1')||'{}')); } catch(e){ return {hist:{},days:[],count:10,instant:false}; } }
+function save(){ try { localStorage.setItem('nclexp1', JSON.stringify(S)); } catch(e){} }
+// To pull a question from practice, change its "status" to "pulled" in questions.json.
+const live = () => ALL.filter(q => q.status === 'live');
+function streak(){ const d = new Set(S.days); let n = 0, t = new Date(); if (!d.has(today())) t.setDate(t.getDate()-1);
+  while (d.has(t.toLocaleDateString('en-CA'))) { n++; t.setDate(t.getDate()-1); } return n; }
+function totals(){ let n=0,r=0; for (const h of Object.values(S.hist)) { n+=h.n; r+=h.r; } return {n,r}; }
+function byCat(){ const m = {}; for (const q of ALL) { const h = S.hist[q.id]; if (!h) continue; const c = m[q.clientNeeds] ||= {n:0,r:0}; c.n+=h.n; c.r+=h.r; } return m; }
+const pct = (r,n) => n ? Math.round(100*r/n) : 0;
+
+function header(title, sub, extra=''){ head.innerHTML = `<h1>${title}</h1><p class="sub">${sub}</p>${extra}`; }
+
+function home(){
+  run = null; const t = totals(), L = live(), st = streak(), cats = byCat();
+  header('NCLEX Practice', `${L.length} reviewed questions ready`,
+   `<div class="stats"><div class="stat"><b>${st}</b><span>day streak</span></div><div class="stat"><b>${t.n}</b><span>answered</span></div><div class="stat"><b>${t.n?pct(t.r,t.n)+'%':'–'}</b><span>correct</span></div></div>`);
+  const cnt = c => L.filter(q => q.clientNeeds === c).length;
+  const topics = [...new Set(L.flatMap(q => q.topics))].sort();
+  const missed = L.filter(q => S.hist[q.id] && S.hist[q.id].last === 0).length;
+  const weak = Object.entries(cats).sort((a,b) => a[1].r/a[1].n - b[1].r/b[1].n);
+  app.innerHTML = `
+  <section class="sheet"><h2>Pick what to practice</h2>
+   <p class="empty" style="margin:0;font-size:15px">Leave everything off for a random mix.</p>
+   ${Object.entries(PARENTS).map(([p,subs]) => `<div class="grp">${p}</div><div class="chips">${subs.map(c => `<button class="chip" data-cn="${esc(c)}" aria-pressed="${sel.cn.has(c)}" ${cnt(c)?'':'disabled'}>${esc(c)}<small>${cnt(c)}</small></button>`).join('')}</div>`).join('')}
+   <div class="grp">Topics</div><div class="chips">${topics.map(t => `<button class="chip" data-tp="${esc(t)}" aria-pressed="${sel.tp.has(t)}">${esc(t)}</button>`).join('')}</div>
+   <div class="row"><label for="cnt">Questions</label><select id="cnt">${[5,10,20,50].map(n => `<option ${S.count==n?'selected':''}>${n}</option>`).join('')}</select></div>
+   <label class="tog" style="margin-top:12px"><input type="checkbox" id="inst" ${S.instant?'checked':''}><span>Show the answer after each question<br><small class="empty">Off: answers and rationales at the end, like the real exam.</small></span></label>
+   <div class="row"><button class="btn pri" id="go">Start</button>${missed?`<button class="btn" id="miss">Retry ${missed} missed</button>`:''}</div>
+   <p id="poolmsg" class="empty" style="font-size:15px"></p>
+  </section>
+  <section class="sheet"><h2>Strengths and weak spots</h2>
+   ${weak.length ? weak.map(([c,v]) => meter(c, v.r, v.n)).join('') : '<p class="empty">Answer a few questions and your categories show up here, weakest first.</p>'}
+  </section>
+  <section class="sheet"><h2>Tell us what you think</h2><p style="margin:0 0 4px">Found a bug, a question that felt too easy or too hard, or an explanation that didn't land? No sign-in or contact info needed.</p><div class="row"><button class="btn" data-fb>Send feedback</button></div></section>`;
+  app.querySelectorAll('[data-cn]').forEach(b => b.onclick = () => { tog(sel.cn, b.dataset.cn); b.setAttribute('aria-pressed', sel.cn.has(b.dataset.cn)); poolMsg(); });
+  app.querySelectorAll('[data-tp]').forEach(b => b.onclick = () => { tog(sel.tp, b.dataset.tp); b.setAttribute('aria-pressed', sel.tp.has(b.dataset.tp)); poolMsg(); });
+  $('#cnt').onchange = e => { S.count = +e.target.value; save(); };
+  $('#inst').onchange = e => { S.instant = e.target.checked; save(); };
+  $('#go').onclick = () => start(pool());
+  if ($('#miss')) $('#miss').onclick = () => start(L.filter(q => S.hist[q.id]?.last === 0));
+  poolMsg();
+}
+const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
+const meter = (label, r, n) => { const p = pct(r,n); return `<div class="meter"><span>${esc(label)}</span><b>${p}%</b><div class="bar"><i class="${p<65?'low':''}" style="width:${p}%"></i></div></div>`; };
+function pool(){ return live().filter(q => (!sel.cn.size || sel.cn.has(q.clientNeeds)) && (!sel.tp.size || q.topics.some(t => sel.tp.has(t)))); }
+function poolMsg(){ const n = pool().length, m = $('#poolmsg'); if (!m) return; m.textContent = n ? `${n} question${n>1?'s':''} match.` : 'No questions match. Turn a filter off.'; $('#go').disabled = !n; }
+
+function start(list){
+  const unseen = shuffle(list.filter(q => !S.hist[q.id])), seen = list.filter(q => S.hist[q.id]).sort((a,b) => S.hist[a.id].t - S.hist[b.id].t);
+  const qs = [...unseen, ...seen].slice(0, S.count);
+  if (!qs.length) return;
+  run = {qs: shuffle(qs), i: 0, picks: [], done: [], instant: S.instant};
+  showQ();
+}
+function shuffle(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+const isRight = (q, pick) => pick.length === q.answer.length && q.answer.every(k => pick.includes(k));
+
+function showQ(){
+  const q = run.qs[run.i], picked = new Set(); window.scrollTo(0,0);
+  header(`Question ${run.i+1} of ${run.qs.length}`, run.instant ? "Answers shown after each question" : "Answers and rationales at the end");
+  app.innerHTML = `<section class="sheet ${q.type==='sata'?'sata-q':''}">
+    <div class="prog"><i style="width:${100*run.i/run.qs.length}%"></i></div>
+    <p class="stem">${esc(q.stem)}</p>${q.type==='sata'?'<p class="sata">Select all that apply.</p>':''}
+    <div id="opts">${q.options.map(o => `<button class="opt" data-k="${o.key}" aria-pressed="false"><span class="k">${o.key}</span><span>${esc(o.text)}</span></button>`).join('')}</div>
+    <div id="after"></div>
+    <div class="bar-act"><button class="btn pri" id="sub" disabled>Submit answer</button></div>
+   </section>
+   <div class="row" style="justify-content:space-between"><button class="link" id="quit">End practice</button><button class="link flag" id="flag">Report this question</button></div>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (q.type === 'sata') tog(picked, k); else { picked.clear(); picked.add(k); }
+    app.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', picked.has(x.dataset.k)));
+    $('#sub').disabled = !picked.size;
+  });
+  $('#sub').onclick = () => submit(q, [...picked].sort());
+  $('#quit').onclick = () => run.done.length ? summary() : home();
+  $('#flag').onclick = () => report(q);
+}
+function submit(q, pick){
+  const ok = isRight(q, pick), h = S.hist[q.id] ||= {n:0,r:0,t:0};
+  h.n++; h.r += ok?1:0; h.last = ok?1:0; h.t = Date.now();
+  if (!S.days.includes(today())) S.days = [...S.days, today()].slice(-400);
+  save(); run.done.push({q, pick, ok});
+  if (!run.instant) return next();
+  app.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  $('#opts').innerHTML = optsReveal(q, pick);
+  $('#after').innerHTML = `<p class="verdict ${ok?'ok':'bad'}">${ok?'Correct':'Not quite'}</p>${extras(q)}`;
+  const last = run.i === run.qs.length-1;
+  $('#sub').textContent = last ? 'See summary' : 'Next question'; $('#sub').disabled = false; $('#sub').onclick = next;
+  $('#after').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+}
+function next(){ run.i++; run.i < run.qs.length ? showQ() : summary(); }
+function optsReveal(q, pick){
+  return q.options.map(o => { const right = q.answer.includes(o.key), chose = pick.includes(o.key);
+    const cls = right ? 'ok' : chose ? 'bad' : '';
+    const tag = right ? (chose ? 'Correct, you chose this' : (q.type==='sata' ? 'Correct, you missed this one' : 'Correct answer')) : chose ? 'Your answer' : '';
+    return `<div class="opt ${cls}"><span class="k">${o.key}</span><span>${esc(o.text)}${tag?`<span class="tag">${tag}</span>`:''}<span class="why">${esc(q.rationales[o.key])}</span></span></div>`; }).join('');
+}
+function extras(q){
+  return `${q.framework?`<div class="note"><b>Priority framework:</b> ${esc(q.framework)}</div>`:''}${q.note?`<div class="note">${esc(q.note)}</div>`:''}
+  <details><summary>Sources (${q.sources.length})</summary><ul>${q.sources.map(s => `<li>${esc(s.fact)}<em>${esc(s.cite)}</em></li>`).join('')}</ul></details>
+  <p class="meta">${esc(q.clientNeeds)} · Clinical judgment: ${esc(q.cjmm)} · ${esc(q.difficulty)} · ID ${esc(q.id)}</p>`;
+}
+
+function summary(){
+  const d = run.done, r = d.filter(x => x.ok).length, cats = {};
+  for (const x of d) { const c = cats[x.q.clientNeeds] ||= {n:0,r:0}; c.n++; c.r += x.ok?1:0; }
+  header('Practice summary', `${r} of ${d.length} correct · ${streak()} day streak`);
+  app.innerHTML = `<section class="sheet"><div class="big">${pct(r,d.length)}%</div>
+    <h2 style="margin-top:16px">By category</h2>${Object.entries(cats).map(([c,v]) => meter(c, v.r, v.n)).join('')}
+    <div class="row"><button class="btn pri" id="again">Practice again</button>${d.some(x=>!x.ok)?'<button class="btn" id="redo">Retry the ones I missed</button>':''}<button class="btn ghost" id="home">Home</button></div><p style="margin:14px 0 0"><button class="link" data-fb>Send feedback about the app</button></p></section>
+   <section class="sheet"><h2>Review answers</h2>${d.map((x,i) => `<div class="rev"><button data-i="${i}" aria-expanded="false"><span class="mk ${x.ok?'ok':'bad'}">${x.ok?'✓':'✗'}</span><span>${esc(x.q.stem)}</span></button><div hidden id="rv${i}"></div></div>`).join('')}</section>`;
+  app.querySelectorAll('.rev>button').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, box = $('#rv'+i), x = d[i], open = box.hidden;
+    if (open && !box.innerHTML) { box.innerHTML = optsReveal(x.q, x.pick) + extras(x.q) + `<button class="link flag" data-f="${i}">Report this question</button>`;
+      box.querySelector('[data-f]').onclick = () => report(x.q); }
+    box.hidden = !open; b.setAttribute('aria-expanded', open);
+  });
+  $('#again').onclick = () => start(pool());
+  if ($('#redo')) $('#redo').onclick = () => start(d.filter(x => !x.ok).map(x => x.q));
+  $('#home').onclick = home;
+  window.scrollTo(0,0);
+}
+
+function report(q){
+  dlg.innerHTML = `<h2>Report question ${esc(q.id)}</h2><p>The report form opens in a new tab with this question's ID already filled in. Pick the problem, add any details, and submit.</p>
+   <div class="row"><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(FORM_URL + encodeURIComponent(q.id))}" target="_blank" rel="noopener">Open the report form</a><button class="btn ghost" onclick="this.closest('dialog').close()">Cancel</button></div>`;
+  dlg.showModal();
+}
+function feedback(){
+  dlg.innerHTML = `<h2>Send feedback</h2><p>The feedback form opens in a new tab. Tell us about bugs, difficulty, explanations, or anything you'd change. It's anonymous unless you choose to leave a name.</p>
+   <div class="row"><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(FORM_URL + 'general')}" target="_blank" rel="noopener">Open the feedback form</a><button class="btn ghost" onclick="this.closest('dialog').close()">Cancel</button></div>`;
+  dlg.showModal();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-fb]')) feedback(); });
+
+fetch('questions.json').then(r => r.json()).then(qs => { ALL = Array.isArray(qs) ? qs : []; home(); })
+ .catch(() => { header('NCLEX Practice', 'The questions could not be loaded. Reload to try again.'); });
+
+}
+</script>
+</body>
+</html>
