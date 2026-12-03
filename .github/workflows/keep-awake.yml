@@ -1,0 +1,24 @@
+# Supabase pauses free projects after about a week with little activity.
+# This pings the database once a day so the answer log stays awake (for example over winter break).
+# It reads the URL and publishable key from config.js and does nothing while those are blank.
+name: Keep database awake
+on:
+  schedule:
+    - cron: "17 11 * * *"   # once a day
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Supabase
+        run: |
+          node -e '
+          const s = require("fs").readFileSync("config.js", "utf8");
+          const url = (s.match(/url:\s*"([^"]*)"/) || [])[1], key = (s.match(/key:\s*"([^"]*)"/) || [])[1];
+          if (!url || !key) { console.log("config.js is blank: nothing to ping"); process.exit(0); }
+          const h = { apikey: key, "Content-Type": "application/json" };
+          if (key.startsWith("eyJ")) h.Authorization = "Bearer " + key;
+          fetch(url.replace(/\/+$/, "") + "/rest/v1/rpc/ping", { method: "POST", headers: h, body: "{}" })
+            .then(r => { console.log("Supabase answered", r.status); if (!r.ok) process.exit(1); })
+            .catch(e => { console.log(e.message); process.exit(1); });'
