@@ -27,6 +27,8 @@ New questions arrive by pull request. Run `node tools/validate.mjs questions.jso
 }
 ```
 
+Scoring (scoring.js, shared by every mode): `mc` is 0/1. `sata` uses NCLEX +/- partial credit: +1 per correct option picked, -1 per wrong option picked, floor 0, worth as many points as it has correct options. So every option in a SATA item must be right or wrong on its own, or a partial score means nothing.
+
 The 8 NCSBN client-needs subcategories (exact spelling):
 Management of Care · Safety and Infection Prevention and Control · Health Promotion and Maintenance · Psychosocial Integrity ·
 Basic Care and Comfort · Pharmacological and Parenteral Therapies · Reduction of Risk Potential · Physiological Adaptation
