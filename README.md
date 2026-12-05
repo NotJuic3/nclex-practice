@@ -12,7 +12,9 @@ A free NCLEX-RN style practice tool for nursing students. 121 reviewed questions
 - Strengths and weak spots by category, a day streak, and "retry the ones I missed"
 - **Report this question** on every item, plus a **Send feedback** button. Both open a short Google Form. No sign-in, no contact info needed.
 
-Your progress is saved only in your own browser on your own device. Nothing about you is sent anywhere. Switching phones or clearing your browser data starts you over.
+Your progress is saved only in your own browser on your own device. Switching phones or clearing your browser data starts you over.
+
+**Anonymous answer data.** To find questions that are too hard, too easy, or keyed wrong, the app can share each answer anonymously: which question, what you picked, whether it was right, how long it took, and a random ID made by your browser. No name, email or account. You can turn this off or delete your shared answers from the **Your data** card on the home page. Details: [`supabase/README.md`](supabase/README.md).
 
 ## How the questions are made
 
@@ -28,6 +30,8 @@ Questions are drafted with AI (Claude), checked by a separate AI review step aga
 | `questions.json` | The approved question bank (live questions only) |
 | `tools/SCHEMA.md` | The format every question follows |
 | `tools/validate.mjs` | Checks `questions.json` against that format: `node tools/validate.mjs questions.json` |
+| `config.js` | Answer-log settings (blank = no logging) |
+| `supabase/` | Database setup, difficulty report, and how the answer log works |
 | `.github/workflows/validate.yml` | Runs that check automatically on every pull request |
 
 To take a question out of practice without deleting it, change its `"status"` from `"live"` to `"pulled"`.
