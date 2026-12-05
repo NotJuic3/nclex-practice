@@ -32,6 +32,15 @@ h2{font-size:22px;line-height:1.2;margin:0 0 12px}
 .stat span{font-size:14px;opacity:.85}
 .grp{margin:14px 0 4px;font-size:14px;color:var(--mute);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.pick{border:1.5px solid var(--line);border-radius:12px;margin-top:12px;font-size:17px}
+.pick>summary{padding:0 14px;justify-content:space-between;gap:10px;color:var(--ink);list-style:none}
+.pick>summary::-webkit-details-marker{display:none}
+.pick>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--teal2);border-bottom:2px solid var(--teal2);transform:rotate(45deg);margin:-4px 4px 0 auto;flex:none;transition:transform .15s}
+.pick[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.pick .n{font-size:14px;font-weight:400;color:var(--mute)}.pick .n.on{color:var(--teal2);font-weight:700}
+.pick .body{padding:0 14px 14px}.pick .grp:first-child{margin-top:4px}
+.pick input[type=search]{width:100%;min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);font:inherit;font-size:16px;margin:4px 0 10px}
+.linkbtn{background:none;border:0;padding:8px 0;color:var(--teal2);text-decoration:underline;cursor:pointer;min-height:44px}
 .conf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 12px;font-size:15px;color:var(--mute)}
 .conf .chip{min-height:40px;padding:6px 14px}
 .chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;text-align:left}
@@ -109,7 +118,7 @@ const $ = s => document.querySelector(s), app = $('#app'), head = $('#head'), dl
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today = () => new Date().toLocaleDateString('en-CA');
 let ALL = [];
-let S = load(), sel = {cn:new Set(), tp:new Set()}, run = null;
+let S = load(), sel = {cn:new Set(), tp:new Set()}, run = null, openPick = {cn:false, tp:false};
 
 function load(){ try { return Object.assign({hist:{},days:[],count:10,instant:false}, JSON.parse(localStorage.getItem('nclexp1')||'{}')); } catch(e){ return {hist:{},days:[],count:10,instant:false}; } }
 function save(){ try { localStorage.setItem('nclexp1', JSON.stringify(S)); } catch(e){} }
@@ -181,8 +190,15 @@ function home(){
   app.innerHTML = `${notice}
   <section class="sheet"><h2>Pick what to practice</h2>
    <p class="empty" style="margin:0;font-size:15px">Leave everything off for a random mix.</p>
+   <details class="pick" data-pick="cn" ${openPick.cn?'open':''}><summary>Categories <span class="n" id="n-cn"></span></summary><div class="body">
    ${Object.entries(PARENTS).map(([p,subs]) => `<div class="grp">${p}</div><div class="chips">${subs.map(c => `<button class="chip" data-cn="${esc(c)}" aria-pressed="${sel.cn.has(c)}" ${cnt(c)?'':'disabled'}>${esc(c)}<small>${cnt(c)}</small></button>`).join('')}</div>`).join('')}
-   <div class="grp">Topics</div><div class="chips">${topics.map(t => `<button class="chip" data-tp="${esc(t)}" aria-pressed="${sel.tp.has(t)}">${esc(t)}</button>`).join('')}</div>
+   </div></details>
+   <details class="pick" data-pick="tp" ${openPick.tp?'open':''}><summary>Topics <span class="n" id="n-tp"></span></summary><div class="body">
+   <input type="search" id="tpq" placeholder="Search ${topics.length} topics" aria-label="Search topics" autocomplete="off">
+   <div class="chips">${topics.map(t => `<button class="chip" data-tp="${esc(t)}" aria-pressed="${sel.tp.has(t)}">${esc(t)}</button>`).join('')}</div>
+   <p class="empty" id="tpnone" style="font-size:15px;margin:8px 0 0" hidden>No topics match that search.</p>
+   </div></details>
+   <button class="linkbtn" id="clr" hidden>Clear all choices</button>
    <div class="row"><label for="cnt">Questions</label><select id="cnt">${[5,10,20,50].map(n => `<option ${S.count==n?'selected':''}>${n}</option>`).join('')}</select></div>
    <label class="tog" style="margin-top:12px"><input type="checkbox" id="inst" ${S.instant?'checked':''}><span>Show the answer after each question<br><small class="empty">Off: answers and rationales at the end, like the real exam.</small></span></label>
    <div class="row"><button class="btn pri" id="go">Start</button>${missed?`<button class="btn" id="miss">Retry ${missed} missed</button>`:''}</div>
@@ -197,6 +213,11 @@ function home(){
     $('#noff').onclick = () => { S.noticed = true; S.share = false; logQ = []; saveQ(); save(); home(); }; }
   app.querySelectorAll('[data-cn]').forEach(b => b.onclick = () => { tog(sel.cn, b.dataset.cn); b.setAttribute('aria-pressed', sel.cn.has(b.dataset.cn)); poolMsg(); });
   app.querySelectorAll('[data-tp]').forEach(b => b.onclick = () => { tog(sel.tp, b.dataset.tp); b.setAttribute('aria-pressed', sel.tp.has(b.dataset.tp)); poolMsg(); });
+  app.querySelectorAll('[data-pick]').forEach(d => d.ontoggle = () => { openPick[d.dataset.pick] = d.open; });
+  $('#tpq').oninput = e => { const q = e.target.value.trim().toLowerCase(); let shown = 0;
+    app.querySelectorAll('[data-tp]').forEach(b => { const ok = !q || b.dataset.tp.toLowerCase().includes(q) || sel.tp.has(b.dataset.tp); b.hidden = !ok; shown += ok; });
+    $('#tpnone').hidden = !!shown; };
+  $('#clr').onclick = () => { sel.cn.clear(); sel.tp.clear(); app.querySelectorAll('[data-cn],[data-tp]').forEach(b => b.setAttribute('aria-pressed', false)); poolMsg(); };
   $('#cnt').onchange = e => { S.count = +e.target.value; save(); };
   $('#inst').onchange = e => { S.instant = e.target.checked; save(); };
   $('#go').onclick = () => start(pool());
@@ -206,7 +227,9 @@ function home(){
 const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
 const meter = (label, r, n) => { const p = pct(r,n); return `<div class="meter"><span>${esc(label)}</span><b>${p}%</b><div class="bar"><i class="${p<65?'low':''}" style="width:${p}%"></i></div></div>`; };
 function pool(){ return live().filter(q => (!sel.cn.size || sel.cn.has(q.clientNeeds)) && (!sel.tp.size || q.topics.some(t => sel.tp.has(t)))); }
-function poolMsg(){ const n = pool().length, m = $('#poolmsg'); if (!m) return; m.textContent = n ? `${n} question${n>1?'s':''} match.` : 'No questions match. Turn a filter off.'; $('#go').disabled = !n; }
+function pickCounts(){ for (const k of ['cn','tp']) { const e = $('#n-'+k); if (!e) continue; const n = sel[k].size; e.textContent = n ? `${n} selected` : 'Any'; e.classList.toggle('on', !!n); }
+  const c = $('#clr'); if (c) c.hidden = !(sel.cn.size || sel.tp.size); }
+function poolMsg(){ pickCounts(); const n = pool().length, m = $('#poolmsg'); if (!m) return; m.textContent = n ? `${n} question${n>1?'s':''} match.` : 'No questions match. Turn a filter off.'; $('#go').disabled = !n; }
 
 function start(list, mode = 'practice'){
   const unseen = shuffle(list.filter(q => !S.hist[q.id])), seen = list.filter(q => S.hist[q.id]).sort((a,b) => S.hist[a.id].t - S.hist[b.id].t);
