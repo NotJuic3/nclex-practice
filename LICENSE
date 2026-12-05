@@ -1,10 +1,16 @@
 NCLEX Practice
 Copyright (c) 2026 NotJuic3
 
-This repository (the app, the question bank, and its documentation) is licensed
-under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
-International License (CC BY-NC-SA 4.0). The full legal text follows below and
-is also at https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+This repository has two licenses:
+
+  * The question bank (questions.json) and the documentation are licensed
+    under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+    International License (CC BY-NC-SA 4.0). The full legal text follows below
+    and is also at https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+  * The app code (index.html, config.js, tools/, supabase/, .github/) is
+    licensed under the GNU Affero General Public License, version 3 or any
+    later version (AGPL-3.0-or-later). See LICENSE-CODE.
 
 Attribution for source material
 -------------------------------
@@ -22,7 +28,7 @@ Also consulted: FDA drug labels via DailyMed (public domain) and the NCSBN
 Council of State Boards of Nursing, Inc. (NCSBN). This project is not
 affiliated with or endorsed by NCSBN, OpenStax, or Rice University.
 
-NonCommercial: this tool must stay free. Do not sell it or put it behind a paywall.
+NonCommercial: the questions must stay free. Do not sell it or put it behind a paywall.
 ShareAlike: if you adapt it, share your version under this same license.
 
 ===============================================================================
