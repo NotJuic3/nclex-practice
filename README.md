@@ -14,7 +14,7 @@ A free NCLEX-RN style practice tool for nursing students. 121 reviewed questions
 
 Your progress is saved only in your own browser on your own device. Switching phones or clearing your browser data starts you over.
 
-**Anonymous answer data.** To find questions that are too hard, too easy, or keyed wrong, the app can share each answer anonymously: which question, what you picked, whether it was right, how long it took, and a random ID made by your browser. No name, email or account. You can turn this off or delete your shared answers from the **Your data** card on the home page. Details: [`supabase/README.md`](supabase/README.md).
+**Anonymous answer data.** Only if you agree (it's off until you tap yes), the app shares each answer anonymously to find questions that are too hard, too easy, or keyed wrong: which question, what you picked, whether it was right, how long it took, and a random ID made by your browser. No name, email or account. You can turn this off or delete your shared answers from the **Your data** card on the home page. Details: [`supabase/README.md`](supabase/README.md).
 
 ## How the questions are made
 

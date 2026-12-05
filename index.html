@@ -133,7 +133,8 @@ const pct = (r,n) => n ? Math.round(100*r/n) : 0;
 // ---- Anonymous answer log (see supabase/README.md). Off when config.js is blank or the player turns it off.
 const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.1';
 const logReady = () => !!(LOG.url && LOG.key);
-const logOn = () => logReady() && S.share !== false;
+// Opt-in: nothing is shared until the player says yes (S.share === true).
+const logOn = () => logReady() && S.share === true;
 function deviceId(){
   let id = localStorage.getItem('nclexdev');
   if (!id) { id = crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
@@ -169,7 +170,7 @@ function dataSheet(){
 }
 function bindData(){
   if (!$('#data')) return;
-  $('#share').onchange = e => { S.share = e.target.checked; S.noticed = true; if (!S.share) { logQ = []; saveQ(); } save(); setPrivNote(); flushLog(); };
+  $('#share').onchange = e => { S.share = e.target.checked; S.asked = true; if (!S.share) { logQ = []; saveQ(); } save(); setPrivNote(); flushLog(); };
   $('#wipe').onclick = () => { const m = $('#wipemsg'); m.textContent = 'Deleting…'; logQ = []; saveQ();
     api('rpc/delete_my_answers', {p_device: deviceId()}).then(r => r.ok ? r.json() : Promise.reject())
       .then(n => { m.textContent = `Deleted ${n} shared answer${n==1?'':'s'}. ${logOn()?'New answers will still be shared unless you turn sharing off.':''}`; })
@@ -186,7 +187,7 @@ function home(){
   const topics = [...new Set(L.flatMap(q => q.topics))].sort();
   const missed = L.filter(q => S.hist[q.id] && S.hist[q.id].last === 0).length;
   const weak = Object.entries(cats).sort((a,b) => a[1].r/a[1].n - b[1].r/b[1].n);
-  const notice = logOn() && !S.noticed ? `<section class="sheet" id="notice"><h2>New: help improve the questions</h2><p style="margin:0">The app now shares your answers anonymously (no name or email) so we can find questions that are too hard, too easy, or keyed wrong. You can turn this off any time under <b>Your data</b> below.</p><div class="row"><button class="btn pri" id="nok">OK</button><button class="btn ghost" id="noff">Turn it off</button></div></section>` : '';
+  const notice = logReady() && !S.asked ? `<section class="sheet" id="notice"><h2>Help improve the questions?</h2><p style="margin:0">With your OK, the app shares your answers anonymously (no name or email) so we can find questions that are too hard, too easy, or keyed wrong. Nothing is shared unless you say yes, and you can change your mind any time under <b>Your data</b> below.</p><div class="row"><button class="btn pri" id="nok">Yes, share anonymously</button><button class="btn ghost" id="noff">No thanks</button></div></section>` : '';
   app.innerHTML = `${notice}
   <section class="sheet"><h2>Pick what to practice</h2>
    <p class="empty" style="margin:0;font-size:15px">Leave everything off for a random mix.</p>
@@ -209,8 +210,8 @@ function home(){
   </section>
   <section class="sheet"><h2>Tell us what you think</h2><p style="margin:0 0 4px">Found a bug, a question that felt too easy or too hard, or an explanation that didn't land? No sign-in or contact info needed.</p><div class="row"><button class="btn" data-fb>Send feedback</button></div></section>${dataSheet()}`;
   bindData(); setPrivNote();
-  if ($('#notice')) { $('#nok').onclick = () => { S.noticed = true; save(); $('#notice').remove(); };
-    $('#noff').onclick = () => { S.noticed = true; S.share = false; logQ = []; saveQ(); save(); home(); }; }
+  if ($('#notice')) { $('#nok').onclick = () => { S.asked = true; S.share = true; save(); home(); flushLog(); };
+    $('#noff').onclick = () => { S.asked = true; S.share = false; logQ = []; saveQ(); save(); home(); }; }
   app.querySelectorAll('[data-cn]').forEach(b => b.onclick = () => { tog(sel.cn, b.dataset.cn); b.setAttribute('aria-pressed', sel.cn.has(b.dataset.cn)); poolMsg(); });
   app.querySelectorAll('[data-tp]').forEach(b => b.onclick = () => { tog(sel.tp, b.dataset.tp); b.setAttribute('aria-pressed', sel.tp.has(b.dataset.tp)); poolMsg(); });
   app.querySelectorAll('[data-pick]').forEach(d => d.ontoggle = () => { openPick[d.dataset.pick] = d.open; });

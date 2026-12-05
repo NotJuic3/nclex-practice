@@ -8,7 +8,7 @@ instead of relying only on our easy/medium/hard tags. It is **off until `config.
 One row per answer: question ID, a fingerprint of the question's text (so edits can be told apart),
 first attempt or not, option(s) picked, right or wrong, time to answer, the optional Sure/Guessing tap,
 practice or retry mode, app version, and a random ID made by the browser. No names, emails, IP addresses
-or accounts are stored in the table (Supabase keeps short-lived server request logs, as any web host does). Players see a notice the first time, can turn sharing off, and can delete their
+or accounts are stored in the table (Supabase keeps short-lived server request logs, as any web host does). Sharing is opt-in: nothing is sent until a player taps yes on the first-run card. Players can turn sharing off later and can delete their
 rows from the **Your data** card.
 
 ## Who can do what
