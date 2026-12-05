@@ -249,6 +249,8 @@ function shuffle(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--) { const
 const {score} = window.NCLEXScore;
 const fmt = x => Math.round(x*10)/10;
 const SATA_RULE = 'Select-all items score like the real NCLEX: +1 for each correct choice, −1 for each wrong choice, never below 0.';
+// Plain-text recap under the verdict, because people read the colours more than the tags.
+const recap = (q, pick) => `<p class="meta" style="margin:-8px 0 12px;font-size:15px;color:var(--ink)">You picked ${esc(pick.join(', '))}. Answer: ${esc(q.answer.join(', '))}.</p>`;
 function verdict(sc){ return sc.full ? 'Correct' : sc.partial ? `Partly right: ${sc.earned} of ${sc.possible} points` : sc.possible > 1 ? `Not quite: 0 of ${sc.possible} points` : 'Not quite'; }
 
 function showQ(){
@@ -290,7 +292,7 @@ function submit(q, pick){
   app.querySelectorAll('.opt').forEach(b => b.disabled = true);
   $('#opts').innerHTML = optsReveal(q, pick);
   // Verdict goes ABOVE the options so the result is read before the option colours.
-  $('#verd').innerHTML = `<p class="verdict ${ok?'ok':'bad'}">${verdict(sc)}</p>${q.type==='sata'?`<p class="meta" style="margin:-8px 0 12px">${SATA_RULE}</p>`:''}`;
+  $('#verd').innerHTML = `<p class="verdict ${ok?'ok':'bad'}">${verdict(sc)}</p>${recap(q, pick)}${q.type==='sata'?`<p class="meta" style="margin:-8px 0 12px">${SATA_RULE}</p>`:''}`;
   $('#after').innerHTML = extras(q);
   const last = run.i === run.qs.length-1;
   $('#sub').textContent = last ? 'See summary' : 'Next question'; $('#sub').disabled = false; $('#sub').onclick = next;
@@ -323,7 +325,7 @@ function summary(){
    <section class="sheet"><h2>Review answers</h2>${d.map((x,i) => `<div class="rev"><button data-i="${i}" aria-expanded="false"><span class="mk ${x.ok?'ok':'bad'}" aria-label="${esc(verdict(x.sc))}">${x.ok?'✓':x.sc.partial?'◐':'✗'}</span><span>${esc(x.q.stem)}</span></button><div hidden id="rv${i}"></div></div>`).join('')}</section>`;
   app.querySelectorAll('.rev>button').forEach(b => b.onclick = () => {
     const i = +b.dataset.i, box = $('#rv'+i), x = d[i], open = box.hidden;
-    if (open && !box.innerHTML) { box.innerHTML = `<p class="verdict ${x.ok?'ok':'bad'}" style="font-size:17px">${verdict(x.sc)}</p>` + optsReveal(x.q, x.pick) + extras(x.q) + `<button class="link flag" data-f="${i}">Report this question</button>`;
+    if (open && !box.innerHTML) { box.innerHTML = `<p class="verdict ${x.ok?'ok':'bad'}" style="font-size:17px">${verdict(x.sc)}</p>` + recap(x.q, x.pick) + optsReveal(x.q, x.pick) + extras(x.q) + `<button class="link flag" data-f="${i}">Report this question</button>`;
       box.querySelector('[data-f]').onclick = () => report(x.q); }
     box.hidden = !open; b.setAttribute('aria-expanded', open);
   });
