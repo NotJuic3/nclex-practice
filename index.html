@@ -72,6 +72,9 @@ select{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid va
 .opt[aria-pressed=true] .k{background:var(--teal2);border-color:var(--teal2);color:var(--sheet)}
 .opt.ok{border-color:var(--teal2);background:var(--tealbg)}
 .opt.bad{border-color:var(--coral);background:var(--coralbg)}
+/* a correct option the player did NOT pick: dashed outline, no fill, so it can't be mistaken for a pick */
+.opt.miss{border:2px dashed var(--teal2);background:transparent}.opt.miss .k{border-style:dashed}.opt.miss .tag{color:var(--teal2)}
+.opt.ok.got .k{background:var(--teal2);border-color:var(--teal2);color:var(--sheet)}
 .opt .why{display:block;font-size:15px;color:var(--mute);margin-top:4px}
 .opt .tag{font-size:13px;font-weight:700;display:block;margin-top:6px}
 .opt.ok .tag{color:var(--teal2)}.opt.bad .tag{color:var(--coral)}
@@ -107,6 +110,7 @@ footer a{color:var(--teal2)}
 </footer>
 <dialog id="dlg"></dialog>
 <script src="config.js"></script>
+<script src="scoring.js"></script>
 <script>
 {
 // Question reports and general feedback go to this Google Form. The question ID is appended to the URL.
@@ -126,12 +130,15 @@ function save(){ try { localStorage.setItem('nclexp1', JSON.stringify(S)); } cat
 const live = () => ALL.filter(q => q.status === 'live');
 function streak(){ const d = new Set(S.days); let n = 0, t = new Date(); if (!d.has(today())) t.setDate(t.getDate()-1);
   while (d.has(t.toLocaleDateString('en-CA'))) { n++; t.setDate(t.getDate()-1); } return n; }
-function totals(){ let n=0,r=0; for (const h of Object.values(S.hist)) { n+=h.n; r+=h.r; } return {n,r}; }
-function byCat(){ const m = {}; for (const q of ALL) { const h = S.hist[q.id]; if (!h) continue; const c = m[q.clientNeeds] ||= {n:0,r:0}; c.n+=h.n; c.r+=h.r; } return m; }
+// h.s = running score: 1 per fully right answer, a fraction for partly right SATA. History saved before
+// partial credit has no s, so it falls back to h.r (those answers were all-or-nothing).
+const hs = h => h.s ?? h.r;
+function totals(){ let n=0,r=0; for (const h of Object.values(S.hist)) { n+=h.n; r+=hs(h); } return {n,r}; }
+function byCat(){ const m = {}; for (const q of ALL) { const h = S.hist[q.id]; if (!h) continue; const c = m[q.clientNeeds] ||= {n:0,r:0}; c.n+=h.n; c.r+=hs(h); } return m; }
 const pct = (r,n) => n ? Math.round(100*r/n) : 0;
 
 // ---- Anonymous answer log (see supabase/README.md). Off when config.js is blank or the player turns it off.
-const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.1';
+const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.2';
 const logReady = () => !!(LOG.url && LOG.key);
 const logOn = () => logReady() && S.share !== false;
 function deviceId(){
@@ -181,7 +188,7 @@ function header(title, sub, extra=''){ head.innerHTML = `<h1>${title}</h1><p cla
 function home(){
   run = null; const t = totals(), L = live(), st = streak(), cats = byCat();
   header('NCLEX Practice', `${L.length} reviewed questions ready`,
-   `<div class="stats"><div class="stat"><b>${st}</b><span>day streak</span></div><div class="stat"><b>${t.n}</b><span>answered</span></div><div class="stat"><b>${t.n?pct(t.r,t.n)+'%':'–'}</b><span>correct</span></div></div>`);
+   `<div class="stats"><div class="stat"><b>${st}</b><span>day streak</span></div><div class="stat"><b>${t.n}</b><span>answered</span></div><div class="stat"><b>${t.n?pct(t.r,t.n)+'%':'–'}</b><span>score</span></div></div>`);
   const cnt = c => L.filter(q => q.clientNeeds === c).length;
   const topics = [...new Set(L.flatMap(q => q.topics))].sort();
   const missed = L.filter(q => S.hist[q.id] && S.hist[q.id].last === 0).length;
@@ -239,7 +246,10 @@ function start(list, mode = 'practice'){
   showQ();
 }
 function shuffle(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
-const isRight = (q, pick) => pick.length === q.answer.length && q.answer.every(k => pick.includes(k));
+const {score} = window.NCLEXScore;
+const fmt = x => Math.round(x*10)/10;
+const SATA_RULE = 'Select-all items score like the real NCLEX: +1 for each correct choice, −1 for each wrong choice, never below 0.';
+function verdict(sc){ return sc.full ? 'Correct' : sc.partial ? `Partly right: ${sc.earned} of ${sc.possible} points` : sc.possible > 1 ? `Not quite: 0 of ${sc.possible} points` : 'Not quite'; }
 
 function showQ(){
   const q = run.qs[run.i], picked = new Set(); window.scrollTo(0,0); run.shown = Date.now(); run.conf = null;
@@ -247,7 +257,7 @@ function showQ(){
   app.innerHTML = `<section class="sheet ${q.type==='sata'?'sata-q':''}">
     <div class="prog"><i style="width:${100*run.i/run.qs.length}%"></i></div>
     <p class="stem">${esc(q.stem)}</p>${q.type==='sata'?'<p class="sata">Select all that apply.</p>':''}
-    <div id="opts">${q.options.map(o => `<button class="opt" data-k="${o.key}" aria-pressed="false"><span class="k">${o.key}</span><span>${esc(o.text)}</span></button>`).join('')}</div>
+    <div id="verd"></div><div id="opts">${q.options.map(o => `<button class="opt" data-k="${o.key}" aria-pressed="false"><span class="k">${o.key}</span><span>${esc(o.text)}</span></button>`).join('')}</div>
     ${logOn() ? `<div class="conf" id="conf" role="group" aria-label="How sure are you? Optional"><span>How sure? <small>(optional)</small></span><button class="chip" data-c="sure" aria-pressed="false">Sure</button><button class="chip" data-c="guess" aria-pressed="false">Guessing</button></div>` : ''}
     <div id="after"></div>
     <div class="bar-act"><button class="btn pri" id="sub" disabled>Submit answer</button></div>
@@ -268,26 +278,30 @@ function showQ(){
   $('#flag').onclick = () => report(q);
 }
 function submit(q, pick){
-  const first = !S.hist[q.id], ok = isRight(q, pick), h = S.hist[q.id] ||= {n:0,r:0,t:0};
+  // ok = exactly right. It drives "Retry missed" and the log's "correct" column; partial points live in sc.
+  const first = !S.hist[q.id], sc = score(q, pick), ok = sc.full, h = S.hist[q.id] ||= {n:0,r:0,t:0};
   logAnswer({device_id: deviceId(), question_id: q.id, q_rev: qrev(q), first_attempt: first, picked: pick, correct: ok,
     time_ms: Math.min(Date.now() - run.shown, 3600000), confidence: run.conf, mode: run.mode, app_version: APP_VERSION});
   if ($('#conf')) $('#conf').remove();
-  h.n++; h.r += ok?1:0; h.last = ok?1:0; h.t = Date.now();
+  h.s = hs(h) + sc.frac; h.n++; h.r += ok?1:0; h.last = ok?1:0; h.t = Date.now();
   if (!S.days.includes(today())) S.days = [...S.days, today()].slice(-400);
-  save(); run.done.push({q, pick, ok});
+  save(); run.done.push({q, pick, ok, sc});
   if (!run.instant) return next();
   app.querySelectorAll('.opt').forEach(b => b.disabled = true);
   $('#opts').innerHTML = optsReveal(q, pick);
-  $('#after').innerHTML = `<p class="verdict ${ok?'ok':'bad'}">${ok?'Correct':'Not quite'}</p>${extras(q)}`;
+  // Verdict goes ABOVE the options so the result is read before the option colours.
+  $('#verd').innerHTML = `<p class="verdict ${ok?'ok':'bad'}">${verdict(sc)}</p>${q.type==='sata'?`<p class="meta" style="margin:-8px 0 12px">${SATA_RULE}</p>`:''}`;
+  $('#after').innerHTML = extras(q);
   const last = run.i === run.qs.length-1;
   $('#sub').textContent = last ? 'See summary' : 'Next question'; $('#sub').disabled = false; $('#sub').onclick = next;
-  $('#after').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  $('#verd').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
 }
 function next(){ run.i++; run.i < run.qs.length ? showQ() : summary(); }
 function optsReveal(q, pick){
   return q.options.map(o => { const right = q.answer.includes(o.key), chose = pick.includes(o.key);
-    const cls = right ? 'ok' : chose ? 'bad' : '';
-    const tag = right ? (chose ? 'Correct, you chose this' : (q.type==='sata' ? 'Correct, you missed this one' : 'Correct answer')) : chose ? 'Your answer' : '';
+    const cls = right ? (chose ? 'ok got' : 'ok miss') : chose ? 'bad' : '';
+    const sata = q.type === 'sata';
+    const tag = right ? (chose ? 'Correct, you chose this' + (sata ? ' (+1)' : '') : (sata ? 'Correct, you didn\'t pick this (no point)' : 'Correct answer')) : chose ? (sata ? 'Wrong choice (−1)' : 'Your answer') : '';
     return `<div class="opt ${cls}"><span class="k">${o.key}</span><span>${esc(o.text)}${tag?`<span class="tag">${tag}</span>`:''}<span class="why">${esc(q.rationales[o.key])}</span></span></div>`; }).join('');
 }
 function extras(q){
@@ -297,16 +311,19 @@ function extras(q){
 }
 
 function summary(){
-  const d = run.done, r = d.filter(x => x.ok).length, cats = {};
-  for (const x of d) { const c = cats[x.q.clientNeeds] ||= {n:0,r:0}; c.n++; c.r += x.ok?1:0; }
-  header('Practice summary', `${r} of ${d.length} correct · ${streak()} day streak`);
-  app.innerHTML = `<section class="sheet"><div class="big">${pct(r,d.length)}%</div>
+  // Each question counts once; a partly right SATA adds its fraction (2 of 3 points = 0.67).
+  const d = run.done, full = d.filter(x => x.ok).length, part = d.filter(x => x.sc.partial).length, cats = {};
+  const pts = d.reduce((a,x) => a + x.sc.frac, 0);
+  for (const x of d) { const c = cats[x.q.clientNeeds] ||= {n:0,r:0}; c.n++; c.r += x.sc.frac; }
+  header('Practice summary', `${full} of ${d.length} fully correct${part?` · ${part} partly right`:''} · ${streak()} day streak`);
+  app.innerHTML = `<section class="sheet"><div class="big">${pct(pts,d.length)}%</div>
+    <p class="empty" style="margin:6px 0 0;font-size:15px">Score: ${fmt(pts)} of ${d.length}${part?'. Partly right select-all answers earn part of a point.':''}</p>
     <h2 style="margin-top:16px">By category</h2>${Object.entries(cats).map(([c,v]) => meter(c, v.r, v.n)).join('')}
     <div class="row"><button class="btn pri" id="again">Practice again</button>${d.some(x=>!x.ok)?'<button class="btn" id="redo">Retry the ones I missed</button>':''}<button class="btn ghost" id="home">Home</button></div><p style="margin:14px 0 0"><button class="link" data-fb>Send feedback about the app</button></p></section>
-   <section class="sheet"><h2>Review answers</h2>${d.map((x,i) => `<div class="rev"><button data-i="${i}" aria-expanded="false"><span class="mk ${x.ok?'ok':'bad'}">${x.ok?'✓':'✗'}</span><span>${esc(x.q.stem)}</span></button><div hidden id="rv${i}"></div></div>`).join('')}</section>`;
+   <section class="sheet"><h2>Review answers</h2>${d.map((x,i) => `<div class="rev"><button data-i="${i}" aria-expanded="false"><span class="mk ${x.ok?'ok':'bad'}" aria-label="${esc(verdict(x.sc))}">${x.ok?'✓':x.sc.partial?'◐':'✗'}</span><span>${esc(x.q.stem)}</span></button><div hidden id="rv${i}"></div></div>`).join('')}</section>`;
   app.querySelectorAll('.rev>button').forEach(b => b.onclick = () => {
     const i = +b.dataset.i, box = $('#rv'+i), x = d[i], open = box.hidden;
-    if (open && !box.innerHTML) { box.innerHTML = optsReveal(x.q, x.pick) + extras(x.q) + `<button class="link flag" data-f="${i}">Report this question</button>`;
+    if (open && !box.innerHTML) { box.innerHTML = `<p class="verdict ${x.ok?'ok':'bad'}" style="font-size:17px">${verdict(x.sc)}</p>` + optsReveal(x.q, x.pick) + extras(x.q) + `<button class="link flag" data-f="${i}">Report this question</button>`;
       box.querySelector('[data-f]').onclick = () => report(x.q); }
     box.hidden = !open; b.setAttribute('aria-expanded', open);
   });

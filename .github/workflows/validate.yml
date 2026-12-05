@@ -1,5 +1,6 @@
 # Checks every pull request: questions.json must match the schema in tools/SCHEMA.md
 # and must hold only live questions with no private drafting notes.
+# It also checks that scoring.js (partial credit) still scores worked examples correctly.
 name: Check questions
 on:
   pull_request:
@@ -15,6 +16,8 @@ jobs:
           node-version: 20
       - name: Validate question format
         run: node tools/validate.mjs questions.json
+      - name: Scoring rules give the expected points
+        run: node tools/scoring.test.mjs
       - name: Public file has no drafts or author notes
         run: |
           node -e '

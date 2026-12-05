@@ -40,3 +40,15 @@ Only first attempts count. Wait for about 30 first attempts on a question before
 - **picks**: how often each option was chosen. A wrong option nobody picks isn't working.
   A wrong option picked more than the key needs a look.
 - **sure_wrong**: of the "Sure" answers, the share that were wrong. High = a common misconception or a bad key.
+
+## Partial credit (select-all questions)
+
+Since app version `2026.12.2` the app gives select-all (SATA) questions NCLEX +/- partial credit (see `scoring.js`).
+The log did not need a new column:
+
+- `correct` still means **exactly right**, so rows from before and after partial credit mean the same thing
+  and the difficulty report stays comparable.
+- The partial score is a fixed calculation from `picked` and the answer key, so it can always be worked out
+  later from data already stored. Storing it again would just be a second copy that could disagree.
+- The weekly challenge will need the answer keys on the server anyway (so scores can't be faked); it will
+  score with the same rule as `scoring.js` there.
