@@ -2,6 +2,6 @@
 // The publishable key is meant to be public: the database only lets it ADD answer rows,
 // never read them. See supabase/README.md. Never put the secret key here.
 window.NCLEX_LOG = {
-  url: "",  // e.g. "https://abcdefghijklmnop.supabase.co"
-  key: ""   // e.g. "sb_publishable_..."
+  url: "https://ddeafxwznskxctyekzfa.supabase.co",
+  key: "sb_publishable_2yNJZHvXMvTQ0YKKnhNhbw_HCXOA5fX"
 };
