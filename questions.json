@@ -7726,7 +7726,7 @@
     "rationales": {
       "A": "Losing reflexes that were 2+ earlier is a sign that magnesium has built up to a toxic level. Signs of toxicity call for stopping the infusion and notifying the provider.",
       "B": "Breathing that has slowed from 18 to 10/min and turned shallow is respiratory depression, one of the listed signs of magnesium toxicity. When toxicity signs appear, the infusion is stopped and the provider is notified.",
-      "C": "Output has fallen from about 50 mL an hour to about 15 mL an hour. A drop in urine output is one of the listed signs of magnesium toxicity.",
+      "C": "Output has fallen from about 50 mL an hour to about 15 mL an hour, or 60 mL over 4 hours. The drug label sets a floor of 100 mL per 4 hours while the infusion runs, so this is well short. A drop in urine output is also one of the listed signs of magnesium toxicity.",
       "D": "This tracing is reassuring: the rate sits inside the 110 to 160/min band and the variability is moderate, which together point to a fetus that is getting enough oxygen, and it is close to the earlier baseline. It is not one of the listed signs of magnesium toxicity. The nurse documents it and fetal monitoring continues, but it does not call for an immediate report on its own. Targets the habit of treating every fetal finding as urgent.",
       "E": "New confusion in a client who was oriented is listed among the signs of magnesium toxicity and is a significant change in maternal status that must be reported."
     },
@@ -7746,6 +7746,10 @@
       {
         "fact": "Magnesium sulfate may be started in preeclampsia with severe features to prevent seizures; signs of magnesium toxicity are loss of DTRs, respiratory depression, decreased urine output.",
         "cite": "Maternal-Newborn Nursing 12.2 Conditions Limited to Pregnancy"
+      },
+      {
+        "fact": "During magnesium sulfate therapy, keep urine output at 100 mL or more per 4 hours.",
+        "cite": "DailyMed, Magnesium Sulfate in Water injection label (WG Critical Care, revised June 2026), Precautions"
       },
       {
         "fact": "Toxicity signs include decreased DTRs, confusion, respiratory depression; stop infusion and notify provider.",

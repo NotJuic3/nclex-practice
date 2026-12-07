@@ -90,7 +90,13 @@ details ul{margin:4px 0;padding-left:20px}details li{margin-bottom:6px}details l
 .link.flag{color:var(--coral)}
 .big{font-size:clamp(48px,14vw,80px);font-weight:700;line-height:1;color:var(--teal2)}
 .rev{border-top:1px solid var(--line);padding:10px 0}
-.rev>button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;align-items:flex-start}
+.rev>button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;align-items:flex-start;color:inherit;font:inherit}
+.rev .qn{flex:none;font-weight:700;color:var(--mute);min-width:2.2em}
+.rev .rt{min-width:0;display:block}
+.rev .rl{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.rev .rs{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rev>button[aria-expanded=true] .rs{-webkit-line-clamp:unset}
+.revf{display:flex;gap:8px;margin:0 0 6px}
 .mk{flex:none;font-weight:700;width:1.4em}.mk.ok{color:var(--teal2)}.mk.bad{color:var(--coral)}
 dialog{border:0;border-radius:14px;padding:22px;max-width:min(520px,92vw);background:var(--sheet);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
@@ -312,6 +318,8 @@ function extras(q){
   <p class="meta">${esc(q.clientNeeds)} · Clinical judgment: ${esc(q.cjmm)} · ${esc(q.difficulty)} · ID ${esc(q.id)}</p>`;
 }
 
+// Short label for a review row: the most specific topic that isn't just the item type.
+const revTopic = q => [...q.topics].reverse().find(t => !/^(SATA|Priority)$/i.test(t)) || q.clientNeeds;
 function summary(){
   // Each question counts once; a partly right SATA adds its fraction (2 of 3 points = 0.67).
   const d = run.done, full = d.filter(x => x.ok).length, part = d.filter(x => x.sc.partial).length, cats = {};
@@ -322,12 +330,26 @@ function summary(){
     <p class="empty" style="margin:6px 0 0;font-size:15px">Score: ${fmt(pts)} of ${d.length}${part?'. Partly right select-all answers earn part of a point.':''}</p>
     <h2 style="margin-top:16px">By category</h2>${Object.entries(cats).map(([c,v]) => meter(c, v.r, v.n)).join('')}
     <div class="row"><button class="btn pri" id="again">Practice again</button>${d.some(x=>!x.ok)?'<button class="btn" id="redo">Retry the ones I missed</button>':''}<button class="btn ghost" id="home">Home</button></div><p style="margin:14px 0 0"><button class="link" data-fb>Send feedback about the app</button></p></section>
-   <section class="sheet"><h2>Review answers</h2>${d.map((x,i) => `<div class="rev"><button data-i="${i}" aria-expanded="false"><span class="mk ${x.ok?'ok':'bad'}" aria-label="${esc(verdict(x.sc))}">${x.ok?'✓':x.sc.partial?'◐':'✗'}</span><span>${esc(x.q.stem)}</span></button><div hidden id="rv${i}"></div></div>`).join('')}</section>`;
-  app.querySelectorAll('.rev>button').forEach(b => b.onclick = () => {
-    const i = +b.dataset.i, box = $('#rv'+i), x = d[i], open = box.hidden;
-    if (open && !box.innerHTML) { box.innerHTML = `<p class="verdict ${x.ok?'ok':'bad'}" style="font-size:17px">${verdict(x.sc)}</p>` + recap(x.q, x.pick) + optsReveal(x.q, x.pick) + extras(x.q) + `<button class="link flag" data-f="${i}">Report this question</button>`;
-      box.querySelector('[data-f]').onclick = () => report(x.q); }
+   <section class="sheet"><h2>Review answers</h2>
+    ${d.some(x=>!x.ok)?`<div class="revf" role="group" aria-label="Show"><button class="chip" data-rf="all" aria-pressed="true">All ${d.length}</button><button class="chip" data-rf="miss" aria-pressed="false">Missed or partly right ${d.filter(x=>!x.ok).length}</button></div>`:''}
+    ${d.map((x,i) => `<div class="rev" data-ok="${x.ok?1:0}"><button data-i="${i}" aria-expanded="false" aria-controls="rv${i}"><span class="qn">Q${i+1}</span><span class="mk ${x.ok?'ok':'bad'}" aria-label="${esc(verdict(x.sc))}">${x.ok?'✓':x.sc.partial?'◐':'✗'}</span><span class="rt"><span class="rl">${esc(revTopic(x.q))} · You: ${esc(x.pick.join(', ')||'none')} · Answer: ${esc(x.q.answer.join(', '))}</span><span class="rs">${esc(x.q.stem)}</span></span></button><div hidden id="rv${i}"></div></div>`).join('')}</section>`;
+  // One review item open at a time, so the list stays short enough to scan.
+  const openRev = (i, scroll) => {
+    app.querySelectorAll('.rev>button[aria-expanded=true]').forEach(o => { if (+o.dataset.i !== i) { $('#rv'+o.dataset.i).hidden = true; o.setAttribute('aria-expanded', false); } });
+    const b = app.querySelector(`.rev>button[data-i="${i}"]`), box = $('#rv'+i), x = d[i], open = box.hidden;
+    if (open && !box.innerHTML) { const nm = d.findIndex((y,j) => j > i && !y.ok);
+      box.innerHTML = `<p class="verdict ${x.ok?'ok':'bad'}" style="font-size:17px">${verdict(x.sc)}</p>` + recap(x.q, x.pick) + optsReveal(x.q, x.pick) + extras(x.q)
+        + `<div class="row" style="justify-content:space-between"><button class="link flag" data-f="${i}">Report this question</button>${nm>=0?`<button class="link" data-nm="${nm}">Next missed (Q${nm+1})</button>`:''}</div>`;
+      box.querySelector('[data-f]').onclick = () => report(x.q);
+      const n = box.querySelector('[data-nm]'); if (n) n.onclick = () => openRev(+n.dataset.nm, true); }
     box.hidden = !open; b.setAttribute('aria-expanded', open);
+    if (scroll || open) b.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  };
+  app.querySelectorAll('.rev>button').forEach(b => b.onclick = () => openRev(+b.dataset.i));
+  app.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => {
+    const miss = b.dataset.rf === 'miss';
+    app.querySelectorAll('[data-rf]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    app.querySelectorAll('.rev').forEach(r => r.hidden = miss && r.dataset.ok === '1');
   });
   $('#again').onclick = () => start(pool());
   if ($('#redo')) $('#redo').onclick = () => start(d.filter(x => !x.ok).map(x => x.q), 'retry');
