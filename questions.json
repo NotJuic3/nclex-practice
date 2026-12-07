@@ -28,7 +28,7 @@
       "C"
     ],
     "rationales": {
-      "C": "Targets the mistake of carrying general heart-healthy teaching over to lithium. The label says to avoid sodium restriction and keep a normal diet that includes salt. Low sodium raises the risk of lithium toxicity, and toxic levels sit close to the therapeutic range. Mechanism: the kidney handles lithium much like sodium, so when sodium is low it holds on to more lithium.",
+      "C": "Cutting salt is sound heart-healthy advice in general, but it does not apply to a client taking lithium. The label says to avoid sodium restriction and keep a normal diet that includes salt. Low sodium raises the risk of lithium toxicity, and toxic levels sit close to the therapeutic range. Mechanism: the kidney handles lithium much like sodium, so when sodium is low it holds on to more lithium.",
       "A": "Correct teaching. The label calls for adequate fluid intake, and long sweating lowers tolerance to lithium.",
       "B": "Correct teaching. Levels are drawn immediately before the next dose (a trough).",
       "D": "Correct teaching. NSAIDs can raise lithium levels."
@@ -96,9 +96,9 @@
     ],
     "rationales": {
       "D": "Fever, weakness and sore throat are the signs the label tells patients to report immediately, because clozapine can cause severe neutropenia. The label says to interrupt clozapine and obtain an ANC when fever reaches 38.5°C (101.3°F) or higher, and this client is at 38.6°C. The provider needs to know now so the neutrophil count (ANC) can be checked. Mechanism: with too few neutrophils, a minor infection can become serious fast.",
-      "A": "Targets treating the symptom instead of reporting it. Fever and sore throat in a client on clozapine are reasons to notify the provider, and waiting an hour delays the ANC.",
-      "B": "Targets reading the sore throat as a minor cold. In a client on clozapine it is a warning sign.",
-      "C": "Targets a real clozapine risk that doesn't match these cues. Orthostatic hypotension is a boxed warning, but it isn't what fever and sore throat point to."
+      "A": "Lowering the fever may feel like helpful care, yet it treats the symptom rather than getting it reported. Fever and sore throat in a client on clozapine are reasons to notify the provider, and waiting an hour delays the ANC.",
+      "B": "A sore throat can look like a minor cold, but the client's medication changes how it should be read. In a client on clozapine it is a warning sign.",
+      "C": "Choosing a real clozapine risk is not enough; the action has to fit the client's findings. Orthostatic hypotension is a boxed warning, but it isn't what fever and sore throat point to."
     },
     "note": "",
     "framework": "Safety: a possibly life-threatening adverse effect comes first",
@@ -167,9 +167,9 @@
     ],
     "rationales": {
       "A": "Sertraline is contraindicated within 14 days of stopping an MAOI, and phenelzine is an MAOI. Only 5 days have passed, so the nurse holds the dose and questions the order. Mechanism: both drugs raise serotonin, and together they can cause serotonin syndrome.",
-      "B": "Targets the belief that monitoring makes a contraindicated drug safe. The label says to avoid the combination, not to watch for it.",
-      "C": "Targets a compromise that sounds cautious. Changing the dose is outside RN scope, and any amount is still contraindicated.",
-      "D": "Targets focusing on a minor side effect and missing the interaction. Giving the drug at all is the error."
+      "B": "Close monitoring can sound like a safe middle ground, but watching for a reaction does not make a contraindicated drug safe to give. The label says to avoid the combination, not to watch for it.",
+      "C": "A reduced dose sounds cautious, but it is still a compromise with a combination that should not be given. Changing the dose is outside RN scope, and any amount is still contraindicated.",
+      "D": "Food with the dose eases stomach upset, but that minor concern draws attention away from the drug interaction. Giving the drug at all is the error."
     },
     "note": "",
     "framework": "Safety",
@@ -230,9 +230,9 @@
     ],
     "rationales": {
       "B": "High fever with muscle rigidity are the core signs of neuroleptic malignant syndrome (NMS). The label calls for stopping the antipsychotic immediately and intensive treatment, so the provider must know now.",
-      "A": "Targets treating every movement effect as an emergency. Restlessness and pacing fit akathisia, an extrapyramidal effect to report, but not ahead of NMS.",
+      "A": "Every movement effect of haloperidol deserves attention, but not every one is an emergency. Restlessness and pacing fit akathisia, an extrapyramidal effect to report, but not ahead of NMS.",
       "C": "Same mistake. Tremor, stiffness and slow, shuffling movements fit pseudoparkinsonism, an extrapyramidal effect that is reportable but not urgent next to NMS.",
-      "D": "Targets overrating a common, manageable effect. Dizziness on standing needs fall precautions, not an immediate call ahead of NMS."
+      "D": "Lightheadedness on standing is real and worth managing, but it is not the finding that needs an immediate call. Dizziness on standing needs fall precautions, not an immediate call ahead of NMS."
     },
     "note": "",
     "framework": "Safety: the life-threatening finding first",
@@ -304,9 +304,9 @@
     "rationales": {
       "A": "Dry sausages such as pepperoni are on the label's avoid list.",
       "C": "Sauerkraut is on the avoid list.",
-      "D": "Targets the belief that the alcohol is the problem. The label lists alcohol-free and reduced-alcohol beer and wine too.",
-      "B": "Targets the overcorrection \"avoid all meat.\" The label's list names only certain meats and fish: pickled herring, liver, dry sausage, meat extract, and spoiled or badly stored protein. Fresh beef isn't on it.",
-      "E": "Targets confusing them with broad (fava) bean pods, which are on the list. Green beans aren't on any avoid list."
+      "D": "Removing the alcohol does not take beer off the list; the concern with these drinks is not the alcohol itself. The label lists alcohol-free and reduced-alcohol beer and wine too.",
+      "B": "Some meats are on the list, but that does not mean all meat must be avoided.\" The label's list names only certain meats and fish: pickled herring, liver, dry sausage, meat extract, and spoiled or badly stored protein. Fresh beef isn't on it.",
+      "E": "Fresh green beans are easy to mix up with broad (fava) bean pods, which do appear on the avoid list. Green beans aren't on any avoid list."
     },
     "note": "Mechanism: phenelzine blocks the enzyme that breaks down tyramine, so tyramine-rich foods can trigger a hypertensive crisis. The label lists crisis signs as occipital headache, palpitations and neck stiffness, and tells patients to report headache promptly.",
     "framework": "",
@@ -366,7 +366,7 @@
       "B"
     ],
     "rationales": {
-      "B": "Targets the belief that the shot ends the emergency. After epinephrine for anaphylaxis, the child still goes to an emergency department, where clients are watched for 4 to 8 hours for rebound or delayed reactions. The RN action, reteaching, is implied.",
+      "B": "This statement is the one needing follow-up because it treats the injection as the end of the emergency. After epinephrine for anaphylaxis, the child still goes to an emergency department, where clients are watched for 4 to 8 hours for rebound or delayed reactions. The RN action, reteaching, is implied.",
       "A": "Correct teaching. The auto-injector is given into the thigh, on the anterolateral (outer front) side.",
       "C": "Correct teaching. A medical alert bracelet is advised for clients with food allergies.",
       "D": "Correct teaching. Reading ingredient and food labels is part of food-allergy teaching."
@@ -434,9 +434,9 @@
     ],
     "rationales": {
       "C": "A crying child pulling at the probe, with a chaotic waveform, points to a false reading from movement or probe placement. The nurse checks the child before treating the number, and checking breathing is the airway and breathing check. If the child looks well, the next step is fixing the probe; in toddlers it can go on the big toe to stop them pulling at it.",
-      "A": "Targets the habit of treating a low number on sight. SpO2 is an estimate and not always accurate, and the nurse first confirms the reading is real.",
-      "B": "Targets escalating before confirming. A nurse with a low reading rechecks the vitals and the oximeter before calling for help.",
-      "D": "Targets dismissing the alarm. A reading of 82% has to be checked now, not in 15 minutes, because it might be real."
+      "A": "Reaching for oxygen at the sight of a low number skips a step when a crying, moving child is producing a jagged waveform. SpO2 is an estimate and not always accurate, and the nurse first confirms the reading is real.",
+      "B": "Calling for help can seem like the safest move, but here it comes before anyone knows whether the 82% is accurate. A nurse with a low reading rechecks the vitals and the oximeter before calling for help.",
+      "D": "A crying child tugging at the probe makes the alarm easy to write off as motion, yet silencing it skips the check. A reading of 82% has to be checked now, not in 15 minutes, because it might be real."
     },
     "note": "",
     "framework": "Assess before acting, within ABCs",
@@ -505,9 +505,9 @@
     ],
     "rationales": {
       "D": "New low back pain, chills and flushing in the first minutes of a transfusion are cues of a hemolytic reaction. When a reaction is suspected, the nurse stops the transfusion at once, then notifies the provider and stays to monitor. \"Assess first\" doesn't win here because the cues already answer the question an assessment would ask.",
-      "A": "Targets the \"assess first\" reflex applied too late. Vitals matter, but they come after the blood is stopped.",
-      "B": "Targets the right action in the wrong order. Notifying the provider follows stopping the transfusion.",
-      "C": "Targets a half measure. Slowing a transfusion is a provider's choice for some reactions; the nurse's action for a suspected reaction is to stop it."
+      "A": "Assessing first is a sound habit, but here it delays the step that has to come before it. Vitals matter, but they come after the blood is stopped.",
+      "B": "Reporting the reaction is the right action, just not as the first step. Notifying the provider follows stopping the transfusion.",
+      "C": "Slowing the blood can feel like a careful middle path, but it is a half measure for a suspected reaction. Slowing a transfusion is a provider's choice for some reactions; the nurse's action for a suspected reaction is to stop it."
     },
     "note": "",
     "framework": "Safety: remove the source of harm first",
@@ -571,7 +571,7 @@
     ],
     "rationales": {
       "C": "Nothing goes between the teeth of a client who is seizing: no fingers and no barrier.",
-      "A": "Correct care. Targets the instinct to hold limbs still. The body is allowed to move freely.",
+      "A": "Correct care. Holding the limbs still can feel protective, but letting them move is part of safe seizure care. The body is allowed to move freely.",
       "B": "Correct care. Side-lying keeps the tongue from blocking the airway, and a pillow supports the head.",
       "D": "Correct care. Eyeglasses and items around the neck are removed if possible."
     },
@@ -633,9 +633,9 @@
     ],
     "rationales": {
       "A": "A pad filled in less than an hour means too much bleeding, so the uterus gets checked right away. Uterine atony is the most common cause of early postpartum hemorrhage, and finding a boggy fundus leads straight to fundal massage, the usual first step to slow the bleeding. The assessment chosen is the one that finds the most likely cause.",
-      "B": "Targets the reflex of replacing volume first. A bolus in hemorrhage is given as prescribed, and the stem states no order. It also treats the loss without finding the cause.",
-      "C": "Targets choosing the wrong assessment. Weighing pads measures blood loss accurately, but it doesn't find or stop the cause.",
-      "D": "Targets calling before assessing. The nurse reports to the provider after checking the uterus and the pulse and blood pressure."
+      "B": "Speeding up the IV feels like a fast way to respond to bleeding, but it is not the nurse's first move here. A bolus in hemorrhage is given as prescribed, and the stem states no order. It also treats the loss without finding the cause.",
+      "C": "Weighing the pad is a real assessment, but it is not the one that comes first. Weighing pads measures blood loss accurately, but it doesn't find or stop the cause.",
+      "D": "Heavy bleeding seems to call for the provider right away, but assessment comes before the call. The nurse reports to the provider after checking the uterus and the pulse and blood pressure."
     },
     "note": "",
     "framework": "Assess before acting: the assessment that finds the most likely cause",
@@ -702,10 +702,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the mistake of treating a pain check as a simple data-gathering chore. Assessment needs clinical judgment, so the RN keeps it, and a client fresh from surgery is not yet in the stable, predictable condition that delegation requires.",
+      "A": "Asking about pain can look like simple data gathering, but rating a fresh postoperative client's pain is an assessment. Assessment needs clinical judgment, so the RN keeps it, and a client fresh from surgery is not yet in the stable, predictable condition that delegation requires.",
       "B": "Routine vital signs are a task within AP competency, and the client is stable with an expected course, so the right task and right circumstance are both met. The RN still reviews the numbers and stays accountable for acting on them. Framework: Safety (five rights of delegation).",
-      "C": "Targets the belief that showing a client how to use a device is a basic skill anyone can pass on. Teaching is part of the nursing process, which the RN keeps; only elements of care can be handed off.",
-      "D": "Targets the mistake of seeing a recheck as routine. Deciding whether an intervention worked is evaluation, a step of the nursing process that requires the RN's judgment."
+      "C": "Showing a client how to use a device can look like a basic skill to hand off, but it is client teaching. Teaching is part of the nursing process, which the RN keeps; only elements of care can be handed off.",
+      "D": "Rechecking breathing after a treatment can look routine, but judging whether the treatment worked is not. Deciding whether an intervention worked is evaluation, a step of the nursing process that requires the RN's judgment."
     },
     "note": "",
     "framework": "Safety",
@@ -776,10 +776,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets the helpful-nurse instinct to fill the gap yourself. Explaining risks, benefits and alternatives is the provider's job; the nurse makes sure the client's concern reaches the provider.",
-      "B": "Targets the belief that the nurse's role ends at witnessing. A nurse who knows consent is not valid and lets it go forward without telling the provider can be held liable; documenting does not fix an uninformed consent.",
+      "A": "Filling the gap with an explanation seems helpful, but that explanation belongs to someone else. Explaining risks, benefits and alternatives is the provider's job; the nurse makes sure the client's concern reaches the provider.",
+      "B": "Witnessing the signature can seem like the full extent of the nurse's role, but the client's statement changes that. A nurse who knows consent is not valid and lets it go forward without telling the provider can be held liable; documenting does not fix an uninformed consent.",
       "C": "The client cannot describe the procedure, so the consent would not be informed. The nurse acts as advocate: stop before the signature and get the surgeon back to answer the client's questions. Framework: Safety.",
-      "D": "Targets confusion about who may consent. This client is a competent adult, so the client gives consent; a family member signs only when the client cannot consent and has legal authority to do so."
+      "D": "Turning to the spouse at the bedside may seem like a way around the problem, but it confuses who is allowed to consent. This client is a competent adult, so the client gives consent; a family member signs only when the client cannot consent and has legal authority to do so."
     },
     "note": "",
     "framework": "Safety",
@@ -847,9 +847,9 @@
     ],
     "rationales": {
       "A": "New restlessness is an early sign of hypoxia, and a respiratory rate that has risen from 18 to 26 is above the normal adult range (tachypnea). In a client whose lungs are already involved, these cues point to breathing that is getting worse, so this client comes first. Framework: ABCs.",
-      "B": "Targets the habit of reacting to the most abnormal number. The pressure is high, but the dose is about to be given and nothing here threatens airway or breathing.",
-      "C": "Targets the pull of the client who is asking for help. Pain matters and should be treated soon, but a client who can rate pain and request medication is not showing an airway or breathing problem.",
-      "D": "Targets fixation on an out-of-range lab value. The glucose is above normal and will be addressed with the morning care, but nothing here threatens airway or breathing."
+      "B": "The blood pressure is the most abnormal number on the list, but the highest number does not set the priority. The pressure is high, but the dose is about to be given and nothing here threatens airway or breathing.",
+      "C": "A client asking for relief pulls attention, but a request for help is not the same as an urgent threat. Pain matters and should be treated soon, but a client who can rate pain and request medication is not showing an airway or breathing problem.",
+      "D": "An out-of-range lab value draws the eye, but an abnormal number alone does not make a client the priority. The glucose is above normal and will be addressed with the morning care, but nothing here threatens airway or breathing."
     },
     "note": "",
     "framework": "ABCs",
@@ -916,9 +916,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Wrong (this action is appropriate). Targets the belief that family members are automatically entitled to updates. Requiring the code word the client set up protects the client's information even from relatives.",
+      "A": "Wrong (this action is appropriate). Asking a family member for a code word can seem unnecessary, but relatives are not automatically entitled to updates. Requiring the code word the client set up protects the client's information even from relatives.",
       "B": "Wrong (this action is appropriate). Logging off after each use keeps others from viewing protected health information on an unattended screen.",
-      "C": "Wrong (this action is appropriate). Targets overcorrection, the idea that any discussion of results is a breach. Sharing results with a nurse caring for the client, in a private space, is a need-to-know exchange.",
+      "C": "Wrong (this action is appropriate). Discussing lab results can feel like a privacy risk, but not every conversation about results is a breach. Sharing results with a nurse caring for the client, in a private space, is a need-to-know exchange.",
       "D": "Correct (this is the unsafe action). Saying who the client is and revealing a test result in a public space lets visitors, who play no part in the client's care, overhear protected information. That violates the client's privacy and confidentiality even though the intended listener is a coworker. The charge nurse should stop the conversation. Framework: Safety."
     },
     "note": "",
@@ -986,10 +986,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the instinct to get the medication in at any cost. Giving a medication a competent client has refused, without consent, violates autonomy and can be battery.",
+      "A": "Hiding the pill gets the dose in, but the goal is not to give the medication at any cost. Giving a medication a competent client has refused, without consent, violates autonomy and can be battery.",
       "B": "A competent client has the right to refuse, but the refusal should follow education about the medication. Asking what is behind the refusal and explaining the medication's purpose lets the client make an informed choice. If the client still declines, the nurse respects that. Framework: Assess before acting.",
-      "C": "Targets skipping a step. Documenting the refusal and notifying the provider are required, but they come after the client has been given information about the medication, not before.",
-      "D": "Targets treating one declined dose like a client leaving against medical advice. A signed refusal form is not the first step here; the priority is education, then documentation and provider notification."
+      "C": "Documenting and notifying are correct steps, but taking them now skips one that comes first. Documenting the refusal and notifying the provider are required, but they come after the client has been given information about the medication, not before.",
+      "D": "A refusal form can seem like solid protection, but one declined dose is not the same as leaving against medical advice. A signed refusal form is not the first step here; the priority is education, then documentation and provider notification."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -1056,10 +1056,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Wrong (this action is appropriate). Targets the student who thinks a client who just hit staff should stay strapped down. Hourly release with a skin check is required, not optional: a limb that cannot move under a strap can break down into a pressure injury.",
-      "B": "Wrong (this action is appropriate). Targets the student who sees charting as optional during a crisis. The record has to show what the client did that called for restraint and which gentler options were tried first, so this charting is part of correct care.",
+      "A": "Wrong (this action is appropriate). Releasing restraints on a client who just struck staff can feel risky, yet that history does not change the routine. Hourly release with a skin check is required, not optional: a limb that cannot move under a strap can break down into a pressure injury.",
+      "B": "Wrong (this action is appropriate). Charting can look like a lower priority in the middle of a crisis, but restraint use carries its own documentation requirements. The record has to show what the client did that called for restraint and which gentler options were tried first, so this charting is part of correct care.",
       "C": "Correct (this is the unsafe action). A PRN order would let staff put the client back in restraints later without anyone deciding again that it is needed. PRN and standing restraint orders are both prohibited, and restraint is used only after everything else has failed and ended promptly, so the charge nurse stops the request. Framework: Safety (least restrictive care, legal requirements for restraint).",
-      "D": "Wrong (this action is appropriate). Targets the student who assumes a restraint order lasts a full day. For an adult, the order runs out at the 4-hour mark, when the provider either writes a new one or ends restraint, so calling before then is correct."
+      "D": "Wrong (this action is appropriate). A restraint order can seem to last a full day, but for an adult it runs out much sooner. For an adult, the order runs out at the 4-hour mark, when the provider either writes a new one or ends restraint, so calling before then is correct."
     },
     "note": "",
     "framework": "Safety",
@@ -1142,9 +1142,9 @@
     ],
     "rationales": {
       "A": "Measles spreads on droplet nuclei, which hang in the air. Until a negative-pressure room is free, masking the client is one of the interim steps for airborne precautions.",
-      "B": "Targets the student who waits for a confirmed diagnosis. Transmission-based precautions apply to known or suspected infection and start as soon as the client presents with signs of it.",
+      "B": "Waiting for lab confirmation can seem like the careful approach, but precautions do not wait on a diagnosis. Transmission-based precautions apply to known or suspected infection and start as soon as the client presents with signs of it.",
       "C": "While the client waits for a negative-pressure room, a single room whose door stays shut goes along with the client's mask as the interim plan.",
-      "D": "Targets the student who thinks a mask makes leaving the room safe. A client on transmission-based precautions should leave the room only when it is essential; walking for comfort is not.",
+      "D": "A mask can seem to make a hallway walk safe, but it does not change when a client on precautions may leave the room. A client on transmission-based precautions should leave the room only when it is essential; walking for comfort is not.",
       "E": "Measles particles are small enough to float in room air, and an N95 (or higher) respirator, fit-tested to the nurse, seals tightly enough to protect the person wearing it. A surgical mask is meant for large droplets, the droplet-precautions problem, so it is not enough here. Framework: Safety (break the chain of airborne transmission)."
     },
     "note": "",
@@ -1221,9 +1221,9 @@
     ],
     "rationales": {
       "A": "Correct (this is the unsafe action). Alcohol does not kill C. difficile spores, so hand hygiene after caring for this client must be done with soap and water. Hand hygiene is still required after glove removal; the AP chose the wrong method, so the nurse should intervene. Framework: Safety (infection prevention).",
-      "B": "Wrong (this action is appropriate). Targets the student who thinks gloves alone are enough. Contact precautions call for a gown and gloves whenever the client is touched.",
-      "C": "Wrong (this action is appropriate). Targets the student who thinks shared equipment is fine if wiped later. Contact precautions call for disposable or dedicated equipment for the client.",
-      "D": "Wrong (this action is appropriate). Targets the student who believes PPE comes off outside the door. Gown and gloves are discarded before leaving the room so contamination stays inside."
+      "B": "Wrong (this action is appropriate). Gloves can seem like enough protection on their own, but contact precautions ask for more. Contact precautions call for a gown and gloves whenever the client is touched.",
+      "C": "Wrong (this action is appropriate). Borrowing a hall thermometer and wiping it later can seem acceptable, but that is not how equipment works under contact precautions. Contact precautions call for disposable or dedicated equipment for the client.",
+      "D": "Wrong (this action is appropriate). Taking PPE off outside the door can seem like the cleaner option, but removing it inside is correct. Gown and gloves are discarded before leaving the room so contamination stays inside."
     },
     "note": "",
     "framework": "Safety",
@@ -1295,9 +1295,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the act-on-the-first-finding instinct. A stage I injury is defined by redness that does not blanch; until blanching is checked, the nurse cannot call this a pressure injury, and redness after lying in one position can be temporary.",
-      "B": "Targets the student who skips straight to intervention. Prophylactic dressings are a valid prevention measure for high-risk areas, but the nurse first needs to know what the redness is, because that guides the plan.",
-      "C": "Targets the student who focuses on heels as a pressure point and forgets the sacrum. Putting the client back on the back puts pressure on the same red area; positions should alternate between the sides and back.",
+      "A": "It is tempting to name the injury as soon as the redness appears, but one more check is needed before that label fits. A stage I injury is defined by redness that does not blanch; until blanching is checked, the nurse cannot call this a pressure injury, and redness after lying in one position can be temporary.",
+      "B": "A protective dressing is a reasonable idea, yet intervening before the redness is understood gets the order backward. Prophylactic dressings are a valid prevention measure for high-risk areas, but the nurse first needs to know what the redness is, because that guides the plan.",
+      "C": "Floating the heels protects one pressure point while the red area over the sacrum gets overlooked. Putting the client back on the back puts pressure on the same red area; positions should alternate between the sides and back.",
       "D": "Blanching is part of skin assessment. Skin that lightens under light pressure and then returns to its color has intact blood flow, and redness after 2 hours in one position can take 60 to 90 minutes to fade. Redness that does not blanch on intact skin is a stage I pressure injury. This finding decides the next step. Framework: Assess before acting."
     },
     "note": "",
@@ -1374,10 +1374,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the student who applies food-storage logic at the bedside. Feedings are given at room temperature to reduce gastric distress.",
+      "A": "Keeping formula cold makes sense for storage, but that logic does not carry over to giving a feeding. Feedings are given at room temperature to reduce gastric distress.",
       "B": "Flushing with water before and after each feeding keeps the tube from clogging and is part of routine enteral feeding care. Framework: Safety (keep the feeding route working and free of complications).",
-      "C": "Targets the student who puts pressure-injury prevention ahead of airway risk. The head of the bed stays raised 30 to 45 degrees as tolerated during feedings to lower the risk of aspiration.",
-      "D": "Targets the student who tries to make up a missed schedule. The nurse keeps the feeding at the prescribed rate; a slow, steady rate lowers the risk of aspiration and gastric distress, so speeding it up to catch up is unsafe."
+      "C": "Relieving sacral pressure is a worthy goal, but during a feeding it cannot come ahead of airway safety. The head of the bed stays raised 30 to 45 degrees as tolerated during feedings to lower the risk of aspiration.",
+      "D": "Catching up after a late feeding feels responsible, yet a missed schedule is not something to make up with speed. The nurse keeps the feeding at the prescribed rate; a slow, steady rate lowers the risk of aspiration and gastric distress, so speeding it up to catch up is unsafe."
     },
     "note": "",
     "framework": "Safety",
@@ -1457,9 +1457,9 @@
     "rationales": {
       "A": "The supine position is the safest sleep position, and it applies to naps as well as nights; a common error is using it only at night.",
       "B": "Overheating raises SIDS risk, and loose blankets are soft bedding. A sleep sack keeps the baby warm without anything loose in the crib.",
-      "C": "Targets the old belief that a baby on the back will choke on spit-up. Side-lying is not the safest position, and a rolled towel adds soft material to the sleep space.",
+      "C": "Side positioning grows out of an old worry that a baby on the back will choke on spit-up. Side-lying is not the safest position, and a rolled towel adds soft material to the sleep space.",
       "D": "Room-sharing is recommended; bed-sharing is not. Parents often hear these as the same advice, so the teaching names both halves.",
-      "E": "Targets the protective instinct to pad the crib. Bumper pads are soft bedding and should be removed from the sleep space along with pillows and toys."
+      "E": "Padding the crib comes from a protective instinct that works against safe sleep here. Bumper pads are soft bedding and should be removed from the sleep space along with pillows and toys."
     },
     "note": "",
     "framework": "Safety",
@@ -1519,10 +1519,10 @@
       "C"
     ],
     "rationales": {
-      "A": "This statement is accurate: the safest spot for an infant seat is the middle of the back seat. Targets the student who thinks a seat the driver can see (front) is better.",
-      "B": "This statement is accurate: infants ride rear-facing because a rear-facing seat supports the head and neck better than a forward-facing one. Targets the student who thinks forward-facing is acceptable for a newborn.",
+      "A": "This statement is accurate: the safest spot for an infant seat is the middle of the back seat. Keeping the baby within the driver's view can seem better, but it does not outweigh the safety of the back seat.",
+      "B": "This statement is accurate: infants ride rear-facing because a rear-facing seat supports the head and neck better than a forward-facing one. Forward-facing can seem acceptable for any car seat, but it does not suit a newborn.",
       "C": "Correct (needs further teaching). Lap-holding is never safe in a moving car. The parent wearing a seat belt does not change that, and neither does a short trip. Every state requires infants to ride in a car seat. Framework: Safety.",
-      "D": "This statement is accurate. A well-installed seat barely budges: when the parent pulls on it, sideways or forward and back, it should give an inch or less. Targets the student who does not recognize this installation check."
+      "D": "This statement is accurate. A well-installed seat barely budges: when the parent pulls on it, sideways or forward and back, it should give an inch or less. This one-inch tug check may be unfamiliar, but it is a sound way to confirm a secure installation."
     },
     "note": "",
     "framework": "Safety",
@@ -1587,9 +1587,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the student who is uncomfortable asking the client. Secondhand information from a peer is unreliable, breaches the client's privacy, and delays the one assessment that matters: what the client says.",
-      "B": "Targets a common myth. Asking about suicide does not plant the idea, and clients are often relieved to talk about it openly.",
-      "C": "Targets the act-first instinct. Removing hazards is part of suicide precautions, but here the nurse does not yet know whether the client is suicidal or by what method, and leaving would leave a possibly at-risk client alone. Asking takes seconds and tells the nurse which precautions are needed.",
+      "A": "Discomfort with asking about suicide directly can push the conversation toward a peer instead of the client. Secondhand information from a peer is unreliable, breaches the client's privacy, and delays the one assessment that matters: what the client says.",
+      "B": "Steering clear of the topic can feel protective, but that worry rests on a myth. Asking about suicide does not plant the idea, and clients are often relieved to talk about it openly.",
+      "C": "Removing hazards feels urgent, but it puts action ahead of finding out what the client intends. Removing hazards is part of suicide precautions, but here the nurse does not yet know whether the client is suicidal or by what method, and leaving would leave a possibly at-risk client alone. Asking takes seconds and tells the nurse which precautions are needed.",
       "D": "Giving away personal items and withdrawal are warning signs of suicidal thinking, and depression is a major risk factor. The first step is to ask directly; if the answer is yes, the nurse asks about method to judge risk and starts precautions. Framework: Assess before acting."
     },
     "note": "",
@@ -1659,9 +1659,9 @@
     ],
     "rationales": {
       "A": "New confusion with fever, marked tachycardia, and heavy sweating, 2 to 4 days after the last drink, fits delirium tremens. DTs are severe withdrawal, a medical emergency with risk of death from cardiovascular complications and hyperthermia. Framework: ABCs (circulation is unstable).",
-      "B": "Targets the student who reacts to the client still asking for alcohol. Anxiety, mild tremor, headache, and craving are early, mild withdrawal symptoms. This client should be assessed with the CIWA-Ar soon, but is not unstable now.",
-      "C": "Targets the instinct to treat any vomiting as an airway threat. Nausea and vomiting are part of mild withdrawal, and this client is alert. The real concern is a fall walking to the bathroom alone, which assistance can address after the unstable client is seen.",
-      "D": "Targets the student who equates the longest withdrawal with the sickest client. Poor sleep is a mild symptom, and a CIWA-Ar score under 10 usually does not call for medical management."
+      "B": "A client still asking for a drink can sound alarming, but craving by itself does not signal instability. Anxiety, mild tremor, headache, and craving are early, mild withdrawal symptoms. This client should be assessed with the CIWA-Ar soon, but is not unstable now.",
+      "C": "Vomiting can raise airway concerns, but not every episode in an alert client is an airway threat. Nausea and vomiting are part of mild withdrawal, and this client is alert. The real concern is a fall walking to the bathroom alone, which assistance can address after the unstable client is seen.",
+      "D": "The longest time since the last drink can suggest the sickest client, but the length of withdrawal does not set the priority. Poor sleep is a mild symptom, and a CIWA-Ar score under 10 usually does not call for medical management."
     },
     "note": "",
     "framework": "ABCs",
@@ -1733,10 +1733,10 @@
       "B"
     ],
     "rationales": {
-      "A": "This statement is accurate: the client should be alcohol-free for at least 12 hours before starting, to avoid a reaction. Targets the student who thinks the drug can start right away.",
+      "A": "This statement is accurate: the client should be alcohol-free for at least 12 hours before starting, to avoid a reaction. Starting the drug right away may seem fine, but the waiting period before the first dose matters.",
       "B": "Correct (needs further teaching). Disulfiram blocks the breakdown of acetaldehyde, so even small amounts of alcohol can cause flushing, nausea, vomiting, and headache. Clients must avoid hidden sources such as mouthwash, cough syrup, and hand sanitizer. Framework: Safety.",
-      "C": "This statement is accurate: a reaction can still occur for up to 2 weeks after the drug is stopped. Targets the student who assumes the effect ends with the last dose.",
-      "D": "This statement is accurate: clients should tell other providers they take the drug. Targets the student who treats this as optional."
+      "C": "This statement is accurate: a reaction can still occur for up to 2 weeks after the drug is stopped. The effect of the drug can seem to end with the last dose, but the need to avoid alcohol continues past that point.",
+      "D": "This statement is accurate: clients should tell other providers they take the drug. Telling other providers can seem like an optional courtesy, but it is part of taking this drug safely."
     },
     "note": "",
     "framework": "Safety",
@@ -1804,9 +1804,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the belief that more energy means less risk. Early in treatment, energy often returns before hopelessness lifts, which can raise suicide risk, so monitoring should not be reduced.",
-      "B": "Targets the student who reads returning energy as a harmful drug effect. Antidepressants can take about 2 weeks to begin working, so more energy at this point is expected. Holding the dose does nothing for the real risk, which is suicide, not overstimulation.",
-      "C": "Targets the student who trusts an empty cup. A client at risk may palm or pocket the tablet and stockpile doses for an overdose. An empty cup does not prove the dose was swallowed.",
+      "A": "More energy and self-care can look like reduced risk, yet improvement in energy does not mean the danger has passed. Early in treatment, energy often returns before hopelessness lifts, which can raise suicide risk, so monitoring should not be reduced.",
+      "B": "Returning energy can be misread as a drug problem, which shifts attention away from the client's hopelessness. Antidepressants can take about 2 weeks to begin working, so more energy at this point is expected. Holding the dose does nothing for the real risk, which is suicide, not overstimulation.",
+      "C": "Checking the cup afterward can feel like enough follow-up, but it leaves the client alone with the dose. A client at risk may palm or pocket the tablet and stockpile doses for an overdose. An empty cup does not prove the dose was swallowed.",
       "D": "This young adult is early in antidepressant therapy, still feels hopeless, and now has the energy to act. Antidepressants carry a boxed warning for suicidal thinking in clients under 24. Watching the client swallow each dose prevents hoarding for an overdose. Framework: Safety."
     },
     "note": "",
@@ -1875,10 +1875,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets escalating to the rescue drug for any low reading. Glucagon is reserved for a client whose glucose is too low for the 15-15 approach or who cannot eat or drink or is unconscious; this client is alert and swallowing.",
-      "B": "Targets the over-learned 'confirm before you treat' habit. The meter value matches the symptoms (shakiness, sweating, clamminess), and hypoglycemia must be treated without delay; waiting for a lab result leaves the brain short of glucose.",
+      "A": "Glucagon is the rescue drug for hypoglycemia, but a low reading alone does not call for it. Glucagon is reserved for a client whose glucose is too low for the 15-15 approach or who cannot eat or drink or is unconscious; this client is alert and swallowing.",
+      "B": "Confirming before treating is a well-learned habit, yet here it costs time the client cannot spare. The meter value matches the symptoms (shakiness, sweating, clamminess), and hypoglycemia must be treated without delay; waiting for a lab result leaves the brain short of glucose.",
       "C": "A reading of 62 mg/dL is below the 70 mg/dL lower limit and falls in the mild range (55-69 mg/dL) that the 15-15 rule treats: about 15 g of fast carbohydrate (roughly 4 oz of juice), then a recheck in 15 minutes, repeated until the glucose is above 70 mg/dL. The protocol in the stem authorizes it, and the event is then reported to the provider and at handoff. Framework: Safety (low glucose starves the brain and can progress to coma).",
-      "D": "Targets 'feeding the client fixes it.' The 15-15 rule calls for a measured 15 g of fast carbohydrate and a recheck at 15 minutes; a mixed meal and a recheck an hour or more later does not confirm the glucose has recovered."
+      "D": "Serving lunch seems like a natural fix for low glucose, but it swaps a structured protocol for a general meal.' The 15-15 rule calls for a measured 15 g of fast carbohydrate and a recheck at 15 minutes; a mixed meal and a recheck an hour or more later does not confirm the glucose has recovered."
     },
     "note": "",
     "framework": "Safety",
@@ -1943,9 +1943,9 @@
     ],
     "rationales": {
       "A": "One machine value that breaks sharply from a stable trend has to be confirmed before anyone acts on it. When an automatic cuff reads high, a pressure taken by hand, with a cuff sized to the client's arm, is the more trustworthy measurement. At the same time the nurse checks for effects of a high pressure, such as vision change, headache, dizziness, chest pain, or shortness of breath. What the nurse does next depends on the confirmed value together with any symptoms the client reports. Framework: Assess before acting.",
-      "B": "Targets the habit of treating a number as soon as an order's parameter seems to be met. The parameter is met only if the value is real; giving an IV antihypertensive on an unconfirmed automated reading risks dropping the pressure of a client whose true value may be near baseline.",
-      "C": "Targets normalcy bias (the client looks comfortable, so the machine must be wrong). A sharp change from trend must be verified and acted on now, not deferred to the next routine check.",
-      "D": "Targets reflexive escalation. Calling before confirming the reading and assessing the client gives the provider an unverified number and no clinical picture; the nurse calls after the manual recheck and focused assessment if the elevation is real."
+      "B": "An order whose parameter appears to be met invites quick action, but the number has to be trusted first. The parameter is met only if the value is real; giving an IV antihypertensive on an unconfirmed automated reading risks dropping the pressure of a client whose true value may be near baseline.",
+      "C": "A comfortable-looking client can make the machine seem wrong, but that impression is not a reason to wait. A sharp change from trend must be verified and acted on now, not deferred to the next routine check.",
+      "D": "Escalating straight away feels responsible, yet the call carries more weight after the reading is checked. Calling before confirming the reading and assessing the client gives the provider an unverified number and no clinical picture; the nurse calls after the manual recheck and focused assessment if the elevation is real."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -2006,10 +2006,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets 'assess before acting' applied when the cue already demands action. The opening is visible and the risk (air entering the pleural space) is immediate; the nurse seals the site first and then assesses respiratory rate, oxygen saturation, and breath sounds.",
+      "A": "Assessing before acting is usually sound, but an open chest wound already tells the nurse what to do. The opening is visible and the risk (air entering the pleural space) is immediate; the nurse seals the site first and then assesses respiratory rate, oxygen saturation, and breath sounds.",
       "B": "A dislodged chest tube leaves an opening into the pleural space. An occlusive dressing taped on three edges seals against the skin on inspiration so room air cannot enter, and lets trapped air escape through the open edge on exhalation. Afterward the nurse assesses respiratory status. Framework: ABCs (breathing).",
-      "C": "Targets fixing the problem directly. Placing a chest tube is a provider procedure, outside RN scope; the nurse's job is to cover the site.",
-      "D": "Targets delegating the fix upward first. Tube replacement is a provider procedure that takes time; leaving the site open while waiting allows air to enter. Covering the site comes first."
+      "C": "Fixing the problem directly at the source sounds efficient, but this fix is not a nursing action. Placing a chest tube is a provider procedure, outside RN scope; the nurse's job is to cover the site.",
+      "D": "Handing the fix to the provider first seems logical, but it skips what the nurse can do immediately. Tube replacement is a provider procedure that takes time; leaving the site open while waiting allows air to enter. Covering the site comes first."
     },
     "note": "",
     "framework": "ABCs",
@@ -2077,9 +2077,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets 'fix the number fast.' Speed is exactly the danger with IV potassium: a rapid load can trigger a life-threatening heart rhythm. That is why it runs only on a pump over several hours and is never pushed, not even slowly.",
-      "B": "Targets choosing a reasonable step that is not the most urgent one. Raising dietary potassium is a valid part of treatment, and foods such as bananas supply it, but teaching can wait: it does nothing about the immediate danger of a deadly heart rhythm.",
-      "C": "Targets giving scheduled medications on autopilot. Potassium-wasting diuretics are a cause of hypokalemia, and loop diuretics such as furosemide carry potassium out with sodium, so another dose now would add to the deficit. It is not the action to take first.",
+      "A": "A low level invites a push to fix the number fast, but correcting it safely matters more than correcting it quickly.' Speed is exactly the danger with IV potassium: a rapid load can trigger a life-threatening heart rhythm. That is why it runs only on a pump over several hours and is never pushed, not even slowly.",
+      "B": "Raising dietary potassium is a valid part of treatment, and foods such as bananas supply it, but teaching can wait: it does nothing about the immediate danger of a deadly heart rhythm.",
+      "C": "A dose on the schedule can seem routine to give, but scheduled medications still need a check against the client's current condition. Potassium-wasting diuretics are a cause of hypokalemia, and loop diuretics such as furosemide carry potassium out with sodium, so another dose now would add to the deficit. It is not the action to take first.",
       "D": "At 2.9 the client is under the 3.0 line where hypokalemia can get worse quickly, and the cramps and weakness show it is already causing symptoms. What can kill this client is a heart rhythm problem, so getting the ECG on screen comes first; watching it nonstop lets the nurse catch a rhythm change as it starts. Framework: ABCs (circulation)."
     },
     "note": "",
@@ -2165,10 +2165,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets the mistake of thinking a calm-looking new admission is a simple client. The admission assessment is the RN's own work: it sets the baseline that later findings are compared against, and it depends on clinical judgment. An LPN/LVN's license usually narrows how much assessing they may do, so this client stays with the RN.",
-      "B": "Targets the habit of assigning by diagnosis and overlooking a trend. A dropping saturation together with new restlessness signals that this client's condition is changing. Care is handed to another caregiver only when the client is stable and the course is predictable, so the RN keeps this client and reassesses.",
+      "A": "A calm new admission can look like a simple client, but the work that comes with an admission is not simple. The admission assessment is the RN's own work: it sets the baseline that later findings are compared against, and it depends on clinical judgment. An LPN/LVN's license usually narrows how much assessing they may do, so this client stays with the RN.",
+      "B": "Assigning by diagnosis can miss what is happening right now, such as a change over the past hour. A dropping saturation together with new restlessness signals that this client's condition is changing. Care is handed to another caregiver only when the client is stable and the course is predictable, so the RN keeps this client and reassesses.",
       "C": "This client is stable with a predictable course, and the care needed (scheduled oral medications and basic wound care) is routine work within LPN/LVN practice. The RN still supervises and stays accountable for the assignment. Framework: Safety (match a stable, predictable client to the caregiver whose scope fits the care).",
-      "D": "Targets the assumption that an LPN/LVN can take any task an RN can do. Hospital policy often keeps blood administration out of the LPN/LVN role, and a client beginning a first transfusion needs close RN watching, so this client should stay with the RN."
+      "D": "It is easy to assume an LPN/LVN can take on anything an RN can, but the roles are not interchangeable. Hospital policy often keeps blood administration out of the LPN/LVN role, and a client beginning a first transfusion needs close RN watching, so this client should stay with the RN."
     },
     "note": "",
     "framework": "Safety",
@@ -2236,9 +2236,9 @@
     ],
     "rationales": {
       "A": "A durable power of attorney for health care names who speaks for the client once the client cannot decide. That agent (the health care proxy) is the friend, so the nurse brings the friend into the decision and acts as the client's advocate for the wishes the client set up in advance.",
-      "B": "Targets the belief that family always outranks a written designation. Next of kin is the fallback when no one has been designated; here the client already chose someone.",
-      "C": "Targets the urge to settle things with whoever is present. Family agreement does not replace the person the client legally appointed, even if the family is closer at hand.",
-      "D": "Targets the idea that loss of capacity shifts the decision to the provider. The client planned for this exact situation by naming a proxy, so the provider works with that person."
+      "B": "Family ties can seem to outrank paperwork, but a written designation carries the client's own choice. Next of kin is the fallback when no one has been designated; here the client already chose someone.",
+      "C": "Settling the decision with the family at the bedside is convenient, but convenience does not decide who speaks for the client. Family agreement does not replace the person the client legally appointed, even if the family is closer at hand.",
+      "D": "When a client cannot decide, it is tempting to treat the provider as the default decision-maker. The client planned for this exact situation by naming a proxy, so the provider works with that person."
     },
     "note": "",
     "framework": "",
@@ -2387,10 +2387,10 @@
     ],
     "rationales": {
       "A": "A low, locked bed shortens the distance to the floor and keeps the bed from rolling if the client stands up or sits on the edge.",
-      "B": "Targets the instinct to fence a confused client in. Raising both pairs of rails to keep a client from getting out of bed counts as a physical restraint, which needs its own justification and order; the texts advise caution with rails rather than routine use for fall prevention.",
+      "B": "Fencing a confused client in with rails can look like fall prevention, but it raises its own concerns. Raising both pairs of rails to keep a client from getting out of bed counts as a physical restraint, which needs its own justification and order; the texts advise caution with rails rather than routine use for fall prevention.",
       "C": "A bed exit alarm warns staff as soon as the client starts to get up, so someone can arrive before the client walks unassisted.",
       "D": "This client's falls risk comes from trying to reach the bathroom alone. Offering toileting help on a set schedule meets that need before the client acts on it. Framework: Safety (and Maslow: an unmet elimination need is what drives the unsafe behavior).",
-      "E": "Targets the wish to promote sleep. A dark room makes a confused client more likely to trip when getting up; a night light or low supplemental light is part of standard fall precautions."
+      "E": "Good sleep is a worthy goal, but here it has to be balanced against the client's attempts to get up at night. A dark room makes a confused client more likely to trip when getting up; a night light or low supplemental light is part of standard fall precautions."
     },
     "note": "",
     "framework": "Safety",
@@ -2466,10 +2466,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the right step at the wrong time. Reporting must happen right away and the facility protocol must be followed, but cleaning the wound comes before the paperwork.",
+      "A": "Reporting the stick is required, so it is easy to put it first even though it belongs a step later. Reporting must happen right away and the facility protocol must be followed, but cleaning the wound comes before the paperwork.",
       "B": "Washing the site with soap and water is the first step after a needlestick; immediate reporting and the facility's exposure protocol follow. Nothing the nurse could learn first would change this step, so the nurse acts rather than gathers more information. Framework: Safety.",
-      "C": "Targets the habit of assessing before acting. The client's status may later be checked through blood testing under the facility protocol, but no answer the client gives changes the first step, and questioning the client delays cleaning the wound.",
-      "D": "Targets jumping to the most serious-sounding step. Postexposure medication should start as soon as possible when indicated, but it follows washing and reporting through the facility's protocol."
+      "C": "Checking on the source seems like a natural place to begin, but it is not where care after a needlestick starts. The client's status may later be checked through blood testing under the facility protocol, but no answer the client gives changes the first step, and questioning the client delays cleaning the wound.",
+      "D": "Postexposure medication sounds like the most serious and therefore most urgent step, but seriousness does not set the order. Postexposure medication should start as soon as possible when indicated, but it follows washing and reporting through the facility's protocol."
     },
     "note": "",
     "framework": "Safety",
@@ -2540,9 +2540,9 @@
     ],
     "rationales": {
       "A": "A change in vision is one of the symptoms screened for at every later-pregnancy visit because it can point to a hypertensive disorder of pregnancy. It needs prompt evaluation, not watchful waiting. Framework: Safety.",
-      "B": "Targets the mistake of treating every new pregnancy symptom as a danger sign. Heartburn is a common discomfort of the second half of pregnancy: progesterone relaxes the cardiac sphincter and slows stomach emptying, and the growing uterus adds pressure. Relief measures such as staying upright after eating are appropriate. (Persistent epigastric pain is different and would need reporting.)",
+      "B": "A new symptom late in pregnancy can feel alarming, but not every change is a danger sign. Heartburn is a common discomfort of the second half of pregnancy: progesterone relaxes the cardiac sphincter and slows stomach emptying, and the growing uterus adds pressure. Relief measures such as staying upright after eating are appropriate. (Persistent epigastric pain is different and would need reporting.)",
       "C": "Fluid leaking from the vagina can mean the membranes have ruptured, so the client should call promptly rather than wait. Framework: Safety.",
-      "D": "Targets the mistake of assuming any uterine tightening is preterm labor. Irregular, painless contractions that settle with hydration fit Braxton Hicks contractions, which occur throughout pregnancy; dehydration can make them more frequent, and fluids can reduce them. Regular, painful contractions or pelvic pressure would be a different matter.",
+      "D": "Uterine tightening at 32 weeks can suggest preterm labor, but the pattern of the tightening matters. Irregular, painless contractions that settle with hydration fit Braxton Hicks contractions, which occur throughout pregnancy; dehydration can make them more frequent, and fluids can reduce them. Regular, painful contractions or pelvic pressure would be a different matter.",
       "E": "A kick count that does not reach 10 movements in a 2-hour window is a reason to call the provider promptly, because less fetal activity can reflect fetal stress or poor placental perfusion. Framework: Safety."
     },
     "note": "",
@@ -2614,10 +2614,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the mix-up of growth benchmarks: doubling birth weight is expected at about 5 months. At 12 months, a weight that has only doubled suggests the infant is falling behind expected growth.",
+      "A": "Doubling birth weight is a real growth benchmark, but it belongs to an earlier age than 12 months. At 12 months, a weight that has only doubled suggests the infant is falling behind expected growth.",
       "B": "By the first birthday, an infant's weight is expected to be roughly three times what it was at birth; 3.4 kg x 3 = about 10.2 kg, so this infant is growing as expected.",
-      "C": "Targets confusing the infant benchmark with the toddler one: quadrupling birth weight happens over the toddler years (1 to 3), not by the first birthday. This weight at 12 months would be well above expected.",
-      "D": "Targets applying the weight-doubling rule to length. Length gain slows after 6 months (up to about 2.5 cm a month for the first 6 months, then about 1 cm a month). Even at the top of those rates, a 50 cm newborn would reach only about 71 cm by 12 months, far short of 100 cm."
+      "C": "Quadrupling birth weight is a real benchmark, but it is reached over the toddler years, not by the first birthday. This weight at 12 months would be well above expected.",
+      "D": "Doubling sounds like a familiar rule, but it is a weight benchmark and does not apply to length. Length gain slows after 6 months (up to about 2.5 cm a month for the first 6 months, then about 1 cm a month). Even at the top of those rates, a 50 cm newborn would reach only about 71 cm by 12 months, far short of 100 cm."
     },
     "note": "",
     "framework": "",
@@ -2676,9 +2676,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the urge to comfort with optimism. Telling the client not to worry is false reassurance: it is not based on facts about this client and brushes past the fear being expressed.",
-      "B": "Targets the urge to solve the problem for the client. Offering a personal opinion is giving advice, which takes the decision away from the client instead of helping the client work out their own approach.",
-      "C": "Targets the wish to point out a bright side. A remark that starts with \"at least\" minimizes the client's distress, and it also claims a fact (early detection) the nurse has not been given.",
+      "A": "Optimism can sound comforting, yet it skips past what the client is feeling right now. Telling the client not to worry is false reassurance: it is not based on facts about this client and brushes past the fear being expressed.",
+      "B": "Offering a plan can feel helpful, but solving the problem for the client is not the same as supporting the client. Offering a personal opinion is giving advice, which takes the decision away from the client instead of helping the client work out their own approach.",
+      "C": "Looking for a bright side can seem kind, but it answers a fear the client has not finished expressing. A remark that starts with \"at least\" minimizes the client's distress, and it also claims a fact (early detection) the nurse has not been given.",
       "D": "The nurse names the weight of the moment (empathy) and then asks an open-ended question, inviting the client to put specific fears into words. That keeps the conversation focused on the client's feelings and concerns."
     },
     "note": "",
@@ -2743,9 +2743,9 @@
     ],
     "rationales": {
       "A": "Correct (this is the statement that needs intervention). It flatly disputes what the client is experiencing and then dismisses the distress. Challenging a client's perception and minimizing feelings are both communication barriers; they erode trust and make the client less likely to share what the voices are saying. The nurse should step in and model a response that acknowledges the experience while presenting reality. Framework: Safety (a client who stops disclosing cannot be assessed for harmful content).",
-      "B": "Wrong (acceptable statement). Targets the belief that saying \"I don't hear them\" is arguing. The student states reality without debating it and names the client's feelings, which is the recommended approach.",
-      "C": "Wrong (acceptable statement). Targets the misconception that asking about the voices reinforces them. Asking about the content, especially commands to harm self, is an expected safety assessment.",
-      "D": "Wrong (acceptable statement). Targets the idea that moving the client avoids the issue. Reducing noise and distraction by going to a quieter space helps a client who is responding to internal stimuli."
+      "B": "Wrong (acceptable statement). Saying \"I don't hear any voices\" can sound like contradicting the client, yet it is an honest and supportive response. The student states reality without debating it and names the client's feelings, which is the recommended approach.",
+      "C": "Wrong (acceptable statement). Asking about the voices can seem to give them more weight, yet the question is about safety, not agreement. Asking about the content, especially commands to harm self, is an expected safety assessment.",
+      "D": "Wrong (acceptable statement). Moving to a quieter room can look like dodging what the client said, but the conversation continues there. Reducing noise and distraction by going to a quieter space helps a client who is responding to internal stimuli."
     },
     "note": "",
     "framework": "Safety",
@@ -2817,10 +2817,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets the urge to teach right away. A client in panic cannot take in new information; relaxation training belongs later, once anxiety has dropped to a level where learning is possible.",
-      "B": "Targets the habit of measuring before acting. Vital signs are already done and the cues clearly show panic; a written scale asks for reading and reasoning the client cannot manage right now, and it delays relief.",
+      "A": "Teaching a coping skill is useful, but the timing here is wrong. A client in panic cannot take in new information; relaxation training belongs later, once anxiety has dropped to a level where learning is possible.",
+      "B": "Measuring severity before acting is a familiar habit, but the cues already show what is happening. Vital signs are already done and the cues clearly show panic; a written scale asks for reading and reasoning the client cannot manage right now, and it delays relief.",
       "C": "During panic the nurse stays present, keeps a calm tone, and gives brief, repeated directions such as coaching slow breathing, which counters the rapid breathing that worsens symptoms. Framework: Maslow (breathing and physical safety come before learning or insight).",
-      "D": "Targets confusing \"reduce stimuli\" with \"leave the client alone.\" A quieter space can help, but a client in panic may lose control and must not be left unattended; the nurse stays with the client."
+      "D": "\" A quieter space can help, but a client in panic may lose control and must not be left unattended; the nurse stays with the client."
     },
     "note": "",
     "framework": "Maslow",
@@ -2888,10 +2888,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the habit of normalizing bruises in a walking toddler. Falls are common at this age, which is exactly why abuse is easy to miss; here, bruises on the trunk of a child under 4, bruises of differing ages, and a story that keeps shifting are all warning signs that call for action, not reassurance.",
+      "A": "Bruises in a walking toddler are easy to explain away, but the pattern here is not that of an ordinary fall. Falls are common at this age, which is exactly why abuse is easy to miss; here, bruises on the trunk of a child under 4, bruises of differing ages, and a story that keeps shifting are all warning signs that call for action, not reassurance.",
       "B": "Nurses are mandated reporters: the law requires them to report abuse they suspect, not only abuse that is proven. The findings go in the record in neutral, factual terms, and the concern goes to the agency the state designates, commonly child protective services, following agency policy. Framework: Safety (protecting a child who cannot protect themself).",
-      "C": "Targets the belief that a report needs proof. The duty is triggered by reasonable suspicion, and a nurse who waits and fails to report can be held liable. Investigation is the agency's job, not a precondition for reporting.",
-      "D": "Targets confusing a conclusion with a finding. The nurse documents what was seen and said (location and color of bruises, the parent's changing accounts) without assigning blame; findings should be charted in a nonjudgmental way, and an accusation in the chart is an interpretation, not an observation."
+      "C": "Waiting for proof can seem fair to the family, but the duty to report does not depend on confirmation. The duty is triggered by reasonable suspicion, and a nurse who waits and fails to report can be held liable. Investigation is the agency's job, not a precondition for reporting.",
+      "D": "Naming who caused the bruises can seem to make the report stronger, yet it moves the chart away from what was actually observed. The nurse documents what was seen and said (location and color of bruises, the parent's changing accounts) without assigning blame; findings should be charted in a nonjudgmental way, and an accusation in the chart is an interpretation, not an observation."
     },
     "note": "",
     "framework": "Safety",
@@ -2967,9 +2967,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the habit of treating the complaint before confirming it. The order makes catheterization conditional on confirmed retention, and catheterization carries infection risk, so the volume must be measured first.",
-      "B": "Targets choosing a device for convenience. No indwelling catheter has been ordered. Compared with a single straight drainage, a catheter left in the bladder raises the chance of a urinary tract infection, so it is not the device to reach for when a one-time drainage would do.",
-      "C": "Targets the idea that less fluid means less bladder discomfort. Cutting back on fluids does nothing about the urine the bladder already holds. Encouraging fluids is in fact one of the steps nurses use to help a postoperative client pass urine.",
+      "A": "Relieving discomfort right away is appealing, but the complaint still needs confirming before treatment. The order makes catheterization conditional on confirmed retention, and catheterization carries infection risk, so the volume must be measured first.",
+      "B": "A catheter that stays in place can seem more convenient, but convenience is not a reason to choose a device. No indwelling catheter has been ordered. Compared with a single straight drainage, a catheter left in the bladder raises the chance of a urinary tract infection, so it is not the device to reach for when a one-time drainage would do.",
+      "C": "Less fluid in can seem to mean less bladder discomfort, but that reasoning does not hold up. Cutting back on fluids does nothing about the urine the bladder already holds. Encouraging fluids is in fact one of the steps nurses use to help a postoperative client pass urine.",
       "D": "The client has known risk factors (lower abdominal surgery, epidural anesthesia) and cues of retention (no voiding, discomfort, urge), and noninvasive voiding measures have failed. A handheld ultrasound scanner gives the volume of urine being held without anything entering the body and without causing pain, and that number decides whether the conditional catheterization order applies. Framework: Assess before acting (and least invasive first)."
     },
     "note": "",
@@ -3113,10 +3113,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets honoring an earlier request without reassessing. Anxiety relief is a real need, but the client's current state has changed, and the request was made before these findings.",
-      "B": "Targets giving first and monitoring afterward. The respiratory rate is already below the normal adult range, so the pre-dose check has already failed; giving another sedating drug now and looking again later only measures the harm after it happens.",
+      "A": "Following through on the client's request feels respectful, but a request does not replace a fresh look at the client. Anxiety relief is a real need, but the client's current state has changed, and the request was made before these findings.",
+      "B": "Planning a recheck after the dose sounds careful, but the check that matters comes before giving it. The respiratory rate is already below the normal adult range, so the pre-dose check has already failed; giving another sedating drug now and looking again later only measures the harm after it happens.",
       "C": "Lorazepam and the opioid both depress the central nervous system, and their effects add together, which can leave the client deeply sedated and breathing too slowly. A client in their late 70s also reacts more strongly to sedating drugs. With the client already hard to keep awake and breathing below the normal adult rate of 12 to 20, the nurse withholds the drug and notifies the provider. Framework: ABCs (breathing) and Safety.",
-      "D": "Targets solving the problem by adjusting the amount. Changing a prescribed dose is outside RN scope, and any added CNS depressant is unsafe in a client who is already oversedated."
+      "D": "Splitting the tablet looks like a sensible middle path, but adjusting the amount does not solve the problem. Changing a prescribed dose is outside RN scope, and any added CNS depressant is unsafe in a client who is already oversedated."
     },
     "note": "",
     "framework": "ABCs",
@@ -3264,9 +3264,9 @@
     ],
     "rationales": {
       "A": "Extra tubing outside the nose suggests the tip has slid upward, possibly out of the stomach, and feeding or medication given through a displaced tube can end up in the lungs. The nurse stops the feeding and holds the dose, then confirms the tube's position by the facility's method, such as drawing back fluid and checking that its pH is acidic, with a new x-ray if that result is unclear. Framework: Assess before acting.",
-      "B": "Targets the urge to fix what looks wrong. Pushing the tube back to the old mark changes the external length but says nothing about where the tip ends up, and the plan then skips verification before use.",
-      "C": "Targets the belief that a quiet, comfortable client proves the tube is in the stomach. A tube can be out of position without causing a cough or distress, so its position is checked by the facility's method each time the tube is used, not judged from how the client looks.",
-      "D": "Targets normalizing a change instead of investigating it. A change in external length is the very sign of tube migration the nurse looks for at routine checks; recording it as a new baseline hides the problem and lets the feeding continue through a tube that may be misplaced."
+      "B": "Pushing the tube back to its mark makes it look right again, but appearance is not confirmation. Pushing the tube back to the old mark changes the external length but says nothing about where the tip ends up, and the plan then skips verification before use.",
+      "C": "A calm client without a cough can seem reassuring, but the measurement already shows that something has changed. A tube can be out of position without causing a cough or distress, so its position is checked by the facility's method each time the tube is used, not judged from how the client looks.",
+      "D": "Updating the baseline treats the change as the new normal instead of something to investigate. A change in external length is the very sign of tube migration the nurse looks for at routine checks; recording it as a new baseline hides the problem and lets the feeding continue through a tube that may be misplaced."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -3338,10 +3338,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets the habit of treating the complaint before finding its cause. Medicating first can mask worsening pain, which is itself one of the warning signs the nurse needs to track.",
-      "B": "Targets acting on a hunch before gathering data. A tight cast with tingling raises concern for compartment syndrome, and the provider must be told promptly if it is suspected, but the call is far more useful once the nurse has pulse, refill, color, movement, and sensation findings to report.",
+      "A": "Pain medication answers the complaint, but it does nothing to find out why the cast feels tight. Medicating first can mask worsening pain, which is itself one of the warning signs the nurse needs to track.",
+      "B": "The concern may be right, but reporting a diagnosis before gathering findings gets ahead of the evidence. A tight cast with tingling raises concern for compartment syndrome, and the provider must be told promptly if it is suspected, but the call is far more useful once the nurse has pulse, refill, color, movement, and sensation findings to report.",
       "C": "Tingling is a sensory change, and a cast that feels tighter suggests swelling under a rigid shell; both can signal compromised blood flow or nerve pressure. A focused neurovascular check of the casted limb tells the nurse how serious this is and gives the provider concrete findings. Framework: Assess before acting.",
-      "D": "Targets false reassurance. New tingling in a casted limb is a possible early sign of nerve or circulation compromise, not something to wait on until the next scheduled check."
+      "D": "Calling the tingling normal may calm the client, but it is reassurance without an assessment behind it. New tingling in a casted limb is a possible early sign of nerve or circulation compromise, not something to wait on until the next scheduled check."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -3409,9 +3409,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the urge to confirm a number before acting when the breathing cues already justify acting. The weight gain fits the rest of the picture, and standing a breathless client on a scale adds risk and delays relief.",
-      "B": "Targets treating the most visible sign. Raising the legs is a reasonable measure for pitting edema, but swollen ankles are not the threat here; the lungs are, and lifting the legs does nothing for the breathing problem.",
-      "C": "Targets choosing a useful monitoring step over the airway-and-breathing need. Tracking intake and output belongs in the plan, but it does nothing for the shortness of breath happening now.",
+      "A": "Confirming a number before acting is a reasonable habit, but the breathing findings are enough to act on. The weight gain fits the rest of the picture, and standing a breathless client on a scale adds risk and delays relief.",
+      "B": "Swollen ankles are the easiest sign to see, but the most visible problem is not the most dangerous one. Raising the legs is a reasonable measure for pitting edema, but swollen ankles are not the threat here; the lungs are, and lifting the legs does nothing for the breathing problem.",
+      "C": "Strict intake and output is a sound monitoring step, but a monitoring task does not come ahead of airway and breathing. Tracking intake and output belongs in the plan, but it does nothing for the shortness of breath happening now.",
       "D": "Crackles, dyspnea, ankle edema, and a rising weight point to fluid overload in heart failure, and oxygenation comes first. Sitting the client upright eases the work of breathing at once, and it is an independent nursing action that needs no order. Framework: ABCs (breathing)."
     },
     "note": "",
@@ -3488,10 +3488,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets reacting to the most alarming-sounding long-term value. A1C reflects control over roughly three months; it matters for discharge teaching, not for anything the nurse must change this hour.",
+      "A": "An A1C of 10.2 percent sounds alarming, but a long-term marker is not the result that needs urgent action. A1C reflects control over roughly three months; it matters for discharge teaching, not for anything the nurse must change this hour.",
       "B": "The value is below the normal range, and the insulin still running keeps pushing potassium from the blood into the cells, so it will likely keep falling. Low potassium can trigger dangerous heart rhythms, and DKA protocols specifically call for watching and correcting potassium, so the provider needs this result now. Framework: ABCs (circulation).",
-      "C": "Targets fixing on infection. An elevated count suggests infection, a common DKA trigger that needs follow-up, but it does not threaten the client's rhythm within the hour the way the potassium does.",
-      "D": "Targets the habit of treating the biggest number first. Glucose is still high but is falling on the insulin infusion as intended; the protocol titrates insulin to glucose, so this result alone does not call for an urgent report."
+      "C": "An infection is worth looking into, but focusing on it can pull attention from a more immediate danger. An elevated count suggests infection, a common DKA trigger that needs follow-up, but it does not threaten the client's rhythm within the hour the way the potassium does.",
+      "D": "The glucose is still the biggest number on the list, but size alone does not make a result urgent. Glucose is still high but is falling on the insulin infusion as intended; the protocol titrates insulin to glucose, so this result alone does not call for an urgent report."
     },
     "note": "",
     "framework": "ABCs",
@@ -3568,9 +3568,9 @@
     ],
     "rationales": {
       "A": "The client's words, the drainage, and the separated edges with tissue showing describe wound dehiscence. The open wound needs a sterile cover right away to protect it, and the surgeon needs to know immediately because the wound may need repair. Framework: Safety.",
-      "B": "Targets the habit of collecting data first when the cues already call for action. Infection may matter later, but a culture does not protect the open wound and only delays covering it and reaching the surgeon.",
-      "C": "Targets trying to repair the wound at the bedside. Closing a dehisced surgical incision is a decision for the surgeon, and pulling the edges together puts more tension on tissue that has already failed.",
-      "D": "Targets sticking with the routine postoperative lung plan. Forceful coughing is a known cause of the split; the priority now is to reduce strain on the wound and keep the client calm, not to keep coughing."
+      "B": "Collecting data before acting is a reasonable instinct, but here the wound itself already calls for action. Infection may matter later, but a culture does not protect the open wound and only delays covering it and reaching the surgeon.",
+      "C": "Drawing the edges together can seem like a quick fix, but bedside repair is not the right response to a split incision. Closing a dehisced surgical incision is a decision for the surgeon, and pulling the edges together puts more tension on tissue that has already failed.",
+      "D": "Sticking with the routine lung plan feels consistent, but the situation has changed since that plan was made. Forceful coughing is a known cause of the split; the priority now is to reduce strain on the wound and keep the client calm, not to keep coughing."
     },
     "note": "",
     "framework": "Safety",
@@ -3638,10 +3638,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets choosing the client whose distress is easiest to see. Nausea and vomiting are among the most frequent problems after anesthesia, and the nurse should give the prescribed antiemetic soon, but this client is alert and upright and is not unstable, so the medication can follow the client showing signs of shock.",
+      "A": "Vomiting is easy to see and easy to react to, but visible distress does not make a client the most unstable. Nausea and vomiting are among the most frequent problems after anesthesia, and the nurse should give the prescribed antiemetic soon, but this client is alert and upright and is not unstable, so the medication can follow the client showing signs of shock.",
       "B": "After an operation, a client can lose blood into or from the surgical site faster than the body can make up for it. A new change in behavior such as agitation is often the earliest clue, because the brain is the first to notice reduced blood flow; the climbing pulse, the falling pressure compared with the earlier reading, and cool, clammy skin show the body straining to compensate. No single value here looks dramatic, but together they fit hypovolemic shock from possible bleeding, and acting early on abnormal bleeding is what prevents worse harm. Framework: ABCs (circulation is threatened).",
-      "C": "Targets the habit of acting on the lowest number on the list. For a client with COPD, an SpO2 in the high 80s to low 90s is often the planned target, and this client reports no change from baseline, so the reading is expected rather than a new threat.",
-      "D": "Targets treating an overdue prevention task as the emergency. Clients recovering from surgery are prone to atelectasis and pneumonia, so the nurse will coach more frequent spirometer use, but an SpO2 of 96% with clear breath sounds shows no current breathing problem."
+      "C": "The lowest number on the list draws attention, but it has to be read against the client's own baseline. For a client with COPD, an SpO2 in the high 80s to low 90s is often the planned target, and this client reports no change from baseline, so the reading is expected rather than a new threat.",
+      "D": "An overdue spirometer routine is worth addressing, yet a missed prevention task is not an emergency. Clients recovering from surgery are prone to atelectasis and pneumonia, so the nurse will coach more frequent spirometer use, but an SpO2 of 96% with clear breath sounds shows no current breathing problem."
     },
     "note": "",
     "framework": "ABCs",
@@ -3719,9 +3719,9 @@
       "E"
     ],
     "rationales": {
-      "A": "Targets confusing a safety check with a warning sign. Having a second nurse observe and co-document any wasted opioid is the expected safe practice, not a red flag.",
+      "A": "Activity around opioid waste can seem suspicious in itself, but this particular action is what a careful nurse does. Having a second nurse observe and co-document any wasted opioid is the expected safe practice, not a red flag.",
       "B": "When clients of one nurse keep reporting poor relief even though doses are charted, the medication may not be reaching them. This is a recognized diversion sign and should go to the manager.",
-      "C": "Targets overreading normal behavior. Long, unexplained absences from the unit are a warning sign; a scheduled meal break is routine and is not.",
+      "C": "Once diversion is on the mind, ordinary behavior can start to look suspicious. Long, unexplained absences from the unit are a warning sign; a scheduled meal break is routine and is not.",
       "D": "Volunteering to medicate other nurses' clients for pain gives extra access to opioids and is listed among diversion signs.",
       "E": "When one nurse's recorded wastes run larger and more often than everyone else's, drug charted as discarded may really be kept. Passing this pattern up the chain of command is an obligation, not a favor: a coworker who may be diverting or impaired puts clients at risk."
     },
@@ -3790,7 +3790,7 @@
       "A": "This is the unsafe action. Charting the order promptly is right, but the nurse skipped the read-back, so the provider never confirmed that the nurse heard the order correctly. A misheard order can then be carried out as written. Framework: Safety.",
       "B": "Wrong (this action is appropriate). Saying the order back and getting the provider's confirmation is the required check that the message was heard correctly; it is also the read-back step added at the end of ISBARR.",
       "C": "Wrong (this action is appropriate). A verbal order must later be reviewed and signed by the provider as agency policy directs; flagging it supports that step.",
-      "D": "Wrong (this action is appropriate). Targets the belief that SBAR starts with the problem and nothing else. Expanded versions of the tool add an introduction so the listener knows who is calling, from where, and about whom."
+      "D": "Wrong (this action is appropriate). SBAR can seem to begin with the situation alone, yet a brief introduction before it is appropriate. Expanded versions of the tool add an introduction so the listener knows who is calling, from where, and about whom."
     },
     "note": "",
     "framework": "Safety",
@@ -3846,10 +3846,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets the teaching reflex. Education matters, but the client has not shown a knowledge gap; the client knows the routine and cannot pay or get there, so teaching alone does not remove the barrier.",
-      "B": "Targets the belief that discharge needs are handled at discharge. Planning begins when the client is admitted; waiting until the last day leaves no time to set up resources.",
+      "A": "Teaching is a natural nursing reflex, but it answers a different problem from the one the client described. Education matters, but the client has not shown a knowledge gap; the client knows the routine and cannot pay or get there, so teaching alone does not remove the barrier.",
+      "B": "Discharge needs can seem like something to handle on the day of discharge, but that timing is too late. Planning begins when the client is admitted; waiting until the last day leaves no time to set up resources.",
       "C": "The barriers are cost and transportation, not knowledge. Case managers coordinate services and continuity across care settings, and asking whether the client can afford medications and whether case management or social work is needed is part of discharge planning, which starts at admission. Acting on behalf of the client to navigate the system is nursing advocacy.",
-      "D": "Targets trying to solve a cost problem at the bedside. Stretching doses changes the prescribed regimen without an order and leaves the client undertreated; it is unsafe in any setting."
+      "D": "Stretching the supply can look like a practical fix for a cost problem, but the nurse cannot solve it this way. Stretching doses changes the prescribed regimen without an order and leaves the client undertreated; it is unsafe in any setting."
     },
     "note": "",
     "framework": "",
@@ -3910,9 +3910,9 @@
     ],
     "rationales": {
       "A": "Influenza spreads in large droplets released by coughing, sneezing, and talking. Droplets travel only a short distance, so masking the client's nose and mouth contains them at the source; a surgical mask on the client is what droplet precautions call for whenever the client must leave the room. Framework: Safety.",
-      "B": "Targets confusing droplet with airborne precautions. An N95 is a fit-tested respirator chosen for organisms that linger in room air, the airborne group that includes TB and measles, and it mainly guards the wearer. Influenza on droplet precautions calls for a surgical mask on the client instead.",
-      "C": "Targets protecting only the staff. An unmasked coughing client exposes everyone in the hallway, elevator, and waiting area; source control on the client protects them all.",
-      "D": "Targets mixing up precaution types. Gown and gloves are the contact-precaution barrier against skin and surface spread; they do nothing to contain droplets from a cough."
+      "B": "An N95 can seem like the strongest choice, but it belongs to airborne precautions, not droplet precautions. An N95 is a fit-tested respirator chosen for organisms that linger in room air, the airborne group that includes TB and measles, and it mainly guards the wearer. Influenza on droplet precautions calls for a surgical mask on the client instead.",
+      "C": "Masking the transport staff can feel like enough, but it protects the staff and no one else. An unmasked coughing client exposes everyone in the hallway, elevator, and waiting area; source control on the client protects them all.",
+      "D": "A gown and gloves look like full isolation gear, but they belong to a different kind of precaution. Gown and gloves are the contact-precaution barrier against skin and surface spread; they do nothing to contain droplets from a cough."
     },
     "note": "",
     "framework": "Safety",
@@ -3971,9 +3971,9 @@
       "D"
     ],
     "rationales": {
-      "A": "This is correct practice: moisture from the wearer's breath weakens the respirator, so a damp one should be swapped for a new one. Targets the student who thinks changing PPE mid-task breaks technique.",
-      "B": "This is correct practice: gloves are donned last, with the cuff extending over the gown cuff so no skin at the wrist is exposed. Targets the student who thinks the gown sleeve should cover the glove.",
-      "C": "This is the correct order: the gown goes on first, then the respirator, then eye protection, and gloves go on last. Targets the student who assumes face protection must come before anything else.",
+      "A": "This is correct practice: moisture from the wearer's breath weakens the respirator, so a damp one should be swapped for a new one. Stepping out in the middle of care can look like a lapse in technique, yet it is the right response here.",
+      "B": "This is correct practice: gloves are donned last, with the cuff extending over the gown cuff so no skin at the wrist is exposed. The reverse arrangement, with the sleeve over the glove, can look tidier but leaves the wrist exposed.",
+      "C": "This is the correct order: the gown goes on first, then the respirator, then eye protection, and gloves go on last. It can seem logical to protect the face before anything else, but PPE goes on in a set sequence.",
       "D": "This action is unsafe and needs intervention. Tuberculosis spreads by droplet nuclei, tiny particles that stay suspended in the room air, so the room is where the exposure risk is. Gown and gloves come off before leaving the room, but the respirator is the one item kept on until the nurse is outside, followed by hand hygiene. Removing it at the bedside leaves the nurse breathing unfiltered room air. Framework: Safety."
     },
     "note": "",
@@ -4051,10 +4051,10 @@
       "B"
     ],
     "rationales": {
-      "A": "The client understands correctly: MMR is a live vaccine, so it is withheld during pregnancy and given after birth to a client who lacks rubella immunity. Targets the student who thinks any vaccine is fine in pregnancy.",
+      "A": "The client understands correctly: MMR is a live vaccine, so it is withheld during pregnancy and given after birth to a client who lacks rubella immunity. The idea that every vaccine is safe in pregnancy does not hold for a live vaccine like this one.",
       "B": "This statement shows a need for more teaching. Because the vaccine contains live virus, the client is taught to put off a new pregnancy for a set period after the dose, and conceiving within the next couple of weeks would fall inside that period. Framework: Safety.",
-      "C": "The client understands correctly: giving the vaccine after delivery builds the client's own immunity so a future fetus is not exposed to rubella, which can cause serious birth defects. Targets the student who thinks the vaccine is mainly for the newborn.",
-      "D": "This statement is accurate: the flu shot is safe to receive during pregnancy, but a vaccine containing live rubella virus is held until after the birth. Targets the student who stretches the live-vaccine rule to every vaccine given in pregnancy."
+      "C": "The client understands correctly: giving the vaccine after delivery builds the client's own immunity so a future fetus is not exposed to rubella, which can cause serious birth defects. The timing after birth can suggest the vaccine is for the newborn, but its purpose is the client's own immunity.",
+      "D": "This statement is accurate: the flu shot is safe to receive during pregnancy, but a vaccine containing live rubella virus is held until after the birth. The live-vaccine rule can be stretched too far, but it does not cover every vaccine given in pregnancy."
     },
     "note": "",
     "framework": "Safety",
@@ -4128,8 +4128,8 @@
       "A": "Sitting without support is a 9-month gross motor milestone; earlier, at about 6 months, the infant still needs support to sit.",
       "B": "Transferring an object between hands is listed as a 9-month milestone.",
       "C": "Looking for a toy after it drops out of view shows object permanence, meaning the infant grasps that things keep existing when hidden from sight. This ability is expected to be emerging by 9 months.",
-      "D": "Walking a few steps alone comes later than 9 months, so a 9-month-old who is not yet walking is on track. Targets the student who moves later milestones earlier and might wrongly flag a 9-month-old who is not walking.",
-      "E": "Carrying out a simple spoken request comes later than 9 months. Targets the student who takes an infant's babbling and social responses as proof that the infant understands directions."
+      "D": "Walking a few steps alone comes later than 9 months, so a 9-month-old who is not yet walking is on track. Moving later milestones earlier can lead to worrying about a 9-month-old who is developing normally.",
+      "E": "Carrying out a simple spoken request comes later than 9 months. Babbling and social responses can look like understanding, but they do not show that an infant can follow a direction."
     },
     "note": "",
     "framework": "",
@@ -4189,10 +4189,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the habit of treating the number first. A 5% loss on day 3 is expected. Formula fills the baby, so the breasts are emptied less often, and less emptying tells the body to make less milk; adding it would work against the supply the parent is worried about.",
+      "A": "A falling weight invites a quick fix, but the number has to be read alongside the signs that feeding is going well. A 5% loss on day 3 is expected. Formula fills the baby, so the breasts are emptied less often, and less emptying tells the body to make less milk; adding it would work against the supply the parent is worried about.",
       "B": "Losing some weight over the first few days is expected, and this 5% drop is well under the 10% a newborn may lose; most are back to birth weight by about 2 weeks of age. The feeding cues (nursing every 2 to 3 hours, audible swallowing, settling after feeds, good turgor) show the baby is getting enough. Because the body makes milk in response to the breast being emptied, frequent nursing is what raises the supply. Framework: Assess before acting (the number is interpreted together with the feeding assessment).",
-      "C": "Targets over-reading the number. A content newborn with good turgor and effective feeding shows no sign of dehydration, and a 5% loss on day 3 is well inside the expected range.",
-      "D": "Targets the belief that waiting lets milk build up. Longer gaps mean less stimulation and lower supply; a breastfed newborn feeds about every 2 to 3 hours."
+      "C": "A weight loss can look like a red flag on its own, but the rest of the newborn's picture tells a different story. A content newborn with good turgor and effective feeding shows no sign of dehydration, and a 5% loss on day 3 is well inside the expected range.",
+      "D": "Waiting longer between feeds can seem to let milk build up, but supply does not work that way. Longer gaps mean less stimulation and lower supply; a breastfed newborn feeds about every 2 to 3 hours."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -4257,10 +4257,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets the habit of asking the screening question directly. A client is unlikely to disclose abuse in front of the person who may be causing it, and asking there can raise the client's risk once they leave.",
-      "B": "Targets gathering history from whoever is talking. The partner has already spoken for the client, which is itself a warning sign; the history that matters comes from the client, in private.",
+      "A": "Asking the screening question directly is usually good practice, but the setting matters as much as the question. A client is unlikely to disclose abuse in front of the person who may be causing it, and asking there can raise the client's risk once they leave.",
+      "B": "Taking the history from whoever answers is easy, but the person answering here is not the client. The partner has already spoken for the client, which is itself a warning sign; the history that matters comes from the client, in private.",
       "C": "Bruising without a clear cause, a partner who answers for the client, and a partner who never leaves the client alone are all warning signs of intimate partner violence. Screening must happen privately, so the nurse first creates a safe chance to be alone with the client, then explains that the questions are routine and confidential. Framework: Safety.",
-      "D": "Targets the urge to rescue. The nurse's role is to offer support, resources, and help with a safety plan; telling the client to leave takes the decision away from the client, and it is premature before the client has even been screened."
+      "D": "Wanting to get the client to safety right away is understandable, but an urgent directive is not where care begins. The nurse's role is to offer support, resources, and help with a safety plan; telling the client to leave takes the decision away from the client, and it is premature before the client has even been screened."
     },
     "note": "",
     "framework": "Safety",
@@ -4328,10 +4328,10 @@
     ],
     "rationales": {
       "A": "Pacing, a loud voice, and clenched fists are warning signs that the potential for violence is rising, so the nurse starts de-escalation now. An unhurried, quiet voice is one of the listed de-escalation strategies; a raised or rushed reply tends to feed the client's agitation. Framework: Safety.",
-      "B": "Targets the belief that a fixed stare proves attentiveness. To an agitated client, unbroken eye contact can read as a challenge, and the de-escalation strategy list tells the nurse to avoid continuous eye contact.",
+      "B": "Steady eye contact can seem like a sign of attentiveness, but an agitated client may see it differently. To an agitated client, unbroken eye contact can read as a challenge, and the de-escalation strategy list tells the nurse to avoid continuous eye contact.",
       "C": "Giving options hands some control back to the client instead of the nurse taking charge, and a quiet room cuts down stimulation. Both are listed de-escalation strategies.",
       "D": "Announcing each move before making it keeps the client from being startled or feeling cornered; verbalizing actions before starting them is a listed strategy.",
-      "E": "Targets the urge to settle the dispute with logic. Debating whether the decision was fair invites a power struggle, and the strategy list tells the nurse to avoid arguing and judgmental comments."
+      "E": "Walking through the reasons can seem like a calm, logical approach, but logic does not settle an agitated client's dispute. Debating whether the decision was fair invites a power struggle, and the strategy list tells the nurse to avoid arguing and judgmental comments."
     },
     "note": "",
     "framework": "Safety",
@@ -4407,7 +4407,7 @@
       "A": "This statement needs reteaching. The client's weight belongs on the hands at the hand grips. Resting the armpits on the crutch pads puts pressure under the arm and can damage the axillary nerve. Framework: Safety.",
       "B": "Keeping weight off the injured leg follows the ordered weight-bearing status, which sets how much pressure the limb may take.",
       "C": "This is correct fit: an axillary crutch should sit about two fingers below the armpit, so the client understands it.",
-      "D": "This matches the taught pattern: both crutches advance together, then the uninjured (left) leg swings through. Targets the student who assumes any described gait must be the error."
+      "D": "This matches the taught pattern: both crutches advance together, then the uninjured (left) leg swings through. It is tempting to assume that any gait description contains the mistake, yet this one is accurate."
     },
     "note": "",
     "framework": "Safety",
@@ -4468,10 +4468,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets jumping straight to the most direct fix. Digital disimpaction is a last resort after softeners, laxatives, or enemas have failed, and impaction has not yet been confirmed.",
+      "A": "The most direct fix can feel decisive, but it skips the steps that come before it. Digital disimpaction is a last resort after softeners, laxatives, or enemas have failed, and impaction has not yet been confirmed.",
       "B": "The cues fit constipation with possible fecal impaction more than true diarrhea: opioid use, bed rest, no formed stool for 5 days, small liquid stools, and a sense of rectal fullness without results. A focused abdominal assessment tells the nurse which problem is present before any treatment is chosen. The abdomen is examined in a different order from other body systems: look first, then listen, and touch last, because pressing on the abdomen before auscultating can disturb the bowel sounds the nurse needs to hear. The nurse looks for distension, hypoactive bowel sounds, and a firm palpable mass. Framework: Assess before acting.",
       "C": "Protecting the skin from liquid stool is a real need, but it does nothing to identify or treat the cause, so it comes after the assessment.",
-      "D": "Targets the habit of treating the label on the symptom. Opioids, immobility, and days without a formed stool point toward constipation, which can show up as liquid stool. Slowing the bowel before finding out what is going on could make a backed-up colon worse."
+      "D": "Watery stools seem to call for an antidiarrheal, but treating the symptom's label can miss what is behind it. Opioids, immobility, and days without a formed stool point toward constipation, which can show up as liquid stool. Slowing the bowel before finding out what is going on could make a backed-up colon worse."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -4621,8 +4621,8 @@
     ],
     "rationales": {
       "A": "Elevation may be part of the follow-up care after the catheter is out, but leaving the infusion on keeps fluid flowing into the tissue.",
-      "B": "Targets the habit of gathering one more data point when the cues already settle the question. Swelling, coolness, tight skin, leaking fluid, and repeated pump alarms already point to infiltration, and a flush would force more fluid into the tissue.",
-      "C": "Targets waiting for permission. Stopping an infusion into an infiltrated site is the nurse's own first step; the provider is notified after the infusion is stopped and the catheter is removed.",
+      "B": "Checking patency can seem like useful confirmation, but the findings have already answered the question. Swelling, coolness, tight skin, leaking fluid, and repeated pump alarms already point to infiltration, and a flush would force more fluid into the tissue.",
+      "C": "Waiting for the provider's permission feels cautious, but stopping this infusion does not need it. Stopping an infusion into an infiltrated site is the nurse's own first step; the provider is notified after the infusion is stopped and the catheter is removed.",
       "D": "The findings match infiltration: fluid is entering the tissue instead of the vein. The nurse stops the fluid at once, takes out the catheter, and checks that it came out whole, then follows agency protocol (for example a compress or elevation), notifies the provider, and restarts the IV at another site if access is still needed. Framework: Safety."
     },
     "note": "",
@@ -4683,10 +4683,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets anchoring on the earlier normal result. A sudden rise can be real, and writing off a level this high without assessing the client or involving the provider is unsafe.",
-      "B": "Targets the habit of blaming the specimen. A hard draw can make potassium read falsely high, and a new sample is reasonable, but waiting for it leaves a possibly real and dangerous level unchecked at the bedside. The nurse looks at the client first, then reports and requests the repeat test.",
+      "A": "Yesterday's normal level makes this one easy to dismiss, but an earlier result cannot rule out a change today. A sudden rise can be real, and writing off a level this high without assessing the client or involving the provider is unsafe.",
+      "B": "A difficult blood draw offers a ready explanation, but blaming the specimen does not keep the client safe in the meantime. A hard draw can make potassium read falsely high, and a new sample is reasonable, but waiting for it leaves a possibly real and dangerous level unchecked at the bedside. The nurse looks at the client first, then reports and requests the repeat test.",
       "C": "Potassium over 5.1 mEq/L counts as hyperkalemia. The real danger at a level like this is cardiac: the pulse can slow and the ECG can change until the rhythm deteriorates into ventricular fibrillation or arrest, and the client may also feel weak. A hard draw (repeated vein searching, a tourniquet left on too long) can push the number up falsely, so the nurse first checks whether the client's pulse, rhythm, and strength fit the result, then reports those findings to the provider. Framework: Assess before acting.",
-      "D": "Targets the habit of treating the number first. Cutting dietary potassium is part of managing mild hyperkalemia, but a meal change does nothing about a level that could cause a dysrhythmia now, and it skips finding out whether the level is real."
+      "D": "A low-potassium meal responds to the number, yet it is a slow measure for a result this high. Cutting dietary potassium is part of managing mild hyperkalemia, but a meal change does nothing about a level that could cause a dysrhythmia now, and it skips finding out whether the level is real."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -4755,9 +4755,9 @@
     ],
     "rationales": {
       "A": "In a term newborn, a glucose below 40 mg/dL is hypoglycemia, and newborns of a parent with diabetes are at risk. Low glucose often causes no visible signs, which is why at-risk newborns are screened whether or not they look well. A fast glucose source such as nursing at the breast, for a baby who feeds well, is a first-line treatment, and the protocol in the stem directs exactly that, followed by a recheck to see whether the level came up. Framework: Least invasive first.",
-      "B": "Targets jumping to the most invasive treatment. This newborn has no signs of hypoglycemia, and the unit protocol saves the provider call for a repeat value that stays low or for signs that appear. IV glucose is kept for severe hypoglycemia or for a baby who needs more after first-line treatment.",
-      "C": "Targets the habit of confirming a number before acting. The value is below 40 mg/dL in an at-risk newborn, and the protocol calls for feeding now with the recheck after the feeding; waiting 30 minutes first only delays treatment.",
-      "D": "Targets a real but lower concern. Cold stress uses up a newborn's glucose stores, so warmth matters, but this temperature is in the expected range and warming does not raise a glucose that is already low."
+      "B": "IV dextrose sounds like a strong response to a low glucose, but the most invasive option is not the starting point here. This newborn has no signs of hypoglycemia, and the unit protocol saves the provider call for a repeat value that stays low or for signs that appear. IV glucose is kept for severe hypoglycemia or for a baby who needs more after first-line treatment.",
+      "C": "Confirming a low number before acting feels careful, but the protocol already says what to do with this value. The value is below 40 mg/dL in an at-risk newborn, and the protocol calls for feeding now with the recheck after the feeding; waiting 30 minutes first only delays treatment.",
+      "D": "Warmth is a real newborn concern, but it is not the problem this glucose reading points to. Cold stress uses up a newborn's glucose stores, so warmth matters, but this temperature is in the expected range and warming does not raise a glucose that is already low."
     },
     "note": "",
     "framework": "Least invasive first",
@@ -4834,9 +4834,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets mixing up the treatments for low and high calcium. Phosphate supplementation treats high calcium. Phosphorus and calcium move in opposite directions, so adding phosphate would push this client's calcium lower.",
-      "B": "Targets borrowing a hypercalcemia measure: mobility matters there because lying still lets calcium leave the bones. Walking does not correct low calcium, and it takes a client at risk for tetany and seizures away from bedside safety equipment.",
-      "C": "Targets mixing up the two calcium imbalances. Lowering dietary calcium is a hypercalcemia measure; a client with low calcium should be eating more calcium-rich foods such as dairy.",
+      "A": "Low and high calcium have treatments that are easy to mix up, and this one belongs to the other imbalance. Phosphate supplementation treats high calcium. Phosphorus and calcium move in opposite directions, so adding phosphate would push this client's calcium lower.",
+      "B": "Keeping calcium in the bones through mobility is a hypercalcemia idea that does not transfer to low calcium. Walking does not correct low calcium, and it takes a client at risk for tetany and seizures away from bedside safety equipment.",
+      "C": "Cutting dairy sounds like a calcium measure, but it points the wrong way for this client. Lowering dietary calcium is a hypercalcemia measure; a client with low calcium should be eating more calcium-rich foods such as dairy.",
       "D": "A calcium of 7.2 mg/dL is under the 8.6 mg/dL floor of normal. Tingling of the lips and fingertips and a positive Chvostek's sign (twitching of the face when the facial nerve is tapped) mean nerves and muscles are firing too easily. That excitability can progress to a seizure, one of the gravest complications of hypocalcemia, so the core nursing measure here is preparing for one before it happens: padded side rails and working suction at the bedside. Framework: Safety."
     },
     "note": "",
@@ -4922,9 +4922,9 @@
     "rationales": {
       "A": "Flaring nostrils and head bobbing are extra effort an infant recruits when breathing has become hard work; they appear as RSV spreads to the lower airways. Framework: ABCs.",
       "B": "A grunt at the end of every breath out is a distress sign. By grunting, the infant is trying to trap air and stop the lungs from emptying fully, so they remain open between breaths. Framework: ABCs.",
-      "C": "Targets treating every RSV symptom as distress. Congestion and sneezing are early, cold-like RSV symptoms. They matter because a stuffy nose can make feeding harder, but they do not show increased work of breathing.",
+      "C": "Every RSV symptom can look like distress in a small infant, but symptoms and work of breathing are not the same thing. Congestion and sneezing are early, cold-like RSV symptoms. They matter because a stuffy nose can make feeding harder, but they do not show increased work of breathing.",
       "D": "Intercostal retractions, seen as the skin sinking inward along the rib spaces as the infant breathes in, show the infant is straining to move air. Framework: ABCs.",
-      "E": "Targets mistaking fever for respiratory distress. Fever and fussiness are common early RSV symptoms that need monitoring, but on their own they do not show that breathing has become harder."
+      "E": "A fever and a fussy infant can look like respiratory distress, but they are a separate set of findings. Fever and fussiness are common early RSV symptoms that need monitoring, but on their own they do not show that breathing has become harder."
     },
     "note": "",
     "framework": "ABCs",
@@ -4984,10 +4984,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets treating the pain as the main problem. The chest pain reflects the clot in the lung; an oral pain medication does nothing for breathing and puts comfort ahead of oxygenation.",
-      "B": "Targets distrust of the number. A probe check makes sense when a low reading clashes with how the client looks; here the SpO2 matches obvious distress, so delaying oxygen to recheck is unsafe.",
+      "A": "The client's pain is real and prominent, but treating it as the main problem misses what it signals. The chest pain reflects the clot in the lung; an oral pain medication does nothing for breathing and puts comfort ahead of oxygenation.",
+      "B": "Questioning the oximeter can feel thorough, but it puts the device ahead of the distressed client. A probe check makes sense when a low reading clashes with how the client looks; here the SpO2 matches obvious distress, so delaying oxygen to recheck is unsafe.",
       "C": "Surgery and bedrest are risk factors for pulmonary embolism (PE), and sudden dyspnea, chest pain that sharpens on inhalation, a fast heart rate, sweating, and anxiety fit a PE, which is a medical emergency. Raising the head of the bed and giving oxygen support ventilation and oxygenation before any other step. After a total hip replacement the client must not bend forward past 90 degrees at the hip, so the nurse sits the client up only as far as that precaution allows. Framework: ABCs.",
-      "D": "Targets assessing when the cues already call for action. A leg clot is the usual source, but examining the calves does nothing for the client's oxygen and can wait until breathing is supported."
+      "D": "Searching for the source of the problem feels logical, but it does nothing for the findings that call for action now. A leg clot is the usual source, but examining the calves does nothing for the client's oxygen and can wait until breathing is supported."
     },
     "note": "",
     "framework": "ABCs",
@@ -5124,9 +5124,9 @@
     "rationales": {
       "A": "A DNR order covers only what happens if breathing or the heartbeat stops. It is not a decision to refuse other care, and this client wants the infection treated, so the ordered antibiotic is given as usual.",
       "B": "A code-status order helps only if the team can find it at the moment of an arrest. Confirming that the DNR order appears in this client's chart means whoever responds will know that resuscitation should not be attempted.",
-      "C": "Targets the habit of starting CPR on every pulseless client. A DNR order directs staff not to attempt resuscitation, which includes CPR, so compressions would go against the client's documented choice.",
+      "C": "Starting CPR on any pulseless client is a deeply trained habit, but this client has documented a different choice. A DNR order directs staff not to attempt resuscitation, which includes CPR, so compressions would go against the client's documented choice.",
       "D": "Easing pain and anxiety is part of comfort care, and a DNR order neither requires nor rules it out. Offering the prescribed medication when the client needs it belongs in this plan.",
-      "E": "Targets the mistake of reading DNR as \"no treatment.\" The client is still being treated for pneumonia, so the nurse keeps monitoring and reports any decline."
+      "E": "DNR can be misread as \"no treatment,\" but the order covers resuscitation, not ongoing care.\" The client is still being treated for pneumonia, so the nurse keeps monitoring and reports any decline."
     },
     "note": "",
     "framework": "Safety",
@@ -5191,10 +5191,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the urge to protect a secret by reassuring falsely. Fidelity includes honesty, and telling the daughter that nothing is wrong is a false statement that breaks it.",
+      "A": "Reassurance can feel like a gentle way to protect the client's wishes, but a false statement is not a protection. Fidelity includes honesty, and telling the daughter that nothing is wrong is a false statement that breaks it.",
       "B": "A client with intact decision-making decides who may see their health information, and this client has said no for now. The nurse keeps the results private, stays honest that there is information, and supports the daughter by offering to carry her request to the client; helping a client with cancer and their loved ones talk with each other is part of the nurse's role. Framework: Safety (protecting the client's legal right to confidentiality).",
-      "C": "Targets the belief that close family automatically has a right to a competent adult's health information. Without the client's consent, sharing the results would breach confidentiality.",
-      "D": "Targets the idea that a disclosure is acceptable if it is kept quiet. Telling the daughter is still sharing the client's information without consent, whatever she promises afterward."
+      "C": "Close family can seem to have an automatic right to know, but a competent adult controls that information. Without the client's consent, sharing the results would breach confidentiality.",
+      "D": "A promise to keep quiet can make the disclosure feel harmless, but the problem lies in the disclosure itself. Telling the daughter is still sharing the client's information without consent, whatever she promises afterward."
     },
     "note": "",
     "framework": "Safety",
@@ -5259,10 +5259,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the habit of trusting the report instead of the client. A phone report is a starting point, not a substitute for the receiving nurse's own assessment.",
+      "A": "Trusting a colleague's report saves time, but the client in front of the nurse is the better source. A phone report is a starting point, not a substitute for the receiving nurse's own assessment.",
       "B": "A transfer is a point where details get lost, so the receiving nurse checks for themselves: skin over bony prominences for wounds or pressure injury, plus every line and device, documented on arrival. A problem that is not found and recorded at admission may later be treated as having started in the new facility. Framework: Assess before acting.",
-      "C": "Targets the urge to batch tasks. Postponing the skin check means an existing injury could go unrecorded and untreated, and it would no longer be clear where it began.",
-      "D": "Targets the belief that devices from another facility must always come out. Lines are documented on arrival, and any change follows facility policy or a provider's order, not a blanket rule."
+      "C": "Bundling the skin check with tomorrow's bath seems efficient, but it puts off something that belongs to the admission. Postponing the skin check means an existing injury could go unrecorded and untreated, and it would no longer be clear where it began.",
+      "D": "Swapping out devices from another facility can seem like a safe default, but no such automatic rule applies. Lines are documented on arrival, and any change follows facility policy or a provider's order, not a blanket rule."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -5402,9 +5402,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the belief that bare skin may never touch a sterile glove. For the first glove, the folded cuff is the one place the ungloved hand is allowed to hold, because that surface ends up against the wrist.",
-      "B": "Targets mistaking a deliberate hand position for a careless one. As the second glove is pulled over the still-bare hand and wrist, a thumb left pointing inward could graze that skin; angling it away is how the student protects the first glove.",
-      "C": "Targets the belief that a gloved hand must stay off the second glove. Sliding gloved fingers under its cuff is correct: sterile touches sterile, and the bare hand never meets the glove's outside.",
+      "A": "It can seem that bare skin must never touch a sterile glove, but there is one spot where it may. For the first glove, the folded cuff is the one place the ungloved hand is allowed to hold, because that surface ends up against the wrist.",
+      "B": "The raised thumb can look awkward or careless, but it is a deliberate part of the technique. As the second glove is pulled over the still-bare hand and wrist, a thumb left pointing inward could graze that skin; angling it away is how the student protects the first glove.",
+      "C": "It can seem that a gloved hand should stay away from the second glove, but the rule is about what touches what. Sliding gloved fingers under its cuff is correct: sterile touches sterile, and the bare hand never meets the glove's outside.",
       "D": "This is the break. The moment the bare hand grips the glove's outer surface, that surface is contaminated. The nurse stops the student and has a new sterile pair put on before the catheter goes in. Framework: Safety (infection prevention)."
     },
     "note": "",
@@ -5475,9 +5475,9 @@
     ],
     "rationales": {
       "A": "This statement needs correcting. Once the infant has fed from a bottle, saliva mixed with the formula lets bacteria multiply, so leftover formula is thrown away after the feeding rather than chilled and reused. The parent's wish not to waste formula is understandable, but refrigeration does not make this formula safe.",
-      "B": "Targets doubt about mixing order. The taught sequence is water into the bottle before the powder, using the exact amount the container lists, and extra water should never be added.",
-      "C": "Targets the belief that infants should finish every bottle. Slowing down and falling asleep are fullness cues, and parents are taught to let the infant end the feeding instead of pushing them to empty the bottle.",
-      "D": "Targets confusion about safe warming. Formula does not have to be warmed, but if it is, standing the bottle in warm water and checking drops on the inner wrist is the taught method; the unsafe method would be a microwave."
+      "B": "Mixing order is easy to second-guess, but this statement describes it correctly. The taught sequence is water into the bottle before the powder, using the exact amount the container lists, and extra water should never be added.",
+      "C": "Finishing every bottle can feel like the goal of a feeding, yet stopping here is the right call. Slowing down and falling asleep are fullness cues, and parents are taught to let the infant end the feeding instead of pushing them to empty the bottle.",
+      "D": "Warming a bottle can raise safety worries, but the method described here is the safe one. Formula does not have to be warmed, but if it is, standing the bottle in warm water and checking drops on the inner wrist is the taught method; the unsafe method would be a microwave."
     },
     "note": "",
     "framework": "",
@@ -5546,9 +5546,9 @@
     ],
     "rationales": {
       "A": "How a condom is put on affects how well it protects this client. The teaching starts with the reservoir end: the client pinches it flat so no air stays trapped, and only then unrolls the condom along the erect penis.",
-      "B": "Targets the assumption that any slippery product is a safe lubricant. Oil-based products weaken latex and can make the condom fail.",
+      "B": "Any slippery product can seem to work as a lubricant, but the condom material matters. Oil-based products weaken latex and can make the condom fail.",
       "C": "The end of intercourse is a point where protection can be lost if the condom slips and fluid escapes. Gripping it at the base while pulling out keeps it in place and limits contact with semen and other body fluids, which matters for both pregnancy and STI prevention.",
-      "D": "Targets the cost-saving idea that an intact condom can be reused. Looking undamaged does not make a condom reusable; this client needs a fresh one every time they have intercourse, and the used one goes in the trash right after.",
+      "D": "Reusing an intact condom can sound thrifty and harmless, but saving money is not a reason to compromise protection. Looking undamaged does not make a condom reusable; this client needs a fresh one every time they have intercourse, and the used one goes in the trash right after.",
       "E": "Good teaching is honest about limits. A condom greatly cuts STI risk, yet an infection on skin the condom leaves uncovered, such as herpes, can still pass between partners."
     },
     "note": "",
@@ -5618,9 +5618,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the urge to confront the behavior directly. The goal of keeping the client from purging is right, but an accusing statement adds to the shame many clients with bulimia already feel and damages the therapeutic relationship; a nonjudgmental approach is needed.",
-      "B": "Targets the choice to detect a behavior instead of preventing it. A weight check after the fact cannot stop the client from purging; by the time the scale shows a loss, the purge has already happened.",
-      "C": "Targets reading a finished meal as a sign the risk is over. The time right after eating is exactly when supervision matters; the plan is to keep the client from purging for about an hour.",
+      "A": "Naming the behavior outright can seem honest and direct, but how the limit is set matters too. The goal of keeping the client from purging is right, but an accusing statement adds to the shame many clients with bulimia already feel and damages the therapeutic relationship; a nonjudgmental approach is needed.",
+      "B": "Weighing afterward can seem like good monitoring, but it detects the behavior instead of preventing it. A weight check after the fact cannot stop the client from purging; by the time the scale shows a loss, the purge has already happened.",
+      "C": "A finished meal can look like cooperation that lowers the risk, but the concern begins after eating, not before. The time right after eating is exactly when supervision matters; the plan is to keep the client from purging for about an hour.",
       "D": "Staying with the client, bathroom included, for about an hour after the meal keeps purging from happening, a core part of bulimia care. Saying this plainly and without blame protects the client's dignity. Framework: Safety."
     },
     "note": "",
@@ -5673,9 +5673,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the habit of treating noisy breathing as an airway emergency. The client's goals are comfort-focused with a do-not-resuscitate order, and the sound is an expected part of dying rather than a sign of acute distress, so emergency escalation does not match the plan and would alarm the family.",
-      "B": "Targets the instinct to loosen secretions with fluids. An unresponsive, dying client cannot swallow safely, so water given by mouth would pool in the airway and could be aspirated.",
-      "C": "Targets the worry that any moisture worsens the gurgling. Keeping the lips and mouth moist is a basic comfort measure for a dying client who can no longer drink, and it should continue.",
+      "A": "Noisy breathing sounds like an airway emergency, but it has to be read in light of this client's condition and goals. The client's goals are comfort-focused with a do-not-resuscitate order, and the sound is an expected part of dying rather than a sign of acute distress, so emergency escalation does not match the plan and would alarm the family.",
+      "B": "Fluids can seem like a natural way to loosen secretions, but that reasoning ignores whether the client can swallow. An unresponsive, dying client cannot swallow safely, so water given by mouth would pool in the airway and could be aspirated.",
+      "C": "Worry that any moisture will add to the gurgling is understandable, but it should not stop basic comfort care. Keeping the lips and mouth moist is a basic comfort measure for a dying client who can no longer drink, and it should continue.",
       "D": "Near death, weakened muscles can no longer clear secretions, producing a gurgling sound that usually troubles the family more than the client. A change of position sometimes quiets it, and explaining what the sound means supports the daughter. Framework: Least invasive first."
     },
     "note": "",
@@ -6115,10 +6115,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets jumping to an invasive fix. Changing the catheter adds discomfort and infection risk, and it is premature before the nurse has inspected the catheter and tubing for an obstruction.",
-      "B": "Targets skipping assessment and acting outside an order. Catheter irrigation is done on a provider's order once obstruction is evident, and the procedure itself can introduce bacteria. The nurse has not yet inspected the drainage system.",
+      "A": "Replacing the catheter is a thorough-sounding fix, but it jumps past simpler checks. Changing the catheter adds discomfort and infection risk, and it is premature before the nurse has inspected the catheter and tubing for an obstruction.",
+      "B": "Flushing the line sounds like a direct solution, yet it acts on a blockage no one has found yet. Catheter irrigation is done on a provider's order once obstruction is evident, and the procedure itself can introduce bacteria. The nurse has not yet inspected the drainage system.",
       "C": "Output below 30 mL/h needs attention, but this client also has a distended bladder, lower abdominal pressure, and an urge to void, which point to urine trapped in the bladder rather than to falling kidney perfusion. Sediment or a blood clot can obstruct a catheter, so the quickest, least invasive step is to inspect the catheter and drainage tubing for that kind of obstruction before asking for a treatment. Framework: Assess before acting (least invasive first).",
-      "D": "Targets the habit of treating the number first. Output under 30 mL in an hour is a real concern, but the steady blood pressure and heart rate do not suggest low blood volume, and the full bladder suggests urine is being made but is not reaching the bag. More IV fluid cannot clear a blocked catheter."
+      "D": "A low hourly output draws attention to fluids, but the number has to be read with the rest of the findings. Output under 30 mL in an hour is a real concern, but the steady blood pressure and heart rate do not suggest low blood volume, and the full bladder suggests urine is being made but is not reaching the bag. More IV fluid cannot clear a blocked catheter."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -6195,9 +6195,9 @@
     ],
     "rationales": {
       "A": "Head elevation to about 30 degrees, with the head aligned midline, helps venous blood and CSF drain from the head, which lowers ICP.",
-      "B": "Targets carrying over a routine comfort measure. Sources for ICP care say to avoid flexing the hips, so propping the knees up works against the positioning goal.",
+      "B": "A pillow under the knees is a familiar comfort measure, but it does not carry over to this client. Sources for ICP care say to avoid flexing the hips, so propping the knees up works against the positioning goal.",
       "C": "Straining at stool is a Valsalva effort that raises ICP; a prescribed stool softener helps the client avoid it.",
-      "D": "Targets applying routine postoperative lung care to every client. Forceful coughing, like straining, raises ICP, so scheduled hard coughing is not part of this plan.",
+      "D": "Hourly coughing and deep breathing is routine care after surgery, but it is not right for every client. Forceful coughing, like straining, raises ICP, so scheduled hard coughing is not part of this plan.",
       "E": "A low-stimulus room with fewer visitors and procedures lets the client rest and helps keep ICP from rising."
     },
     "note": "",
@@ -6258,10 +6258,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets trusting a reassuring number over the cues. A normal pulse oximeter reading does not rule out a narrowing upper airway; stridor is a sign of obstruction that needs urgent evaluation now, not after the saturation falls.",
+      "A": "A normal saturation can feel reassuring, but it should not outweigh what the nurse is hearing. A normal pulse oximeter reading does not rule out a narrowing upper airway; stridor is a sign of obstruction that needs urgent evaluation now, not after the saturation falls.",
       "B": "Stridor, a harsh, high-pitched sound on inspiration, means the upper airway is narrowed and needs urgent evaluation. Burns of the face, neck, and chest raise concern for inhalation injury, so the team should be ready to secure the airway, including intubation. The nurse escalates now, even though the saturation is normal. Framework: ABCs (airway first).",
-      "C": "Targets fixing circulation before airway. Fluid resuscitation matters in a child whose burns exceed 10% of body surface area, but airway problems come first, and changing the infusion rate needs a provider order.",
-      "D": "Targets explaining away a danger sign. Pain control is needed in burn care, but stridor is a specific sign of upper-airway narrowing, not crying, and an opioid could also depress breathing. Airway comes first."
+      "C": "Bringing down a fast heart rate seems urgent, but circulation does not come ahead of the airway. Fluid resuscitation matters in a child whose burns exceed 10% of body surface area, but airway problems come first, and changing the infusion rate needs a provider order.",
+      "D": "Crying offers an easy explanation for noisy breathing, but explaining away a danger sign leaves it untreated. Pain control is needed in burn care, but stridor is a specific sign of upper-airway narrowing, not crying, and an opioid could also depress breathing. Airway comes first."
     },
     "note": "",
     "framework": "ABCs",
@@ -6328,9 +6328,9 @@
     ],
     "rationales": {
       "A": "This client has Graves' disease plus two known triggers for thyroid storm: a recent injury and stopping the antithyroid drug abruptly. The new findings match that crisis: high fever, a heart rate of 150, rising blood pressure, agitation, shakiness, diarrhea, and new confusion. Because a storm can end in heart failure or a deadly rhythm, the provider must start emergency treatment, and the client will need an intensive care bed, so the call cannot wait. The cues already justify acting rather than collecting more data. Framework: ABCs (circulation).",
-      "B": "Targets the belief that restarting the missed drug fixes the problem. Antithyroid drugs are part of treating thyroid storm, but one oral dose taken on the unit is no substitute for emergency treatment directed by the provider, and the crisis keeps progressing while the nurse waits to recheck.",
-      "C": "Targets the habit of confirming a number before acting. Rest may slow a pulse driven by anxiety, but it does not explain a temperature of 39.6°C or new confusion, and the whole picture already points to a crisis. A 15-minute wait delays emergency care.",
-      "D": "Targets explaining every abnormal vital sign with the most familiar cause. Pain can speed the heart, but it does not cause a high fever, diarrhea, or new confusion, and treating pain first leaves the real emergency unreported."
+      "B": "Restarting the missed drug can seem like the obvious fix, but the client's condition has moved past that. Antithyroid drugs are part of treating thyroid storm, but one oral dose taken on the unit is no substitute for emergency treatment directed by the provider, and the crisis keeps progressing while the nurse waits to recheck.",
+      "C": "Waiting to confirm the numbers feels cautious, but the full set of findings already makes the picture clear. Rest may slow a pulse driven by anxiety, but it does not explain a temperature of 39.6°C or new confusion, and the whole picture already points to a crisis. A 15-minute wait delays emergency care.",
+      "D": "Wrist pain is the most familiar explanation for a fast pulse, but it does not account for everything that has changed. Pain can speed the heart, but it does not cause a high fever, diarrhea, or new confusion, and treating pain first leaves the real emergency unreported."
     },
     "note": "",
     "framework": "ABCs",
@@ -6408,8 +6408,8 @@
       "A": "Comparing daily weights taken at the same time shows fluid being retained; a gain this size overnight in a client making little urine points to fluid buildup, not tissue gain.",
       "B": "Excess fluid can collect in the lungs, causing crackles and dyspnea.",
       "C": "Visible jugular veins with the client upright at 45 degrees or more reflect increased vascular volume.",
-      "D": "Targets mixing up the two volume problems. Weak pulses and cool skin fit low blood volume; fluid overload tends to produce strong or bounding pulses.",
-      "E": "Targets the assumption that low urine output means dehydration. Dry, sticky mucous membranes and thirst point to a fluid deficit, not an excess."
+      "D": "Fluid excess and fluid deficit are easy to mix up, and these findings belong to the other one. Weak pulses and cool skin fit low blood volume; fluid overload tends to produce strong or bounding pulses.",
+      "E": "Low urine output can suggest dehydration, but that assumption points away from fluid excess. Dry, sticky mucous membranes and thirst point to a fluid deficit, not an excess."
     },
     "note": "",
     "framework": "",
@@ -6474,10 +6474,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets responding to the loudest, most upset client. Someone who can walk and has a sprain-type injury and scrapes has minor injuries; this client is green-tagged (walking wounded) and can wait longest.",
+      "A": "The loudest, most upset client draws attention, but distress is not the same as severity. Someone who can walk and has a sprain-type injury and scrapes has minor injuries; this client is green-tagged (walking wounded) and can wait longest.",
       "B": "A change in mental status, cool clammy skin, and a rapid heart rate after a deep wound point to hypovolemic shock. Shock is an immediate threat to life, which earns a red tag and treatment ahead of everyone else who can still be saved. Framework: Safety (mass-casualty triage aims at the greatest good for the greatest number).",
-      "C": "Targets the habit of starting resuscitation on the pulseless client first, as on a normal shift. When casualties outnumber resources, a client who is deceased or beyond help gets a black (expectant) tag, so staff and supplies go where they can save the most lives.",
-      "D": "Targets being drawn to the most dramatic-looking injury. An open fracture with controlled bleeding in an alert client is a major but stable injury; it gets a yellow tag, meaning treatment can wait a short time."
+      "C": "Starting resuscitation on a pulseless client is the reflex on a normal shift, but a mass casualty event changes that. When casualties outnumber resources, a client who is deceased or beyond help gets a black (expectant) tag, so staff and supplies go where they can save the most lives.",
+      "D": "Bone through the skin looks dramatic, but how an injury looks does not decide its priority. An open fracture with controlled bleeding in an alert client is a major but stable injury; it gets a yellow tag, meaning treatment can wait a short time."
     },
     "note": "",
     "framework": "Safety",
@@ -6543,10 +6543,10 @@
     ],
     "rationales": {
       "A": "The AP may collect the numbers, but judging a reading that has jumped well above this client's baseline is the RN's job. The nurse verifies it by measuring the pressure in person and assessing the client before acting on it. Framework: Assess before acting.",
-      "B": "Targets treating the report as routine. A large change from baseline means the client may no longer be stable, and handing the follow-up back to the AP leaves evaluation, which stays with the RN, undone for an hour.",
+      "B": "A routine recheck can make this report seem like everyday data, but the change from baseline is not routine. A large change from baseline means the client may no longer be stable, and handing the follow-up back to the AP leaves evaluation, which stays with the RN, undone for an hour.",
       "C": "A change in the client's condition takes the task out of the routine, predictable category the AP was given. The RN needs to see the client directly, then decide who should handle further care.",
-      "D": "Targets handing the problem back to the AP. Judging what new symptoms mean and choosing the next step belong to the RN, not the assistant.",
-      "E": "Targets treating charting as the end of the job. A reading this far above the client's usual range calls for the RN to act now, not at the next scheduled check."
+      "D": "Handing the follow-up back to the AP can seem efficient, but this part of the job does not transfer. Judging what new symptoms mean and choosing the next step belong to the RN, not the assistant.",
+      "E": "Charting the number can feel like closing the loop, yet recording a finding is not the same as acting on it. A reading this far above the client's usual range calls for the RN to act now, not at the next scheduled check."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -6611,9 +6611,9 @@
     ],
     "rationales": {
       "A": "Correct (this is the unsafe action). Radiation precautions bar not only pregnant staff but also staff who are trying to conceive from caring for a client with a sealed implant. The charge nurse should reassign the client. Framework: Safety.",
-      "B": "Targets the idea that bundling care shortchanges the client. Doing several tasks in one visit cuts the time spent near the source, one of the three exposure controls (time, distance, shielding).",
-      "C": "Targets the belief that staff must never handle a loose source at all. The rule is to avoid touching it with the hands; tongs are the expected tool for moving it into the lead container kept in the room.",
-      "D": "Targets the worry that a closed door isolates the client. Keeping the door shut is part of the precautions for a sealed radioactive implant, so this is correct practice, not an error."
+      "B": "Grouping care into one visit can look like shortchanging the client, but it is a deliberate safety step here. Doing several tasks in one visit cuts the time spent near the source, one of the three exposure controls (time, distance, shielding).",
+      "C": "It can seem that a loose source should never be handled, but the rule is about how it is handled. The rule is to avoid touching it with the hands; tongs are the expected tool for moving it into the lead container kept in the room.",
+      "D": "A closed door can feel isolating for the client, yet it does not signal neglect in this situation. Keeping the door shut is part of the precautions for a sealed radioactive implant, so this is correct practice, not an error."
     },
     "note": "",
     "framework": "Safety",
@@ -6737,10 +6737,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the school rule that confused clients should always be reoriented. With Alzheimer disease, insisting on the facts can upset the client more, and this client already became distressed when it was tried earlier today.",
+      "A": "Reorientation is a familiar rule for confused clients, but it does not fit every situation. With Alzheimer disease, insisting on the facts can upset the client more, and this client already became distressed when it was tried earlier today.",
       "B": "Joining the client in the time they are living in and offering a simple, familiar task eases the worry without a confrontation. For a client with dementia whom reorienting has already upset, this is the preferred approach.",
-      "C": "Targets setting a firm limit to stop the exit attempt. It ignores the worry driving the behavior and gives the client nothing in its place.",
-      "D": "Targets the urge to explore the reason. A \"why\" question can feel like a demand for justification and makes clients defensive; this client also needs simple, calm questions rather than reasoning."
+      "C": "A firm limit can stop the client at the door, but stopping the behavior is not the same as meeting the need. It ignores the worry driving the behavior and gives the client nothing in its place.",
+      "D": "Exploring the reason behind the behavior sounds therapeutic, but the way the question is asked matters. A \"why\" question can feel like a demand for justification and makes clients defensive; this client also needs simple, calm questions rather than reasoning."
     },
     "note": "",
     "framework": "",
@@ -6957,8 +6957,8 @@
       "A": "A past reaction to contrast or iodine has to be known before the scan, because the provider may order medication beforehand to prevent a repeat reaction.",
       "B": "Contrast dye can harm the kidneys, so their function is checked before the dye is given.",
       "C": "The worry is metformin building up when contrast slows the kidneys, which can lead to lactic acidosis. The prescriber decides how metformin is managed around the scan, so the nurse confirms those orders. Hold periods vary, so no hour count is tested.",
-      "D": "Targets carrying pre-test fasting into aftercare. Drinking more after the scan, when the client's fluid status allows, helps rid the body of the dye, so limiting fluids works against recovery.",
-      "E": "Targets mistaking an expected sensation for an allergy. Brief warmth, flushing or a metallic taste can occur as the dye goes in and passes quickly; calling it an allergy would alarm the client for no reason."
+      "D": "Fluid limits before a procedure can seem to carry over afterward, but aftercare has different goals. Drinking more after the scan, when the client's fluid status allows, helps rid the body of the dye, so limiting fluids works against recovery.",
+      "E": "Linking every new sensation during the injection to allergy can turn an expected feeling into a false alarm. Brief warmth, flushing or a metallic taste can occur as the dye goes in and passes quickly; calling it an allergy would alarm the client for no reason."
     },
     "note": "",
     "framework": "Safety",
@@ -7025,7 +7025,7 @@
     ],
     "rationales": {
       "A": "The apical pulse check is only one of the pre-dose checks. Applying the pulse rule alone misses a laboratory value that by itself makes the dose unsafe right now.",
-      "B": "Targets trying to fix the lab value at the bedside. The concern is giving digoxin while potassium is already low; a drink taken with the dose does not change that, so the dose is still held and the result reported.",
+      "B": "Fixing the lab value at the bedside can seem resourceful, but it does not change the decision about the dose. The concern is giving digoxin while potassium is already low; a drink taken with the dose does not change that, so the dose is still held and the result reported.",
       "C": "The potassium is below the reference range, and hypokalemia is listed as a contraindication to digoxin; nurses are expected to watch potassium in clients on digoxin, and loop diuretics such as furosemide cause potassium loss. Here the number is enough to act on: the normal pulse and absent toxicity symptoms do not make the dose safe. Holding the dose and notifying the provider protects the client. Framework: Safety.",
       "D": "A full-minute apical count has just been done and was normal. Repeating it gathers more of the same data and does nothing about the low potassium, which is the actual reason to withhold the drug."
     },
@@ -7163,9 +7163,9 @@
     ],
     "rationales": {
       "A": "Correct (this is the action to avoid). Taken together, no stool for 4 days, bloating and hypoactive bowel sounds suggest the client's bowel has slowed on clozapine, a drug whose constipation can turn dangerous. Diphenhydramine is a first-generation antihistamine with a strong anticholinergic effect, and anticholinergic drugs reduce the tone and movement of the gut, which can cause constipation or even paralytic ileus. Giving it would add a second bowel-slowing drug to a problem that is already building. It would also pile extra sedation onto an antipsychotic. The nurse holds the dose, reports the bowel findings and asks the provider about another way to help with sleep. Framework: Safety.",
-      "B": "This action is safe and needed. Four days without a stool, a bloated feeling and quiet bowel sounds in a client on clozapine point to constipation, and with this drug constipation can become severe enough to cause intestinal ischemia. Clients on antipsychotics are taught to tell the provider right away when they cannot move their bowels, so the nurse passes these findings on. Targets the mistake of assuming a calm client with an acceptable neutrophil count has nothing to report.",
-      "C": "This action is safe. An inpatient on clozapine is meant to have the abdomen listened to on a 4-hour schedule, since this drug's constipation can turn serious; the plan simply continues that monitoring. Targets the mistake of reading routine monitoring as the unsafe choice.",
-      "D": "This action is safe. Looking at a client's sleep habits and trying simple measures, such as a darker room, is one of the first things a nurse offers for poor sleep, and it puts no extra load on the bowel. Targets the mistake of thinking that delaying a requested sleep medication is the harmful choice."
+      "B": "This action is safe and needed. Four days without a stool, a bloated feeling and quiet bowel sounds in a client on clozapine point to constipation, and with this drug constipation can become severe enough to cause intestinal ischemia. Clients on antipsychotics are taught to tell the provider right away when they cannot move their bowels, so the nurse passes these findings on. A calm client with an acceptable neutrophil count can look like a client with nothing to report, but that picture leaves out the bowel.",
+      "C": "This action is safe. An inpatient on clozapine is meant to have the abdomen listened to on a 4-hour schedule, since this drug's constipation can turn serious; the plan simply continues that monitoring. Routine monitoring can be misread as a delay, but here it is the planned, safe care.",
+      "D": "This action is safe. Looking at a client's sleep habits and trying simple measures, such as a darker room, is one of the first things a nurse offers for poor sleep, and it puts no extra load on the bowel. Trying comfort measures before a sleep medication can look like withholding help, but it is a sound first step."
     },
     "note": "",
     "framework": "Safety",
@@ -7250,9 +7250,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the habit of trusting an old normal lab value over today's findings. A mild tremor can be an ordinary lithium effect, but a tremor that has become coarse, together with diarrhea and unsteady walking, fits moderate toxicity, and the level drawn weeks ago predates the NSAID and the fluid losses.",
-      "B": "Taking lithium with food is reasonable advice for simple stomach upset, but here nausea and loose stools are part of a toxicity picture. Another dose could push the level higher. Targets the mistake of treating each symptom on its own instead of combining the cues.",
-      "C": "Stopping the NSAID and keeping hydrated are sensible long-term points, but this plan keeps the lithium going and delays provider review for 2 days while signs of toxicity are already present. Targets the mistake of correcting the cause while missing the urgency.",
+      "A": "A normal level from weeks ago can feel reassuring, but it says little about what is happening today. A mild tremor can be an ordinary lithium effect, but a tremor that has become coarse, together with diarrhea and unsteady walking, fits moderate toxicity, and the level drawn weeks ago predates the NSAID and the fluid losses.",
+      "B": "Taking lithium with food is reasonable advice for simple stomach upset, but here nausea and loose stools are part of a toxicity picture. Another dose could push the level higher. Each symptom has a reasonable fix on its own, but the symptoms together tell a different story.",
+      "C": "Stopping the NSAID and keeping hydrated are sensible long-term points, but this plan keeps the lithium going and delays provider review for 2 days while signs of toxicity are already present. Removing the likely cause is sensible, but it does not match how urgent this picture already is.",
       "D": "Several cues point the same way: an NSAID that can raise lithium levels, 2 days of diarrhea and nausea, a new coarse tremor and an unsteady gait. Together these match lithium toxicity, and lithium has a narrow margin of safety. A level from 3 weeks ago says nothing about today. When toxicity is suspected, lithium is stopped and the provider is told promptly so a level and treatment can be arranged. Framework: Safety."
     },
     "note": "",
@@ -7340,9 +7340,9 @@
     ],
     "rationales": {
       "A": "This is the opposite error: dismissing an abnormal value without checking it. If the high glucose is real, waiting for rounds delays care. The result needs to be verified now, not set aside.",
-      "B": "Changing an IV rate without a prescription is outside nursing scope, and it acts on a value that has not been confirmed. Targets the mistake of 'fixing' the likely source without verifying the problem.",
+      "B": "Changing an IV rate without a prescription is outside nursing scope, and it acts on a value that has not been confirmed. The dextrose running in the left arm makes an easy suspect, but suspecting a source is not the same as confirming the problem.",
       "C": "Several cues argue against acting on 348 mg/dL as it stands. The client has no diabetes history and measured 112 mg/dL yesterday, and the client shows neither thirst nor increased urination, two common signs of high glucose. The tube was also filled from the arm receiving a sugar-containing IV fluid, and a sample taken from a limb with an infusion running can be contaminated or diluted. Lab numbers have to fit the clinical picture, so the ordered fingerstick glucose plus a quick check for signs of high glucose shows whether the result is real before anyone treats it. Framework: Assess before acting.",
-      "D": "Targets the habit of treating the number first. Asking for insulin based on a result that may come from a contaminated sample could lead to treating a glucose level the client does not have. The nurse calls with verified data."
+      "D": "A glucose of 348 mg/dL seems to demand a call for insulin, but the draw site raises doubt about the number. Asking for insulin based on a result that may come from a contaminated sample could lead to treating a glucose level the client does not have. The nurse calls with verified data."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -7416,9 +7416,9 @@
       "D"
     ],
     "rationales": {
-      "A": "Low glucose can mimic a stroke, so a glucose check is a sound step, but it was just done and was 118 mg/dL. Repeating it only adds delay. Targets the 'one more data point' trap when the cues already justify acting.",
-      "B": "Sedation and breathing are worth checking after an opioid, but the stem already argues against oversedation: the client is awake, follows commands and has an SpO2 of 96%. The new deficits are on one side only, which matches the stroke signs rather than oversedation, so this check adds delay without changing the next step. Targets the habit of blaming the most recent medication.",
-      "C": "Rechecking after a short interval is reasonable when a change is vague, but here the face, arm and speech findings are already clear and on one side. Waiting to see whether they fade spends time that stroke treatment depends on. Targets the urge to confirm a change before calling for help when the cues already justify acting.",
+      "A": "Low glucose can mimic a stroke, so a glucose check is a sound step, but it was just done and was 118 mg/dL. Repeating it only adds delay. One more data point can feel safer, but the findings in front of the nurse already justify acting.",
+      "B": "Sedation and breathing are worth checking after an opioid, but the stem already argues against oversedation: the client is awake, follows commands and has an SpO2 of 96%. The new deficits are on one side only, which matches the stroke signs rather than oversedation, so this check adds delay without changing the next step. The opioid given 45 minutes earlier is an easy explanation, but the most recent medication is not always the cause.",
+      "C": "Rechecking after a short interval is reasonable when a change is vague, but here the face, arm and speech findings are already clear and on one side. Waiting to see whether they fade spends time that stroke treatment depends on. Holding off until the next check can feel careful, but it treats clear findings as if they were still uncertain.",
       "D": "A droop on one side of the mouth, slurred speech and a drifting arm are the face, arm and speech signs of a stroke, and they appeared within about an hour of the client last being seen normal. Brain tissue is lost within minutes when perfusion fails, and clot-dissolving treatment is timed from the last-known-well point, so getting the stroke team on its way comes before anything else. The cues already justify acting. Framework: Safety (time-critical deterioration)."
     },
     "note": "",
@@ -7506,8 +7506,8 @@
       "A": "Clothing that squeezes the treated area is on the list of things to avoid when radiation has reddened the skin, so trading the snug bra for a loose top is part of protecting this skin. Framework: Safety.",
       "B": "Any cream or lotion that goes on the treatment field should be one the radiation oncologist has cleared, so the nurse asks the client to set the scented home lotion aside until the team approves a product.",
       "C": "Comfort is part of caring for a radiation skin reaction, so the nurse assesses the burning and uses the pain measures that are ordered.",
-      "D": "When an IV site is chosen, the arm on the side treated with radiation is ruled out, so the catheter goes in the right arm even if the left looks easier. Targets the habit of picking the best-looking vein without checking the client's treatment history.",
-      "E": "Skin redness at a radiation site is expected to build as sessions add up, not to fade, so this reassurance is inaccurate. Targets the urge to comfort the client with a prediction the facts do not support."
+      "D": "When an IV site is chosen, the arm on the side treated with radiation is ruled out, so the catheter goes in the right arm even if the left looks easier. The best-looking vein is a natural choice, but the client's treatment history comes first in choosing a site.",
+      "E": "Skin redness at a radiation site is expected to build as sessions add up, not to fade, so this reassurance is inaccurate. A hopeful prediction can comfort the client, but reassurance has to match the facts."
     },
     "note": "",
     "framework": "Safety",
@@ -7577,10 +7577,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Targets the urge to confirm the problem before acting. A hand spasm with the cuff would only add a sign of low calcium that the tingling already suggests, and the check holds the cuff inflated for minutes while the airway sign goes unreported.",
+      "A": "Confirming low calcium before calling seems thorough, but the airway finding already justifies acting. A hand spasm with the cuff would only add a sign of low calcium that the tingling already suggests, and the check holds the cuff inflated for minutes while the airway sign goes unreported.",
       "B": "Tingling of the lips and fingertips the day after parathyroid surgery points to a falling calcium level, even though last evening's value was normal. The harsh, high-pitched sound on each breath in is stridor, a sign that the upper airway is narrowing; laryngospasm is one of the listed complications of low calcium after surgery for hyperparathyroidism, and stridor is treated as a possible emergency that needs urgent evaluation. The client needs the provider at the bedside, and the nurse stays to watch the airway. Framework: ABCs (airway comes before seizure prevention or more data).",
-      "C": "Targets the habit of reaching for the textbook intervention for low calcium. Seizure precautions are appropriate for this client, but a narrowing airway is the more immediate threat, so padding rails before calling delays help for the airway.",
-      "D": "Targets waiting for a number when the client's findings already justify acting. Last evening's normal calcium does not rule out a drop since then, and holding the report until a new result returns leaves the airway sign unaddressed."
+      "C": "Seizure precautions are the textbook response to low calcium, so they can crowd out the more urgent finding. Seizure precautions are appropriate for this client, but a narrowing airway is the more immediate threat, so padding rails before calling delays help for the airway.",
+      "D": "Waiting for a fresh number can seem more precise, but the client's findings already justify a call. Last evening's normal calcium does not rule out a drop since then, and holding the report until a new result returns leaves the airway sign unaddressed."
     },
     "note": "",
     "framework": "ABCs",
@@ -7727,7 +7727,7 @@
       "A": "Losing reflexes that were 2+ earlier is a sign that magnesium has built up to a toxic level. Signs of toxicity call for stopping the infusion and notifying the provider.",
       "B": "Breathing that has slowed from 18 to 10/min and turned shallow is respiratory depression, one of the listed signs of magnesium toxicity. When toxicity signs appear, the infusion is stopped and the provider is notified.",
       "C": "Output has fallen from about 50 mL an hour to about 15 mL an hour, or 60 mL over 4 hours. The drug label sets a floor of 100 mL per 4 hours while the infusion runs, so this is well short. A drop in urine output is also one of the listed signs of magnesium toxicity.",
-      "D": "This tracing is reassuring: the rate sits inside the 110 to 160/min band and the variability is moderate, which together point to a fetus that is getting enough oxygen, and it is close to the earlier baseline. It is not one of the listed signs of magnesium toxicity. The nurse documents it and fetal monitoring continues, but it does not call for an immediate report on its own. Targets the habit of treating every fetal finding as urgent.",
+      "D": "This tracing is reassuring: the rate sits inside the 110 to 160/min band and the variability is moderate, which together point to a fetus that is getting enough oxygen, and it is close to the earlier baseline. It is not one of the listed signs of magnesium toxicity. The nurse documents it and fetal monitoring continues, but it does not call for an immediate report on its own. A fetal finding can feel urgent during any magnesium infusion, yet this one gives no reason for alarm.",
       "E": "New confusion in a client who was oriented is listed among the signs of magnesium toxicity and is a significant change in maternal status that must be reported."
     },
     "note": "",
@@ -7871,10 +7871,10 @@
       "C"
     ],
     "rationales": {
-      "A": "Targets clearing the airway by reflex. Nothing in the stem shows secretions or blocked breathing, so suctioning answers a problem the newborn does not have and delays getting an accurate count.",
-      "B": "Targets the habit of acting on the number. Both values were taken during hard crying, which raises newborn breathing and heart rates, and the respiratory count covered only 30 seconds, so the data are not yet reliable enough to report as abnormal.",
+      "A": "Reaching for the bulb syringe is a familiar newborn reflex, but suctioning is not a general answer to a fast breathing count. Nothing in the stem shows secretions or blocked breathing, so suctioning answers a problem the newborn does not have and delays getting an accurate count.",
+      "B": "Fast numbers in a newborn seem worth reporting right away, but how they were measured matters. Both values were taken during hard crying, which raises newborn breathing and heart rates, and the respiratory count covered only 30 seconds, so the data are not yet reliable enough to report as abnormal.",
       "C": "A newborn's breathing is irregular and speeds up with crying, so breaths are counted for a full minute while the newborn is quiet. The pink color, absence of grunting, flaring and retractions, and normal temperature support getting a valid count before deciding anything is wrong. A crying newborn's heart rate can also rise above the usual range. Framework: Assess before acting.",
-      "D": "Targets treating a number instead of the client. The newborn is pink with no grunting, flaring or retractions, so there is no sign of a breathing problem that oxygen would treat; the first need is an accurate count."
+      "D": "Oxygen can look like a cautious response to fast breathing, but it treats a number rather than the newborn. The newborn is pink with no grunting, flaring or retractions, so there is no sign of a breathing problem that oxygen would treat; the first need is an accurate count."
     },
     "note": "",
     "framework": "Assess before acting",
@@ -7937,9 +7937,9 @@
     ],
     "rationales": {
       "A": "Lamotrigine carries a boxed warning for severe skin reactions such as Stevens-Johnson syndrome (SJS). SJS typically starts with fever, feeling unwell, and sometimes cold-like symptoms, followed by a rash that can involve the lips and mouth. Fever plus a new rash plus painful lips in a client recently started on this drug fits that picture, and clients on lamotrigine are taught to contact the provider at the first sign of a rash. The drug that causes SJS is stopped, so the nurse withholds the dose that is due and reports the findings promptly. Framework: Safety.",
-      "B": "Targets treating the fever number as the problem. A fever-reducing drug may be given later if the provider agrees, but it does not deal with the likely cause, and it delays the report while another dose of the suspected drug is about to be given.",
-      "D": "Targets anchoring on a contact rash. Asking about new products belongs in a later history, but a contact rash does not explain the fever and the painful lips. With a drug known for severe skin reactions due in an hour, documenting and gathering history before reporting comes second.",
-      "C": "Targets anchoring on the roommate's cold and the improved mood. Severe drug skin reactions can begin with symptoms that look like a cold, so the exposure to an ill roommate does not rule out a drug reaction. Giving the next dose adds more of the suspected drug."
+      "B": "Bringing the fever down treats the number, but the number is not the real problem here. A fever-reducing drug may be given later if the provider agrees, but it does not deal with the likely cause, and it delays the report while another dose of the suspected drug is about to be given.",
+      "D": "A new rash invites questions about soaps and lotions, but anchoring on that explanation sets aside the medication. Asking about new products belongs in a later history, but a contact rash does not explain the fever and the painful lips. With a drug known for severe skin reactions due in an hour, documenting and gathering history before reporting comes second.",
+      "C": "A sick roommate and a steadier mood make a cold seem likely, yet those details can pull attention from the medication. Severe drug skin reactions can begin with symptoms that look like a cold, so the exposure to an ill roommate does not rule out a drug reaction. Giving the next dose adds more of the suspected drug."
     },
     "note": "",
     "framework": "Safety",
@@ -8006,9 +8006,9 @@
     ],
     "rationales": {
       "B": "A long-bone fracture puts the client at risk for fat embolism, which most often develops 24 to 72 hours after the break and can lodge in the lungs or brain. When breathing or neurologic changes appear in that window, the nurse moves fast: the provider is called, the rapid response team is summoned if the facility's criteria are met, and oxygen is started as needed. A respiratory rate above 20 and an SpO2 below 94% are both outside normal, and low oxygen levels can change level of consciousness. This client is quiet, but breathing and brain oxygenation are at risk. Framework: ABCs.",
-      "A": "Targets choosing the loudest client. Pain felt in a removed limb is real pain and needs treatment soon, but pain without an airway or breathing problem ranks below a client whose oxygenation is falling.",
-      "C": "Targets treating a reportable number as the emergency. A gain of this size in one day is in the range heart failure clients are told to report, so it needs follow-up today, but clear lungs and easy breathing mean no current breathing threat.",
-      "D": "Targets ranking emotional distress with physical threats. Body-image distress after an ostomy deserves time and therapeutic communication, but it is a psychosocial need that comes after a physiologic threat to breathing."
+      "A": "A client crying out in severe pain is hard to pass by, but the loudest client is not automatically the most unstable. Pain felt in a removed limb is real pain and needs treatment soon, but pain without an airway or breathing problem ranks below a client whose oxygenation is falling.",
+      "C": "A weight gain the client has been told to report can sound urgent, but a reportable number is not the same as an emergency. A gain of this size in one day is in the range heart failure clients are told to report, so it needs follow-up today, but clear lungs and easy breathing mean no current breathing threat.",
+      "D": "Visible distress over the stoma pulls at the nurse, but it belongs to a different category of need from the threats on this list. Body-image distress after an ostomy deserves time and therapeutic communication, but it is a psychosocial need that comes after a physiologic threat to breathing."
     },
     "note": "",
     "framework": "ABCs",
@@ -8075,9 +8075,9 @@
     ],
     "rationales": {
       "A": "Throat tightness, a hoarse voice, generalized itching and new welts minutes after a drug starts point to an allergic reaction that may involve the airway; swelling can reach the larynx, so protecting the airway comes before anything else. A reaction can occur on re-exposure, so a trouble-free first dose does not rule it out. Stopping the drug is the first immediate intervention and takes seconds. Leaving the IV line in place matters because a severe reaction may need IV fluids and emergency drugs. The nurse then notifies the provider urgently and follows the emergency protocol. Framework: ABCs.",
-      "B": "Targets the urge to gather more data because the blood pressure and SpO2 are still normal. These checks come right after the drug is stopped; normal vital signs do not rule out airway trouble, and each minute of infusion adds more of the drug.",
-      "D": "Targets anchoring on the anxiety history and the client's own explanation. Anxiety does not explain welts and a hoarse voice, and waiting 10 minutes with the drug still running delays the key step.",
-      "C": "Targets treating the itching while leaving the cause in place. An antihistamine may be ordered as part of treatment, but the drug causing the reaction must be stopped first, and swallowing a pill is a concern when the throat feels tight."
+      "B": "Reassuring vital signs can make more assessment feel like the safe choice, but they are not the whole picture. These checks come right after the drug is stopped; normal vital signs do not rule out airway trouble, and each minute of infusion adds more of the drug.",
+      "D": "The client's own explanation and anxiety history are easy to accept, but they should not override new physical findings. Anxiety does not explain welts and a hoarse voice, and waiting 10 minutes with the drug still running delays the key step.",
+      "C": "Treating the itching addresses the most noticeable symptom while the cause stays in place. An antihistamine may be ordered as part of treatment, but the drug causing the reaction must be stopped first, and swallowing a pill is a concern when the throat feels tight."
     },
     "note": "",
     "framework": "ABCs",
@@ -8228,8 +8228,8 @@
       "A": "Plain water and a hypotonic infusion have diluted this client's sodium, and water shifting into brain cells explains the headache, nausea and new confusion. Confusion can worsen quietly, so checking mental status every hour lets the nurse spot a decline early.",
       "B": "The client is taking in a lot of free water by mouth and by vein. Tracking every intake and output shows whether the fluid balance is getting better or worse, and that balance drives the sodium level.",
       "C": "Too much free water, not too little sodium, is the cause here, so the nurse should expect the provider to restrict fluids as the first treatment and to stop the hypotonic infusion.",
-      "D": "Targets the routine post-operative habit of pushing fluids. Encouraging oral fluids is a real nursing action after surgery, but more plain water adds to the dilution that is causing this client's symptoms.",
-      "E": "Targets confusing this picture with fluid overload from too much sodium, as in heart failure. Cutting dietary sodium is a treatment for a high sodium level; it would push a low level lower."
+      "D": "Pushing fluids is a routine habit after surgery, but this client's situation calls for a different approach. Encouraging oral fluids is a real nursing action after surgery, but more plain water adds to the dilution that is causing this client's symptoms.",
+      "E": "Fluid retention can bring heart failure and sodium limits to mind, but that picture does not fit this client. Cutting dietary sodium is a treatment for a high sodium level; it would push a low level lower."
     },
     "note": "",
     "framework": "",
@@ -8296,7 +8296,7 @@
     ],
     "rationales": {
       "C": "The usual causes of postpartum bleeding that the nurse checks first are not present here: the fundus is firm and midline, the bladder is empty, and the pad is not soaked. Yet pain keeps climbing after an analgesic while the pulse rises and the blood pressure falls. A hematoma is a trauma cause of postpartum hemorrhage that may not be found right away; rising pain with a falling blood pressure and rising heart rate are its warning signs, and forceps use is a risk factor. When the fundus is firm, the next place to look for bleeding is the perineal and vaginal area, and a hematoma that is found is reported to the provider. Framework: Assess before acting.",
-      "D": "Targets the habit of treating every postpartum bleeding concern as a soft uterus. Fundal massage is the response to a boggy fundus; this fundus is already firm and midline, so massage adds pain and delays finding the real source.",
+      "D": "Postpartum concerns can lead straight to the fundus, but a soft uterus is not the explanation every time. Fundal massage is the response to a boggy fundus; this fundus is already firm and midline, so massage adds pain and delays finding the real source.",
       "B": "Ice is a routine comfort measure for perineal swelling in the first day after birth, and it may be used later. Treating this as ordinary soreness and waiting 30 minutes ignores the clue that pain is rising despite an analgesic while the vital signs drift toward blood loss.",
       "A": "A full bladder can keep the uterus from contracting, so emptying it is a real step when the fundus is high or off to one side. Here the client voided recently, the bladder is not palpable, and the fundus is midline at the umbilicus, so this delays the inspection that would explain the findings."
     },
@@ -8375,7 +8375,7 @@
       "C"
     ],
     "rationales": {
-      "B": "Targets the habit of finishing an ordered test before acting. Drooling, refusing to swallow, high fever, leaning forward and a high-pitched sound on inspiration point to a swollen epiglottis. Putting a swab or tongue blade into the mouth of such a child can set off laryngospasm and close the airway, so the protocol swab is held and the provider decides on any throat exam.",
+      "B": "Finishing an ordered task before acting can feel orderly, but an order does not outweigh what the child's findings show. Drooling, refusing to swallow, high fever, leaning forward and a high-pitched sound on inspiration point to a swollen epiglottis. Putting a swab or tongue blade into the mouth of such a child can set off laryngospasm and close the airway, so the protocol swab is held and the provider decides on any throat exam.",
       "D": "The fever is real, but it is not what threatens this child. The child is drooling and will not swallow juice, so asking the child to swallow a liquid medicine is unsafe and spends time that the airway needs.",
       "A": "A full lung assessment is part of the workup later, but a child with these signs sits up and leans forward because that position makes breathing easier. Forcing the child to lie flat can worsen the obstruction and upset the child further.",
       "C": "Taken together, the cues (high fever and sore throat, drooling, trouble swallowing, stridor, an anxious child leaning forward) suggest epiglottitis, which needs immediate medical attention. The nurse lets the child keep the position the child has chosen, holds anything that would go into the mouth, and gets the provider now. The 96% SpO2 does not change this: the problem is the airway itself. Framework: ABCs (airway)."
@@ -8512,7 +8512,7 @@
       "D"
     ],
     "rationales": {
-      "A": "Targets the pull of the most dramatic-looking finding. Bruising and swelling are expected around a femur fracture, and an unchanged thigh measurement means the swelling is not growing since the last check. The nurse keeps monitoring it, but it is not new.",
+      "A": "A large purple bruise is the most dramatic finding, but dramatic is not the same as new or worsening. Bruising and swelling are expected around a femur fracture, and an unchanged thigh measurement means the swelling is not growing since the last check. The nurse keeps monitoring it, but it is not new.",
       "B": "Pain unchanged from the morning, with an as-needed analgesic available, is managed by the nurse giving the prescribed dose and reassessing. It needs action, but not a provider call ahead of a new change in mental status and heart rate.",
       "D": "A long-bone fracture can cause hypovolemia, and in early hypovolemic shock the blood pressure is often normal or even slightly up while the heart rate creeps up. New anxiety or restlessness is among the first changes to appear, because less blood is reaching the brain. A calm client who is now restless, with a pulse 18 beats higher and an unchanged blood pressure, fits that early picture; the normal pressure is the trap. Reporting now, while shock is still in its early stage, gives the team the best chance to act before damage becomes lasting. Framework: ABCs (circulation).",
       "C": "A client on bed rest who has gone 2 days without a stool needs a bowel plan, but a soft abdomen with bowel sounds is not an urgent finding and can be addressed after the change in perfusion is reported."
@@ -8679,9 +8679,9 @@
     ],
     "rationales": {
       "B": "The problem is not named: the newborn is only 18 hours old, and yellow color that appears in the first 24 hours of life is not the expected (physiologic) pattern. Jaundice on the first day is treated as nonphysiologic and needs a bilirubin measurement so treatment can start early if the level is high. Good feeding and normal vital signs do not change what the timing means. Framework: Safety.",
-      "D": "Targets treating the color as feeding-related. Frequent feeding supports bilirubin clearance and is part of care, but this newborn is already feeding well, and waiting until the next assessment delays a level that should be measured now.",
-      "C": "Targets the textbook picture of physiologic jaundice. That reassurance fits color that appears after the first day; at 18 hours the same words would falsely reassure the parent.",
-      "A": "Targets a routine bilirubin screen as good enough. Checking bilirubin before discharge is common, but color on the first day of life is not routine, and waiting until tomorrow morning loses time if the level is rising fast."
+      "D": "Linking the yellow color to feeding is a natural step, yet better feeding is not the full answer here. Frequent feeding supports bilirubin clearance and is part of care, but this newborn is already feeding well, and waiting until the next assessment delays a level that should be measured now.",
+      "C": "The textbook picture of newborn jaundice is reassuring, but timing decides whether it applies. That reassurance fits color that appears after the first day; at 18 hours the same words would falsely reassure the parent.",
+      "A": "Folding the finding into the routine screen can seem sufficient, but the timing of this color calls for more. Checking bilirubin before discharge is common, but color on the first day of life is not routine, and waiting until tomorrow morning loses time if the level is rising fast."
     },
     "note": "",
     "framework": "Safety",
