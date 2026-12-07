@@ -103,6 +103,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 footer{max-width:680px;margin:0 auto;padding:0 max(3vw,12px) 40px;font-size:13px;color:var(--mute)}
 footer a{color:var(--teal2)}
 .empty{color:var(--mute)}
+.timer{display:inline-block;margin-top:10px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 12px;border-radius:8px;background:rgba(255,255,255,.12)}
+.timer.warn{background:#fbe9e4;color:#8a2a12}
+.rules{padding-left:20px;margin:6px 0 10px}.rules li{margin-bottom:8px}
+.past{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:15px}.past b{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -117,6 +121,7 @@ footer a{color:var(--teal2)}
 <dialog id="dlg"></dialog>
 <script src="config.js"></script>
 <script src="scoring.js"></script>
+<script src="mock.js"></script>
 <script>
 {
 // Question reports and general feedback go to this Google Form. The question ID is appended to the URL.
@@ -144,7 +149,7 @@ function byCat(){ const m = {}; for (const q of ALL) { const h = S.hist[q.id]; i
 const pct = (r,n) => n ? Math.round(100*r/n) : 0;
 
 // ---- Anonymous answer log (see supabase/README.md). Off when config.js is blank or the player turns it off.
-const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.2';
+const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.3';
 const logReady = () => !!(LOG.url && LOG.key);
 const logOn = () => logReady() && S.share !== false;
 function deviceId(){
@@ -192,6 +197,8 @@ function bindData(){
 function header(title, sub, extra=''){ head.innerHTML = `<h1>${title}</h1><p class="sub">${sub}</p>${extra}`; }
 
 function home(){
+  stopTick();
+  if (S.mock && !S.mock.pausedAt && mockLeft(S.mock) <= 0) return finishMock('time');
   run = null; const t = totals(), L = live(), st = streak(), cats = byCat();
   header('NCLEX Practice', `${L.length} reviewed questions ready`,
    `<div class="stats"><div class="stat"><b>${st}</b><span>day streak</span></div><div class="stat"><b>${t.n}</b><span>answered</span></div><div class="stat"><b>${t.n?pct(t.r,t.n)+'%':'–'}</b><span>score</span></div></div>`);
@@ -217,11 +224,12 @@ function home(){
    <div class="row"><button class="btn pri" id="go">Start</button>${missed?`<button class="btn" id="miss">Retry ${missed} missed</button>`:''}</div>
    <p id="poolmsg" class="empty" style="font-size:15px"></p>
   </section>
+  ${mockSheet()}
   <section class="sheet"><h2>Strengths and weak spots</h2>
    ${weak.length ? weak.map(([c,v]) => meter(c, v.r, v.n)).join('') : '<p class="empty">Answer a few questions and your categories show up here, weakest first.</p>'}
   </section>
   <section class="sheet"><h2>Tell us what you think</h2><p style="margin:0 0 4px">Found a bug, a question that felt too easy or too hard, or an explanation that didn't land? No sign-in or contact info needed.</p><div class="row"><button class="btn" data-fb>Send feedback</button></div></section>${dataSheet()}`;
-  bindData(); setPrivNote();
+  bindData(); setPrivNote(); bindMockSheet();
   if ($('#notice')) { $('#nok').onclick = () => { S.noticed = true; save(); $('#notice').remove(); };
     $('#noff').onclick = () => { S.noticed = true; S.share = false; logQ = []; saveQ(); save(); home(); }; }
   app.querySelectorAll('[data-cn]').forEach(b => b.onclick = () => { tog(sel.cn, b.dataset.cn); b.setAttribute('aria-pressed', sel.cn.has(b.dataset.cn)); poolMsg(); });
@@ -256,7 +264,7 @@ const {score} = window.NCLEXScore;
 const fmt = x => Math.round(x*10)/10;
 const SATA_RULE = 'Select-all items score like the real NCLEX: +1 for each correct choice, −1 for each wrong choice, never below 0.';
 // Plain-text recap under the verdict, because people read the colours more than the tags.
-const recap = (q, pick) => `<p class="meta" style="margin:-8px 0 12px;font-size:15px;color:var(--ink)">You picked ${esc(pick.join(', '))}. Answer: ${esc(q.answer.join(', '))}.</p>`;
+const recap = (q, pick) => `<p class="meta" style="margin:-8px 0 12px;font-size:15px;color:var(--ink)">${pick.length ? `You picked ${esc(pick.join(', '))}` : 'Not answered'}. Answer: ${esc(q.answer.join(', '))}.</p>`;
 function verdict(sc){ return sc.full ? 'Correct' : sc.partial ? `Partly right: ${sc.earned} of ${sc.possible} points` : sc.possible > 1 ? `Not quite: 0 of ${sc.possible} points` : 'Not quite'; }
 
 function showQ(){
@@ -285,15 +293,21 @@ function showQ(){
   $('#quit').onclick = () => run.done.length ? summary() : home();
   $('#flag').onclick = () => report(q);
 }
-function submit(q, pick){
-  // ok = exactly right. It drives "Retry missed" and the log's "correct" column; partial points live in sc.
+// Scores one answer, logs it, and adds it to this browser's history (stats, streak, "Retry missed").
+// Practice and mock both use it, so every mode counts the same way.
+function record(q, pick, shown, conf, mode){
   const first = !S.hist[q.id], sc = score(q, pick), ok = sc.full, h = S.hist[q.id] ||= {n:0,r:0,t:0};
   logAnswer({device_id: deviceId(), question_id: q.id, q_rev: qrev(q), first_attempt: first, picked: pick, correct: ok,
-    time_ms: Math.min(Date.now() - run.shown, 3600000), confidence: run.conf, mode: run.mode, app_version: APP_VERSION});
-  if ($('#conf')) $('#conf').remove();
+    time_ms: Math.max(0, Math.min(Date.now() - shown, 3600000)), confidence: conf, mode, app_version: APP_VERSION});
   h.s = hs(h) + sc.frac; h.n++; h.r += ok?1:0; h.last = ok?1:0; h.t = Date.now();
   if (!S.days.includes(today())) S.days = [...S.days, today()].slice(-400);
-  save(); run.done.push({q, pick, ok, sc});
+  save(); return {sc, ok};
+}
+function submit(q, pick){
+  // ok = exactly right. It drives "Retry missed" and the log's "correct" column; partial points live in sc.
+  const {sc, ok} = record(q, pick, run.shown, run.conf, run.mode);
+  if ($('#conf')) $('#conf').remove();
+  run.done.push({q, pick, ok, sc});
   if (!run.instant) return next();
   app.querySelectorAll('.opt').forEach(b => b.disabled = true);
   $('#opts').innerHTML = optsReveal(q, pick);
@@ -330,15 +344,28 @@ function summary(){
     <p class="empty" style="margin:6px 0 0;font-size:15px">Score: ${fmt(pts)} of ${d.length}${part?'. Partly right select-all answers earn part of a point.':''}</p>
     <h2 style="margin-top:16px">By category</h2>${Object.entries(cats).map(([c,v]) => meter(c, v.r, v.n)).join('')}
     <div class="row"><button class="btn pri" id="again">Practice again</button>${d.some(x=>!x.ok)?'<button class="btn" id="redo">Retry the ones I missed</button>':''}<button class="btn ghost" id="home">Home</button></div><p style="margin:14px 0 0"><button class="link" data-fb>Send feedback about the app</button></p></section>
-   <section class="sheet"><h2>Review answers</h2>
-    ${d.some(x=>!x.ok)?`<div class="revf" role="group" aria-label="Show"><button class="chip" data-rf="all" aria-pressed="true">All ${d.length}</button><button class="chip" data-rf="miss" aria-pressed="false">Missed or partly right ${d.filter(x=>!x.ok).length}</button></div>`:''}
-    ${d.map((x,i) => `<div class="rev" data-ok="${x.ok?1:0}"><button data-i="${i}" aria-expanded="false" aria-controls="rv${i}"><span class="qn">Q${i+1}</span><span class="mk ${x.ok?'ok':'bad'}" aria-label="${esc(verdict(x.sc))}">${x.ok?'✓':x.sc.partial?'◐':'✗'}</span><span class="rt"><span class="rl">${esc(revTopic(x.q))} · You: ${esc(x.pick.join(', ')||'none')} · Answer: ${esc(x.q.answer.join(', '))}</span><span class="rs">${esc(x.q.stem)}</span></span></button><div hidden id="rv${i}"></div></div>`).join('')}</section>`;
+   ${reviewList(d)}`;
+  bindReview(d);
+  $('#again').onclick = () => start(pool());
+  if ($('#redo')) $('#redo').onclick = () => start(d.filter(x => !x.ok).map(x => x.q), 'retry');
+  $('#home').onclick = home;
+  window.scrollTo(0,0);
+}
+// "Not answered" is for mock questions left when time ran out or the mock was ended early.
+const vtext = x => x.skipped ? 'Not answered' : verdict(x.sc);
+function reviewList(d){
+  const miss = d.filter(x => !x.ok).length;
+  return `<section class="sheet"><h2>Review answers</h2>
+    ${miss?`<div class="revf" role="group" aria-label="Show"><button class="chip" data-rf="all" aria-pressed="true">All ${d.length}</button><button class="chip" data-rf="miss" aria-pressed="false">Missed or partly right ${miss}</button></div>`:''}
+    ${d.map((x,i) => `<div class="rev" data-ok="${x.ok?1:0}"><button data-i="${i}" aria-expanded="false" aria-controls="rv${i}"><span class="qn">Q${i+1}</span><span class="mk ${x.ok?'ok':'bad'}" aria-label="${esc(vtext(x))}">${x.ok?'✓':x.skipped?'–':x.sc.partial?'◐':'✗'}</span><span class="rt"><span class="rl">${esc(revTopic(x.q))} · You: ${esc(x.pick.join(', ')||(x.skipped?'not answered':'none'))} · Answer: ${esc(x.q.answer.join(', '))}</span><span class="rs">${esc(x.q.stem)}</span></span></button><div hidden id="rv${i}"></div></div>`).join('')}</section>`;
+}
+function bindReview(d){
   // One review item open at a time, so the list stays short enough to scan.
   const openRev = (i, scroll) => {
     app.querySelectorAll('.rev>button[aria-expanded=true]').forEach(o => { if (+o.dataset.i !== i) { $('#rv'+o.dataset.i).hidden = true; o.setAttribute('aria-expanded', false); } });
     const b = app.querySelector(`.rev>button[data-i="${i}"]`), box = $('#rv'+i), x = d[i], open = box.hidden;
     if (open && !box.innerHTML) { const nm = d.findIndex((y,j) => j > i && !y.ok);
-      box.innerHTML = `<p class="verdict ${x.ok?'ok':'bad'}" style="font-size:17px">${verdict(x.sc)}</p>` + recap(x.q, x.pick) + optsReveal(x.q, x.pick) + extras(x.q)
+      box.innerHTML = `<p class="verdict ${x.ok?'ok':'bad'}" style="font-size:17px">${vtext(x)}</p>` + recap(x.q, x.pick) + optsReveal(x.q, x.pick) + extras(x.q)
         + `<div class="row" style="justify-content:space-between"><button class="link flag" data-f="${i}">Report this question</button>${nm>=0?`<button class="link" data-nm="${nm}">Next missed (Q${nm+1})</button>`:''}</div>`;
       box.querySelector('[data-f]').onclick = () => report(x.q);
       const n = box.querySelector('[data-nm]'); if (n) n.onclick = () => openRev(+n.dataset.nm, true); }
@@ -351,7 +378,153 @@ function summary(){
     app.querySelectorAll('[data-rf]').forEach(o => o.setAttribute('aria-pressed', o === b));
     app.querySelectorAll('.rev').forEach(r => r.hidden = miss && r.dataset.ok === '1');
   });
-  $('#again').onclick = () => start(pool());
+}
+
+// ---- Mock NCLEX. mock.js picks the questions; this part runs the exam. The mock in progress is saved in
+// S.mock after every answer, so closing the page (or a dead phone) resumes it. The clock is wall time,
+// so it keeps running while the page is closed, unless the player chose "Let me pause" and paused it.
+const M = window.NCLEXMock;
+let tick = null;
+const byId = id => ALL.find(q => q.id === id);
+const stopTick = () => { clearInterval(tick); tick = null; };
+const clock = ms => { const t = Math.max(0, Math.ceil(ms/1000)), h = Math.floor(t/3600), m = Math.floor(t%3600/60), s = t%60;
+  return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(s).padStart(2,'0'); };
+const hm = min => `${Math.floor(min/60) ? Math.floor(min/60) + ' h ' : ''}${min%60 ? min%60 + ' min' : ''}`.trim();
+const pausedFor = (m, now) => m.pausedMs + (m.pausedAt ? now - m.pausedAt : 0);
+const mockLeft = (m, now = Date.now()) => m.limitMs - (now - m.startedAt - pausedFor(m, now));
+
+function mockSheet(){
+  const m = S.mock;
+  if (m) return `<section class="sheet" id="mockhome"><h2>Mock NCLEX in progress</h2>
+    <p style="margin:0">${esc(M.SIZES[m.size].label)}: ${m.answers.length} of ${m.ids.length} answered · ${clock(mockLeft(m))} left${m.pausedAt ? ' (paused)' : ''}</p>
+    <div class="row"><button class="btn pri" id="mresume">Resume mock</button><button class="btn ghost" id="mquit">End it and see results</button></div></section>`;
+  const last = (S.mocks || []).slice(-1)[0];
+  return `<section class="sheet"><h2>Mock NCLEX</h2><p style="margin:0">A timed exam that mixes every category in the real test plan's proportions. Answers and rationales at the end.${last ? ` Last mock: ${last.pct}%.` : ''}</p>
+    <div class="row"><button class="btn" id="mintro">Set up a mock exam</button></div></section>`;
+}
+function bindMockSheet(){
+  if ($('#mintro')) $('#mintro').onclick = mockIntro;
+  if ($('#mresume')) $('#mresume').onclick = mockQ;
+  if ($('#mquit')) $('#mquit').onclick = confirmEnd;
+}
+function mockIntro(){
+  stopTick(); run = null; let size = 'full';
+  header('Mock NCLEX', 'Set up a timed exam');
+  const past = (S.mocks || []).slice(-5).reverse();
+  const how = p => p.end === 'time' ? ' · time ran out' : p.end === 'ended' ? ' · ended early' : '';
+  app.innerHTML = `<section class="sheet"><h2>Choose a length</h2>
+   <div class="chips" role="group" aria-label="Mock length">${Object.entries(M.SIZES).map(([k,s]) => `<button class="chip" data-size="${k}" aria-pressed="${k===size}">${s.label}: ${s.n} questions, ${hm(s.minutes)}</button>`).join('')}</div>
+   <label class="tog" style="margin-top:14px"><input type="checkbox" id="mpause"><span>Let me pause the clock<br><small class="empty">Off (recommended): the clock keeps running, like the real exam, even if you close this page. Turn it on if you may be interrupted. Your results will note that the mock was paused.</small></span></label>
+   <h2 style="margin-top:20px">Before you start</h2>
+   <ul class="rules">
+    <li>Questions cover all 8 test-plan categories in the real exam's proportions.</li>
+    <li>Once you submit an answer you can't go back to it, like the real exam.</li>
+    <li>No answers or rationales until the end. Then you see your score, your score by category, and every rationale.</li>
+    <li>If time runs out, the mock ends and unanswered questions score zero.</li>
+    <li>Select-all questions earn partial credit: +1 for each correct choice, −1 for each wrong choice, never below 0.</li>
+    <li>Only multiple-choice and select-all questions for now. The real exam also has Next Gen case studies, which aren't in this mock yet.</li>
+    <li>The real NCLEX adapts to you and isn't scored as a percentage, so this mock can't predict pass or fail. Use it for pacing, stamina, and finding weak areas.</li>
+   </ul>
+   <p class="empty" style="font-size:15px">Closing the page is safe: the mock picks up where you left off.</p>
+   <div class="row"><button class="btn pri" id="mgo">Start mock</button><button class="btn ghost" id="mback">Back</button></div></section>
+   ${past.length ? `<section class="sheet"><h2>Past mocks</h2>${past.map(p => `<div class="past"><span>${esc(p.date)} · ${esc(M.SIZES[p.size].label)}${p.paused ? ' · paused' : ''}${how(p)}</span><b>${p.pct}%</b></div>`).join('')}</section>` : ''}`;
+  app.querySelectorAll('[data-size]').forEach(b => b.onclick = () => { size = b.dataset.size; app.querySelectorAll('[data-size]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('#mgo').onclick = () => startMock(size, $('#mpause').checked);
+  $('#mback').onclick = home;
+  window.scrollTo(0,0);
+}
+function startMock(size, canPause){
+  const s = M.SIZES[size];
+  const ids = M.pick(live(), s.n, {seen: new Set(Object.keys(S.hist)), pastMocks: (S.mocks || []).map(x => x.ids)});
+  if (!ids.length) return;
+  S.mock = {size, ids, answers: [], startedAt: Date.now(), limitMs: s.minutes * 60000, canPause, pausedMs: 0, pausedAt: null, everPaused: false};
+  save(); mockQ();
+}
+function timerHTML(m){ const left = mockLeft(m); return `<span class="timer ${left < 300000 ? 'warn' : ''}" id="tmr" role="timer" aria-label="Time left">${clock(left)}</span>`; }
+function startTick(){
+  stopTick();
+  tick = setInterval(() => { const m = S.mock, t = $('#tmr'); if (!m || m.pausedAt) return stopTick();
+    const left = mockLeft(m); if (left <= 0) return finishMock('time');
+    if (t) { t.textContent = clock(left); t.classList.toggle('warn', left < 300000); } }, 1000);
+}
+function mockQ(){
+  const m = S.mock; if (!m) return home();
+  if (m.pausedAt) return mockPaused();
+  if (mockLeft(m) <= 0) return finishMock('time');
+  // A question pulled from the bank since the mock started is dropped rather than shown.
+  while (m.answers.length < m.ids.length && !byId(m.ids[m.answers.length])) m.ids.splice(m.answers.length, 1);
+  const i = m.answers.length; if (i >= m.ids.length) return finishMock('done');
+  const q = byId(m.ids[i]), picked = new Set(); let conf = null; m.shown = Date.now(); save(); window.scrollTo(0,0);
+  header('Mock NCLEX', `Question ${i+1} of ${m.ids.length}`, timerHTML(m));
+  app.innerHTML = `<section class="sheet ${q.type==='sata'?'sata-q':''}">
+    <div class="prog"><i style="width:${100*i/m.ids.length}%"></i></div>
+    <p class="stem">${esc(q.stem)}</p>${q.type==='sata'?'<p class="sata">Select all that apply.</p>':''}
+    <div id="opts">${q.options.map(o => `<button class="opt" data-k="${o.key}" aria-pressed="false"><span class="k">${o.key}</span><span>${esc(o.text)}</span></button>`).join('')}</div>
+    ${logOn() ? `<div class="conf" id="conf" role="group" aria-label="How sure are you? Optional"><span>How sure? <small>(optional)</small></span><button class="chip" data-c="sure" aria-pressed="false">Sure</button><button class="chip" data-c="guess" aria-pressed="false">Guessing</button></div>` : ''}
+    <div class="bar-act"><button class="btn pri" id="sub" disabled>Submit answer</button></div>
+   </section>
+   <div class="row" style="justify-content:space-between">${m.canPause ? '<button class="link" id="mpz">Pause the clock</button>' : '<span></span>'}<button class="link flag" id="mend">End mock</button></div>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (q.type === 'sata') tog(picked, k); else { picked.clear(); picked.add(k); }
+    app.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', picked.has(x.dataset.k)));
+    $('#sub').disabled = !picked.size;
+  });
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    conf = conf === b.dataset.c ? null : b.dataset.c;
+    app.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === conf));
+  });
+  $('#sub').onclick = () => {
+    if (mockLeft(m) <= 0) return finishMock('time');
+    const pick = [...picked].sort();
+    record(q, pick, m.shown, conf, 'mock');
+    m.answers.push({id: q.id, pick}); save(); mockQ();
+  };
+  if ($('#mpz')) $('#mpz').onclick = () => { m.pausedAt = Date.now(); m.everPaused = true; save(); mockPaused(); };
+  $('#mend').onclick = confirmEnd;
+  startTick();
+}
+function mockPaused(){
+  stopTick(); const m = S.mock;
+  header('Mock NCLEX', 'Paused', timerHTML(m));
+  app.innerHTML = `<section class="sheet"><h2>Clock paused</h2><p>The question is hidden while the clock is stopped. You have ${clock(mockLeft(m))} left and ${m.ids.length - m.answers.length} questions to go.</p>
+    <div class="row"><button class="btn pri" id="mres">Resume</button><button class="btn ghost" id="mhome">Home</button></div></section>`;
+  $('#mres').onclick = () => { const now = Date.now(); m.pausedMs += now - m.pausedAt; m.pausedAt = null; save(); mockQ(); };
+  $('#mhome').onclick = home;
+}
+function confirmEnd(){
+  const m = S.mock; if (!m) return;
+  const left = m.ids.length - m.answers.length;
+  dlg.innerHTML = `<h2>End the mock now?</h2><p>${left} unanswered question${left==1?'':'s'} will score zero. You'll go straight to your results and rationales.</p>
+   <div class="row"><button class="btn pri" id="dend">End and see results</button><button class="btn ghost" id="dkeep">Keep going</button></div>`;
+  dlg.showModal();
+  $('#dend').onclick = () => { dlg.close(); finishMock('ended'); };
+  $('#dkeep').onclick = () => dlg.close();
+}
+function finishMock(end){
+  stopTick(); const m = S.mock; if (!m) return home();
+  const now = Date.now(), d = [];
+  m.ids.forEach((id, i) => { const q = byId(id); if (!q) return; const a = m.answers[i], pick = a ? a.pick : [], sc = score(q, pick);
+    d.push({q, pick, ok: sc.full, sc, skipped: !a}); });
+  const pts = d.reduce((a,x) => a + x.sc.frac, 0);
+  const rec = {date: today(), size: m.size, n: d.length, pct: pct(pts, d.length), pts: fmt(pts), end, paused: m.everPaused,
+    usedMs: Math.min(m.limitMs, now - m.startedAt - pausedFor(m, now)), limitMs: m.limitMs, ids: m.ids};
+  S.mocks = [...(S.mocks || []), rec].slice(-20); S.mock = null; save();
+  mockResults(d, rec);
+}
+function mockResults(d, rec){
+  const full = d.filter(x => x.ok).length, part = d.filter(x => x.sc.partial).length, skip = d.filter(x => x.skipped).length, cats = {};
+  for (const x of d) { const c = cats[x.q.clientNeeds] ||= {n:0,r:0}; c.n++; c.r += x.sc.frac; }
+  const ending = rec.end === 'time' ? 'Time ran out. ' : rec.end === 'ended' ? 'You ended the mock early. ' : '';
+  header('Mock results', `${esc(M.SIZES[rec.size].label)} · ${full} of ${d.length} fully correct${part ? ` · ${part} partly right` : ''}${skip ? ` · ${skip} not answered` : ''}`);
+  app.innerHTML = `<section class="sheet"><div class="big">${rec.pct}%</div>
+    <p class="empty" style="margin:6px 0 0;font-size:15px">Score: ${rec.pts} of ${d.length}. ${ending}Time used: ${clock(rec.usedMs)} of ${clock(rec.limitMs)}.</p>
+    ${rec.paused ? '<p class="note">You paused the clock during this mock, so your time is not exam-like.</p>' : ''}
+    <p class="note">This is a practice score, not a pass/fail prediction. The real NCLEX adapts to each test taker and isn't scored as a percentage. This mock also had no Next Gen case studies.</p>
+    <h2 style="margin-top:16px">By category</h2><p class="empty" style="margin:0;font-size:15px">Weakest first.</p>${Object.entries(cats).sort((a,b) => a[1].r/a[1].n - b[1].r/b[1].n).map(([c,v]) => meter(`${c} (${v.n})`, v.r, v.n)).join('')}
+    <div class="row">${d.some(x => !x.ok) ? '<button class="btn pri" id="redo">Practice the ones I missed</button>' : ''}<button class="btn ghost" id="home">Home</button></div><p style="margin:14px 0 0"><button class="link" data-fb>Send feedback about the app</button></p></section>
+   ${reviewList(d)}`;
+  bindReview(d);
   if ($('#redo')) $('#redo').onclick = () => start(d.filter(x => !x.ok).map(x => x.q), 'retry');
   $('#home').onclick = home;
   window.scrollTo(0,0);
