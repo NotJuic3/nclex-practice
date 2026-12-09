@@ -103,6 +103,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 footer{max-width:680px;margin:0 auto;padding:0 max(3vw,12px) 40px;font-size:13px;color:var(--mute)}
 footer a{color:var(--teal2)}
 .empty{color:var(--mute)}
+.field{width:100%;min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);font:inherit;font-size:17px;margin:4px 0 8px}
 .timer{display:inline-block;margin-top:10px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 12px;border-radius:8px;background:rgba(255,255,255,.12)}
 .timer.warn{background:#fbe9e4;color:#8a2a12}
 .rules{padding-left:20px;margin:6px 0 10px}.rules li{margin-bottom:8px}
@@ -149,7 +150,7 @@ function byCat(){ const m = {}; for (const q of ALL) { const h = S.hist[q.id]; i
 const pct = (r,n) => n ? Math.round(100*r/n) : 0;
 
 // ---- Anonymous answer log (see supabase/README.md). Off when config.js is blank or the player turns it off.
-const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.3';
+const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.4';
 const logReady = () => !!(LOG.url && LOG.key);
 const logOn = () => logReady() && S.share !== false;
 function deviceId(){
@@ -207,7 +208,7 @@ function home(){
   const missed = L.filter(q => S.hist[q.id] && S.hist[q.id].last === 0).length;
   const weak = Object.entries(cats).sort((a,b) => a[1].r/a[1].n - b[1].r/b[1].n);
   const notice = logOn() && !S.noticed ? `<section class="sheet" id="notice"><h2>New: help improve the questions</h2><p style="margin:0">The app now shares your answers anonymously (no name or email) so we can find questions that are too hard, too easy, or keyed wrong. You can turn this off any time under <b>Your data</b> below.</p><div class="row"><button class="btn pri" id="nok">OK</button><button class="btn ghost" id="noff">Turn it off</button></div></section>` : '';
-  app.innerHTML = `${notice}
+  app.innerHTML = `${notice}${challengeSheet()}
   <section class="sheet"><h2>Pick what to practice</h2>
    <p class="empty" style="margin:0;font-size:15px">Leave everything off for a random mix.</p>
    <details class="pick" data-pick="cn" ${openPick.cn?'open':''}><summary>Categories <span class="n" id="n-cn"></span></summary><div class="body">
@@ -229,7 +230,7 @@ function home(){
    ${weak.length ? weak.map(([c,v]) => meter(c, v.r, v.n)).join('') : '<p class="empty">Answer a few questions and your categories show up here, weakest first.</p>'}
   </section>
   <section class="sheet"><h2>Tell us what you think</h2><p style="margin:0 0 4px">Found a bug, a question that felt too easy or too hard, or an explanation that didn't land? No sign-in or contact info needed.</p><div class="row"><button class="btn" data-fb>Send feedback</button></div></section>${dataSheet()}`;
-  bindData(); setPrivNote(); bindMockSheet();
+  bindData(); setPrivNote(); bindMockSheet(); bindChallengeSheet();
   if ($('#notice')) { $('#nok').onclick = () => { S.noticed = true; save(); $('#notice').remove(); };
     $('#noff').onclick = () => { S.noticed = true; S.share = false; logQ = []; saveQ(); save(); home(); }; }
   app.querySelectorAll('[data-cn]').forEach(b => b.onclick = () => { tog(sel.cn, b.dataset.cn); b.setAttribute('aria-pressed', sel.cn.has(b.dataset.cn)); poolMsg(); });
@@ -511,6 +512,7 @@ function finishMock(end){
     usedMs: Math.min(m.limitMs, now - m.startedAt - pausedFor(m, now)), limitMs: m.limitMs, ids: m.ids};
   S.mocks = [...(S.mocks || []), rec].slice(-20); S.mock = null; save();
   mockResults(d, rec);
+  if (end === 'done') chMockBonus();
 }
 function mockResults(d, rec){
   const full = d.filter(x => x.ok).length, part = d.filter(x => x.sc.partial).length, skip = d.filter(x => x.skipped).length, cats = {};
@@ -519,6 +521,7 @@ function mockResults(d, rec){
   header('Mock results', `${esc(M.SIZES[rec.size].label)} · ${full} of ${d.length} fully correct${part ? ` · ${part} partly right` : ''}${skip ? ` · ${skip} not answered` : ''}`);
   app.innerHTML = `<section class="sheet"><div class="big">${rec.pct}%</div>
     <p class="empty" style="margin:6px 0 0;font-size:15px">Score: ${rec.pts} of ${d.length}. ${ending}Time used: ${clock(rec.usedMs)} of ${clock(rec.limitMs)}.</p>
+    <p class="note" id="chbonus" hidden></p>
     ${rec.paused ? '<p class="note">You paused the clock during this mock, so your time is not exam-like.</p>' : ''}
     <p class="note">This is a practice score, not a pass/fail prediction. The real NCLEX adapts to each test taker and isn't scored as a percentage. This mock also had no Next Gen case studies.</p>
     <h2 style="margin-top:16px">By category</h2><p class="empty" style="margin:0;font-size:15px">Weakest first.</p>${Object.entries(cats).sort((a,b) => a[1].r/a[1].n - b[1].r/b[1].n).map(([c,v]) => meter(`${c} (${v.n})`, v.r, v.n)).join('')}
@@ -528,6 +531,208 @@ function mockResults(d, rec){
   if ($('#redo')) $('#redo').onclick = () => start(d.filter(x => !x.ok).map(x => x.q), 'retry');
   $('#home').onclick = home;
   window.scrollTo(0,0);
+}
+
+// ---- Weekly class challenge. Everyone in a class gets the same 20 questions each week (Mon-Sun, Eastern).
+// The server (supabase/challenge.sql) holds the answer key, grades each answer and keeps the board, so
+// scores can't be faked from the browser. No accounts: joining returns a recovery code, kept in S.ch,
+// which the player can type on another phone to get their scores back. Only the first answer counts.
+const chReady = () => logReady();
+const CH_ERR = {
+  bad_class: "That class code didn't match. Check it with whoever shared it.",
+  nick_taken: 'Someone in your class already has that nickname. Try another one.',
+  bad_nick: 'Use 2 to 20 letters or numbers. Spaces, dots, dashes and underscores are fine after the first character.',
+  bad_code: "That recovery code didn't match a player. Check the spelling: two words and four numbers.",
+  try_again: 'Something went wrong on the server. Try again.',
+  net: "Couldn't reach the server. Check your connection and try again.",
+};
+function chCall(fn, body){
+  const h = {'Content-Type':'application/json', apikey: LOG.key};
+  if (LOG.key.startsWith('eyJ')) h.Authorization = 'Bearer ' + LOG.key;
+  return fetch(LOG.url.replace(/\/+$/,'') + '/rest/v1/rpc/' + fn, {method:'POST', headers:h, body:JSON.stringify(body)})
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)));
+}
+const chDate = (iso, opts = {month:'short', day:'numeric'}) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', opts);
+const chSunday = iso => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 6); return d.toLocaleDateString('en-US', {month:'short', day:'numeric'}); };
+const chQs = w => (w.ids || []).map(byId).filter(Boolean);
+const chMax = qs => qs.reduce((a, q) => a + (NCLEXScore.WEIGHT[q.difficulty] || 1), 0);
+const chPts = w => fmt((w.answers || []).reduce((a, x) => a + +x.points, 0) + +(w.bonus || 0));
+// The stored code no longer works (the player left, or the maintainer removed them): forget it.
+function chForget(){ S.ch = null; save(); }
+
+function challengeSheet(){
+  if (!chReady()) return '';
+  if (!S.ch) return `<section class="sheet" id="chhome"><h2>Weekly class challenge</h2>
+    <p style="margin:0">Everyone in your class gets the same 20 questions each week. Earn points for each right answer, and more for harder ones. It's just for fun, and it isn't graded.</p>
+    <div class="row"><button class="btn pri" id="chjoin">Join with a class code</button><button class="link" id="chback">I've played before</button></div></section>`;
+  return `<section class="sheet" id="chhome"><h2>Weekly class challenge</h2><p style="margin:0" id="chline">${esc(S.ch.nick)} · ${esc(S.ch.cls)} · loading this week…</p><div class="row" id="chbtns"></div></section>`;
+}
+function bindChallengeSheet(){
+  if (!$('#chhome')) return;
+  if (!S.ch) { $('#chjoin').onclick = chJoin; $('#chback').onclick = chRestore; return; }
+  chCall('challenge_week', {p_code: S.ch.code}).then(w => {
+    const line = $('#chline'), btns = $('#chbtns'); if (!line) return;
+    if (w.error === 'bad_code') { chForget(); return home(); }
+    if (w.none) { line.innerHTML = `${esc(S.ch.nick)} · ${esc(S.ch.cls)}<br>No challenge this week.${w.next ? ` The next one starts Monday, ${esc(chDate(w.next))}.` : ''}`;
+      btns.innerHTML = '<button class="btn" id="chb">Leaderboard</button>'; $('#chb').onclick = () => chBoard('season'); return; }
+    const qs = chQs(w), done = (w.answers || []).length, pre = w.season === 'preseason';
+    line.innerHTML = `${esc(S.ch.nick)} · ${esc(S.ch.cls)}<br><b>${esc(w.label)}</b> (${esc(chDate(w.week_start))} to ${esc(chSunday(w.week_start))}): ${done} of ${qs.length} answered · ${chPts(w)} points`
+      + (pre ? '<br><small class="empty">Preseason: test weeks before the real season starts. Scores here are for practice.</small>' : '');
+    btns.innerHTML = (done < qs.length ? `<button class="btn pri" id="chp">${done ? 'Continue' : "Play this week's 20"}</button>` : '<button class="btn pri" id="chp">See my results</button>')
+      + '<button class="btn" id="chb">Leaderboard</button>';
+    $('#chp').onclick = chPlay; $('#chb').onclick = () => chBoard('week');
+  }).catch(() => { const l = $('#chline'); if (l) l.textContent = `${S.ch.nick} · ${S.ch.cls} · couldn't reach the server. Reload to try again.`; });
+}
+
+function chJoin(){
+  stopTick(); run = null; header('Weekly class challenge', 'Join your class'); window.scrollTo(0,0);
+  app.innerHTML = `<section class="sheet"><h2>Join your class</h2>
+    <label for="chc" class="grp" style="display:block">Class code</label><input id="chc" class="field" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">
+    <label for="chn" class="grp" style="display:block">Nickname (shown on the leaderboard)</label><input id="chn" class="field" autocomplete="nickname" maxlength="20" placeholder="2 to 20 letters or numbers">
+    <p class="empty" style="font-size:15px;margin:8px 0 0">Everyone in your class can see your nickname and points. Pick a name you're happy for classmates to see. It doesn't have to be your real name.</p>
+    <details><summary>What is stored, and who sees it</summary><p style="font-size:15px">Your nickname, your class, and your challenge answers and points. No email, no account. Classmates see only nicknames and points on the board. The app's maintainer can see the stored data. You can leave the class and delete your scores at any time from the leaderboard. This is separate from the anonymous answer sharing under "Your data".</p></details>
+    <p id="chmsg" class="empty" style="font-size:15px;color:var(--coral)"></p>
+    <div class="row"><button class="btn pri" id="chgo">Join</button><button class="btn ghost" id="chx">Back</button></div></section>`;
+  $('#chx').onclick = home;
+  $('#chgo').onclick = () => {
+    const b = $('#chgo'), m = $('#chmsg'); b.disabled = true; m.textContent = '';
+    chCall('challenge_join', {p_class: $('#chc').value, p_nick: $('#chn').value})
+      .then(r => { if (r.error) throw new Error(r.error); S.ch = {code: r.code, nick: r.nickname, cls: r.class}; save(); chCode(true); })
+      .catch(e => { m.textContent = CH_ERR[e.message] || CH_ERR.net; b.disabled = false; });
+  };
+}
+function chCode(fresh){
+  header('Weekly class challenge', fresh ? `You're in, ${esc(S.ch.nick)}` : 'Your recovery code'); window.scrollTo(0,0);
+  app.innerHTML = `<section class="sheet"><h2>Save your recovery code</h2>
+    <p class="big" style="font-size:clamp(28px,8vw,40px);word-break:break-word" id="chcode">${esc(S.ch.code)}</p>
+    <p>This code is your login. Type it on a new phone, or after clearing your browser, to get your scores back. There's no password or email, so if you lose this code your scores can't be recovered.</p>
+    <p class="empty" style="font-size:15px">Take a screenshot or copy it somewhere safe. You can see it again later from the leaderboard.</p>
+    <div class="row"><button class="btn" id="chcp">Copy code</button><span id="chcpm" class="empty" style="font-size:15px"></span></div>
+    <div class="row"><button class="btn pri" id="chok">${fresh ? "I've saved it" : 'Done'}</button></div></section>`;
+  $('#chcp').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(S.ch.code) : Promise.reject())
+    .then(() => { $('#chcpm').textContent = 'Copied.'; }).catch(() => { $('#chcpm').textContent = 'Copy failed. Write it down or take a screenshot.'; }); };
+  $('#chok').onclick = home;
+}
+function chRestore(){
+  header('Weekly class challenge', 'Get your scores back'); window.scrollTo(0,0);
+  app.innerHTML = `<section class="sheet"><h2>I've played before</h2>
+    <label for="chr" class="grp" style="display:block">Recovery code</label><input id="chr" class="field" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="maple-tiger-4821" maxlength="40">
+    <p id="chmsg" class="empty" style="font-size:15px;color:var(--coral)"></p>
+    <div class="row"><button class="btn pri" id="chgo">Continue</button><button class="btn ghost" id="chx">Back</button></div></section>`;
+  $('#chx').onclick = home;
+  $('#chgo').onclick = () => {
+    const b = $('#chgo'), m = $('#chmsg'), code = $('#chr').value.trim().toLowerCase().replace(/[\s_]+/g, '-'); b.disabled = true; m.textContent = '';
+    chCall('challenge_me', {p_code: code})
+      .then(r => { if (r.error) throw new Error(r.error); S.ch = {code, nick: r.nickname, cls: r.class}; save(); home(); })
+      .catch(e => { m.textContent = CH_ERR[e.message] || CH_ERR.net; b.disabled = false; });
+  };
+}
+
+function chPlay(){
+  stopTick(); run = null; header('Weekly class challenge', 'Loading this week…'); app.innerHTML = '';
+  chCall('challenge_week', {p_code: S.ch.code}).then(w => {
+    if (w.error === 'bad_code') { chForget(); return home(); }
+    if (w.none) return home();
+    const qs = chQs(w), got = new Map((w.answers || []).map(a => [a.id, a]));
+    const q = qs.find(x => !got.has(x.id));
+    if (!q) return chResults(w);
+    chQ(w, qs, q, got.size);
+  }).catch(() => { header('Weekly class challenge', CH_ERR.net); app.innerHTML = '<section class="sheet"><div class="row"><button class="btn pri" id="chre">Try again</button><button class="btn ghost" id="chh">Home</button></div></section>';
+    $('#chre').onclick = chPlay; $('#chh').onclick = home; });
+}
+function chQ(w, qs, q, done){
+  const picked = new Set(); let conf = null; const shown = Date.now(); window.scrollTo(0,0);
+  header(esc(w.label), `Question ${done+1} of ${qs.length} · one try each`);
+  app.innerHTML = `<section class="sheet ${q.type==='sata'?'sata-q':''}">
+    <div class="prog"><i style="width:${100*done/qs.length}%"></i></div>
+    <p class="stem">${esc(q.stem)}</p>${q.type==='sata'?'<p class="sata">Select all that apply.</p>':''}
+    <div id="opts">${q.options.map(o => `<button class="opt" data-k="${o.key}" aria-pressed="false"><span class="k">${o.key}</span><span>${esc(o.text)}</span></button>`).join('')}</div>
+    ${logOn() ? `<div class="conf" id="conf" role="group" aria-label="How sure are you? Optional"><span>How sure? <small>(optional)</small></span><button class="chip" data-c="sure" aria-pressed="false">Sure</button><button class="chip" data-c="guess" aria-pressed="false">Guessing</button></div>` : ''}
+    <p id="chmsg" class="empty" style="font-size:15px;color:var(--coral)"></p>
+    <div class="bar-act"><button class="btn pri" id="sub" disabled>Submit answer</button></div>
+   </section>
+   <div class="row" style="justify-content:space-between"><button class="link" id="quit">Stop for now (progress is saved)</button><button class="link flag" id="flag">Report this question</button></div>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (q.type === 'sata') tog(picked, k); else { picked.clear(); picked.add(k); }
+    app.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', picked.has(x.dataset.k)));
+    $('#sub').disabled = !picked.size;
+  });
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    conf = conf === b.dataset.c ? null : b.dataset.c;
+    app.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === conf));
+  });
+  $('#sub').onclick = () => {
+    const pick = [...picked].sort(), b = $('#sub'); b.disabled = true; b.textContent = 'Saving…'; $('#chmsg').textContent = '';
+    chCall('challenge_answer', {p_code: S.ch.code, p_qid: q.id, p_picked: pick, p_time_ms: Math.min(Date.now() - shown, 3600000)})
+      .then(r => {
+        if (r.error === 'bad_code') { chForget(); return home(); }
+        if (r.error === 'not_this_week') return chPlay();   // the week rolled over while playing
+        if (r.error) throw new Error(r.error);
+        if (!r.repeat) record(q, pick, shown, conf, 'challenge');   // counts in practice stats and the answer log too
+        chPlay();
+      })
+      .catch(() => { $('#chmsg').textContent = CH_ERR.net + ' Your answer was not saved yet.'; b.disabled = false; b.textContent = 'Submit answer'; });
+  };
+  $('#quit').onclick = home;
+  $('#flag').onclick = () => report(q);
+}
+function chResults(w){
+  const qs = chQs(w), got = new Map((w.answers || []).map(a => [a.id, a]));
+  const d = qs.filter(q => got.has(q.id)).map(q => { const pick = got.get(q.id).picked, sc = score(q, pick); return {q, pick, ok: sc.full, sc}; });
+  const pts = chPts(w), max = chMax(qs), full = d.filter(x => x.ok).length, part = d.filter(x => x.sc.partial).length;
+  header(esc(w.label), `Finished · ${full} of ${d.length} fully right${part ? ` · ${part} partly right` : ''}`);
+  app.innerHTML = `<section class="sheet"><div class="big">${pts}</div>
+    <p class="empty" style="margin:6px 0 0;font-size:15px">points out of ${max}${+w.bonus ? `, including ${fmt(+w.bonus)} mock bonus points` : ''}. Easy questions are worth 1, medium 2, hard 3. Select-all questions earn part of their points for partly right answers.</p>
+    <div class="row"><button class="btn pri" id="chb">Leaderboard</button><button class="btn" id="chs">Share my result</button><button class="btn ghost" id="home">Home</button></div>
+    <p id="chsm" class="empty" style="font-size:15px"></p>
+    <p class="empty" style="font-size:15px;margin:4px 0 0">A new set of 20 starts Monday. Until then, the rationales are below.</p></section>
+   ${reviewList(d)}`;
+  bindReview(d);
+  $('#chb').onclick = () => chBoard('week'); $('#home').onclick = home;
+  $('#chs').onclick = () => {
+    const text = `NCLEX weekly challenge, ${w.label}: ${pts} of ${max} points, ${full}/${d.length} fully right.`, url = location.origin + location.pathname;
+    if (navigator.share) return navigator.share({title: 'NCLEX weekly challenge', text, url}).catch(() => {});
+    (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject())
+      .then(() => { $('#chsm').textContent = 'Copied. Paste it in your class group chat.'; }).catch(() => { $('#chsm').textContent = text + ' ' + url; });
+  };
+  window.scrollTo(0,0);
+}
+function chBoard(scope){
+  stopTick(); run = null; header('Leaderboard', esc(S.ch.cls)); window.scrollTo(0,0);
+  app.innerHTML = '<section class="sheet"><p class="empty">Loading…</p></section>';
+  chCall('challenge_board', {p_code: S.ch.code, p_scope: scope}).then(b => {
+    if (b.error === 'bad_code') { chForget(); return home(); }
+    const rows = b.rows || [], pre = b.season === 'preseason';
+    const goal = b.goal ? `<div class="meter"><span>Class goal: everyone finishes this week's questions (${b.class_answered} of ${b.goal} answers)</span><b>${pct(b.class_answered, b.goal)}%</b><div class="bar"><i style="width:${Math.min(100, pct(b.class_answered, b.goal))}%"></i></div></div>` : '';
+    app.innerHTML = `<section class="sheet">
+      <div class="revf" role="group" aria-label="Show"><button class="chip" data-sc="week" aria-pressed="${scope==='week'}">This week</button><button class="chip" data-sc="season" aria-pressed="${scope==='season'}">${pre ? 'Preseason' : 'Season'} total</button></div>
+      <p class="empty" style="font-size:15px;margin:6px 0 10px">${scope === 'week' ? `${esc(b.label || '')}${b.week_start ? ` (${esc(chDate(b.week_start))} to ${esc(chSunday(b.week_start))})` : ''}` : `All weeks so far${pre ? ' in the preseason' : ' this season'}, plus mock bonuses.`}</p>
+      ${rows.length ? rows.map(r => `<div class="past" ${r.me ? 'style="font-weight:700;color:var(--teal2)"' : ''}><span>${r.rank}. ${esc(r.nickname)}${r.me ? ' (you)' : ''} <small class="empty">${r.answered} answered</small></span><b>${fmt(+r.points)}</b></div>`).join('') : '<p class="empty">Nobody has played yet. Be the first.</p>'}
+      ${scope === 'week' ? goal : ''}
+      <div class="row"><button class="btn ghost" id="home">Home</button></div></section>
+      <section class="sheet"><h2>Your player</h2><p style="margin:0">${esc(S.ch.nick)} · ${esc(S.ch.cls)}</p>
+      <div class="row"><button class="link" id="chcode">Show my recovery code</button><button class="link flag" id="chdel">Leave the class and delete my scores</button></div></section>`;
+    app.querySelectorAll('[data-sc]').forEach(x => x.onclick = () => chBoard(x.dataset.sc));
+    $('#home').onclick = home; $('#chcode').onclick = () => chCode(false); $('#chdel').onclick = chLeave;
+  }).catch(() => { app.innerHTML = `<section class="sheet"><p>${CH_ERR.net}</p><div class="row"><button class="btn pri" id="chre">Try again</button><button class="btn ghost" id="home">Home</button></div></section>`;
+    $('#chre').onclick = () => chBoard(scope); $('#home').onclick = home; });
+}
+function chLeave(){
+  dlg.innerHTML = `<h2>Leave the class?</h2><p>This deletes your nickname and every challenge score from the server. It can't be undone. Your practice history on this phone stays.</p>
+   <p id="dmsg" class="empty" style="font-size:15px"></p>
+   <div class="row"><button class="btn pri" id="dyes">Delete my scores</button><button class="btn ghost" id="dno">Cancel</button></div>`;
+  dlg.showModal();
+  $('#dno').onclick = () => dlg.close();
+  $('#dyes').onclick = () => { $('#dyes').disabled = true;
+    chCall('challenge_delete_me', {p_code: S.ch.code}).then(() => { dlg.close(); chForget(); home(); })
+      .catch(() => { $('#dmsg').textContent = CH_ERR.net; $('#dyes').disabled = false; }); };
+}
+// Mock bonus: 5 challenge points, once a week, for answering every question in a mock (either length).
+function chMockBonus(){
+  if (!chReady() || !S.ch) return;
+  chCall('challenge_mock_bonus', {p_code: S.ch.code}).then(r => { const n = $('#chbonus');
+    if (n && r.added) { n.textContent = `+${r.added} weekly challenge points for finishing a mock this week.`; n.hidden = false; } }).catch(() => {});
 }
 
 function report(q){

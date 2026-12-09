@@ -52,3 +52,67 @@ The log did not need a new column:
   later from data already stored. Storing it again would just be a second copy that could disagree.
 - The weekly challenge will need the answer keys on the server anyway (so scores can't be faked); it will
   score with the same rule as `scoring.js` there.
+
+# Weekly class challenge
+
+Everyone in a class gets the same 20 questions each week (Monday 12:00 AM to Sunday 11:59 PM, Eastern).
+Points: easy 1, medium 2, hard 3, times the share earned (select-all partial credit, same rule as `scoring.js`).
+Only the first answer to each question counts. Finishing a mock (either length) adds 5 points, once a week.
+The board shows every player in the class, for this week and for the season.
+
+## How it is protected
+
+| Who | Can |
+|---|---|
+| The website (publishable key) | Join a class with a code, then, with its recovery code: read this week's question IDs and its own answers, answer each question once, claim the weekly mock bonus, read its class board, delete itself. Nothing else; no table is readable directly. |
+| The "Sync challenge" Action (secret key, stored as a GitHub secret) | Replace the answer key and the weekly lists |
+| The maintainer, signed in to Supabase | Everything (add classes, remove a player, read the data) |
+
+- Answers are graded **in the database**, against the key copied from `questions.json`, so a score can't be faked from the browser.
+  Someone can still look answers up in this public repo; the app says the challenge is for fun and not graded.
+- No accounts. A player is a nickname plus a recovery code like `maple-tiger-4821`. The database stores only a hash of the code.
+  Clearing the browser without the code makes a new player, so retakes are visible on the board (a new nickname), not blocked.
+- Class codes are never in this repo. Only people you give a code to can join.
+
+## One-time setup (about 10 minutes)
+
+1. **Create the tables.** Supabase dashboard > SQL Editor > New query > paste all of `challenge.sql` > Run.
+2. **Add your class.** In a new query (change the code and name; don't save this anywhere public):
+   ```sql
+   insert into public.ch_classes (code, name) values ('YOUR-CODE', 'Class of 2027');
+   ```
+   Codes are 4 to 20 letters, numbers or dashes, and are not case-sensitive. For a private test class, run it again with another code.
+3. **Let GitHub sync the answer key.** Supabase > Project Settings > API Keys > Secret keys: create or copy a secret key.
+   Then GitHub repo > Settings > Secrets and variables > Actions > New repository secret:
+   name `SUPABASE_SECRET_KEY`, value = that key. (Secrets are hidden from everyone, including in logs.)
+4. **Run the sync.** GitHub > Actions > Sync challenge > Run workflow. The log should end with something like
+   `Supabase answered 200 {"key": 184, "weeks": 21}`. After that it runs by itself whenever `questions.json` or `weeks.json` changes on main.
+
+## Weeks
+
+`weeks.json` lists the 20 question IDs for each week, by season. Make or extend it with:
+
+```
+node tools/weeks.mjs --season spring-2027 --from 2027-01-11 --weeks 16
+node tools/weeks.mjs --season preseason --from 2026-12-07 --weeks 5 --label "Preseason week"
+```
+
+Weeks already in the file are kept. Add `--repick-future` to re-pick weeks that haven't started (for example after
+new questions go live, so later weeks use them). The season board adds up only weeks of the current week's season,
+so preseason scores never count toward the real season.
+
+## Common jobs (SQL Editor)
+
+```sql
+-- Who is playing
+select c.name, p.nickname, p.created_at, p.last_seen from ch_players p join ch_classes c on c.id = p.class_id order by p.created_at;
+-- Remove a player and their scores (for example an inappropriate nickname)
+delete from ch_players where nickname = 'Nickname here';
+-- Change a class code (players stay in the class)
+update ch_classes set code = 'NEW-CODE' where code = 'OLD-CODE';
+-- Remove a test class and everyone in it
+delete from ch_classes where code = 'TEST-CODE';
+```
+
+Challenge answers also go to the anonymous answer log (mode `challenge`) when the player has sharing on,
+so the weekly 20 build up first-attempt data on the same questions quickly.

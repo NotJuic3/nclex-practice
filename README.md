@@ -1,6 +1,6 @@
 # NCLEX Practice
 
-A free NCLEX-RN style practice tool for nursing students. 121 reviewed questions, each with a rationale for every answer choice, the priority framework it tests, and the textbook sources behind it.
+A free NCLEX-RN style practice tool for nursing students. 184 reviewed questions, each with a rationale for every answer choice, the priority framework it tests, and the textbook sources behind it.
 
 **Use it:** https://notjuic3.github.io/nclex-practice/ (live once GitHub Pages is turned on)
 
@@ -10,6 +10,8 @@ A free NCLEX-RN style practice tool for nursing students. 121 reviewed questions
 - Serves questions you haven't seen first
 - Answers and rationales at the end of a set, like the real exam, or after each question if you prefer
 - Strengths and weak spots by category, a day streak, and "retry the ones I missed"
+- A timed mock NCLEX (75 or 40 questions) in the test plan's category mix
+- A **weekly class challenge**: the same 20 questions for everyone in a class each week, graded on the server, with a class leaderboard. Join with a class code and a nickname; no account. See [`supabase/README.md`](supabase/README.md#weekly-class-challenge).
 - **Report this question** on every item, plus a **Send feedback** button. Both open a short Google Form. No sign-in, no contact info needed.
 
 Your progress is saved only in your own browser on your own device. Switching phones or clearing your browser data starts you over.
@@ -31,7 +33,8 @@ Questions are drafted with AI (Claude), checked by a separate AI review step aga
 | `tools/SCHEMA.md` | The format every question follows |
 | `tools/validate.mjs` | Checks `questions.json` against that format: `node tools/validate.mjs questions.json` |
 | `config.js` | Answer-log settings (blank = no logging) |
-| `supabase/` | Database setup, difficulty report, and how the answer log works |
+| `supabase/` | Database setup, difficulty report, and how the answer log and weekly challenge work |
+| `weeks.json` | The 20 question IDs for each challenge week (made by `tools/weeks.mjs`) |
 | `.github/workflows/validate.yml` | Runs that check automatically on every pull request |
 
 To take a question out of practice without deleting it, change its `"status"` from `"live"` to `"pulled"`.
