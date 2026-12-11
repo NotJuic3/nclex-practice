@@ -1,0 +1,35 @@
+# Copies the answer key (live questions in questions.json) and the weekly question lists (weeks.json)
+# into Supabase, so the weekly class challenge can grade answers on the server.
+# Runs when either file changes on main, and by hand from the Actions tab ("Run workflow").
+# Needs the repository secret SUPABASE_SECRET_KEY (Supabase > Project Settings > API Keys > secret key).
+# Without it, this does nothing and says so. The secret key never goes in the repo itself.
+name: Sync challenge
+on:
+  push:
+    branches: [main]
+    paths: [questions.json, weeks.json]
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send answer key and weeks to Supabase
+        env:
+          SECRET: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          node -e '
+          const fs = require("fs");
+          const secret = process.env.SECRET;
+          if (!secret) { console.log("SUPABASE_SECRET_KEY is not set: nothing synced. See supabase/README.md."); process.exit(0); }
+          const s = fs.readFileSync("config.js", "utf8"), url = (s.match(/url:\s*"([^"]*)"/) || [])[1];
+          if (!url) { console.log("config.js has no Supabase URL: nothing synced."); process.exit(0); }
+          const key = require("./questions.json").filter(q => q.status === "live")
+            .map(q => ({ id: q.id, type: q.type, answer: q.answer, difficulty: q.difficulty }));
+          const weeks = require("./weeks.json");
+          const h = { apikey: secret, "Content-Type": "application/json" };
+          if (secret.startsWith("eyJ")) h.Authorization = "Bearer " + secret;   // older service_role keys
+          fetch(url.replace(/\/+$/, "") + "/rest/v1/rpc/challenge_sync", { method: "POST", headers: h,
+              body: JSON.stringify({ p_key: key, p_weeks: weeks }) })
+            .then(async r => { console.log("Supabase answered", r.status, await r.text()); if (!r.ok) process.exit(1); })
+            .catch(e => { console.log(e.message); process.exit(1); });'
