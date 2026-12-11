@@ -86,7 +86,7 @@ The board shows every player in the class, for this week and for the season.
    Then GitHub repo > Settings > Secrets and variables > Actions > New repository secret:
    name `SUPABASE_SECRET_KEY`, value = that key. (Secrets are hidden from everyone, including in logs.)
 4. **Run the sync.** GitHub > Actions > Sync challenge > Run workflow. The log should end with something like
-   `Supabase answered 200 {"key": 184, "weeks": 21}`. After that it runs by itself whenever `questions.json` or `weeks.json` changes on main.
+   `Supabase answered 200 {"key": 184, "weeks": 16}`. After that it runs by itself whenever `questions.json` or `weeks.json` changes on main.
 
 ## Weeks
 
@@ -94,12 +94,11 @@ The board shows every player in the class, for this week and for the season.
 
 ```
 node tools/weeks.mjs --season spring-2027 --from 2027-01-11 --weeks 16
-node tools/weeks.mjs --season preseason --from 2026-12-07 --weeks 5 --label "Preseason week"
 ```
 
 Weeks already in the file are kept. Add `--repick-future` to re-pick weeks that haven't started (for example after
-new questions go live, so later weeks use them). The season board adds up only weeks of the current week's season,
-so preseason scores never count toward the real season.
+new questions go live, so later weeks use them). The season board adds up only weeks of the current week's season.
+For practice weeks before a season (a "preseason"), add weeks with another `--season` name; they never count toward the real season.
 
 ## Common jobs (SQL Editor)
 
