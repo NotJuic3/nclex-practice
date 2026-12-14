@@ -1,7 +1,7 @@
 # Checks every pull request: questions.json must match the schema in tools/SCHEMA.md
 # and must hold only live questions with no private drafting notes.
 # It also checks that scoring.js (partial credit) still scores worked examples correctly,
-# that mock.js builds mock exams with the test-plan category mix, and that weeks.json (weekly challenge) is valid.
+# that cases.json (Next Gen case studies) is valid, that mock.js builds mock exams with the test-plan category mix, and that weeks.json (weekly challenge) is valid.
 name: Check questions
 on:
   pull_request:
@@ -23,10 +23,12 @@ jobs:
         run: node tools/mock.test.mjs
       - name: Weekly challenge weeks use real, live questions
         run: node tools/challenge.test.mjs
+      - name: Validate case studies (Next Gen)
+        run: node tools/validate-cases.mjs cases.json
       - name: Public file has no drafts or author notes
         run: |
           node -e '
-          const q = require("./questions.json");
+          const q = [...require("./questions.json"), ...require("./cases.json")];
           const bad = q.filter(x => x.authorNote !== undefined || x.status === "draft");
           if (bad.length) { console.log("Remove before publishing:", bad.map(x => x.id).join(", ")); process.exit(1); }
           console.log("OK: no drafts or author notes");'
