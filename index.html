@@ -240,6 +240,7 @@ footer a{color:var(--teal2)}
 <script src="scoring.js"></script>
 <script src="mock.js"></script>
 <script src="about.js"></script>
+<script src="case.js"></script>
 <script>
 {
 // Question reports and general feedback go to this Google Form. The question ID is appended to the URL.
@@ -369,7 +370,8 @@ function header(title, sub, extra=''){ document.body.dataset.scr = ''; head.inne
 function home(){
   stopTick();
   if (S.mock && !S.mock.pausedAt && mockLeft(S.mock) <= 0) return finishMock('time');
-  run = null; const t = totals(), L = live(), st = streak(), cats = byCat(), first = !t.n;
+  run = null; document.body.classList.remove('case-wide');
+  const t = totals(), L = live(), st = streak(), cats = byCat(), first = !t.n;
   // Monitor strip: dashes on a first visit instead of a row of zeros.
   const td = (S.daily || {})[today()], wk = weekStats(), best = bestStreak();
   header(greeting(first), '', first
@@ -397,7 +399,7 @@ function home(){
   const order = Object.keys(CATS).filter(cnt).sort((a,b) => { const x = cats[a], y = cats[b];
     if (!x || !y) return (!x) - (!y); return x.r/x.n - y.r/y.n; });
   app.innerHTML = `${notice}${goHTML}
-  <div class="acts">${mockSheet()}${challengeSheet()}</div>
+  <div class="acts">${mockSheet()}${CASE.sheet()}${challengeSheet()}</div>
   <details class="custom" id="custom" ${openPick.custom?'open':''}><summary>Or pick categories and topics yourself</summary><div class="body">
    <p class="empty" style="margin:0;font-size:15px">Leave everything off for a random mix. Uses the question count above.</p>
    <details class="pick" data-pick="cn" ${openPick.cn?'open':''}><summary>Categories <span class="n" id="n-cn"></span></summary><div class="body">
@@ -418,7 +420,7 @@ function home(){
   ${FLAG_LEGEND}
   ${strong ? `<div class="win-card"><span class="eyebrow">Nice work</span><b>${esc(catOf(strong[0]).s)} is your strongest area.</b><span>${pct(strong[1].r, strong[1].n)}% over ${strong[1].n} answers.</span></div>` : ''}
   <section class="plain"><h2>Found a problem?</h2><p style="margin:0 0 4px;font-size:15px">A bug, a question that felt off, or an explanation that didn't land. No sign-in needed.</p><div class="row" style="margin-top:8px"><button class="btn ghost" data-fb>Send feedback</button></div></section>${dataSheet()}`;
-  bindData(); setPrivNote(); bindMockSheet(); bindChallengeSheet();
+  bindData(); setPrivNote(); bindMockSheet(); CASE.bind(); bindChallengeSheet();
   if ($('#notice')) { $('#nok').onclick = () => { S.noticed = true; save(); $('#notice').remove(); };
     $('#noff').onclick = () => { S.noticed = true; S.share = false; logQ = []; saveQ(); save(); home(); }; }
   app.querySelectorAll('[data-cn]').forEach(b => b.onclick = () => { tog(sel.cn, b.dataset.cn); b.setAttribute('aria-pressed', sel.cn.has(b.dataset.cn)); poolMsg(); });
@@ -971,7 +973,10 @@ function feedback(){
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-fb]')) feedback(); });
 
-fetch('questions.json').then(r => r.json()).then(qs => { ALL = Array.isArray(qs) ? qs : []; home(); flushLog(); })
+// Next Gen case studies (case.js). A missing or broken cases.json just means no case card.
+const CASE = window.NCLEXCases({ $, esc, header, app, save, home: () => home(), score: (q, p) => window.NCLEXScore.score(q, p), report: q => report(q), S: () => S });
+const casesLoaded = fetch('cases.json').then(r => r.ok ? r.json() : []).catch(() => []).then(c => CASE.setCases(c));
+fetch('questions.json').then(r => r.json()).then(qs => { ALL = Array.isArray(qs) ? qs : []; return casesLoaded; }).then(() => { home(); flushLog(); })
  .catch(() => { header('NCLEX Practice', 'The questions could not be loaded. Reload to try again.'); });
 
 }
