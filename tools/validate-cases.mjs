@@ -22,7 +22,8 @@ for (const f of files) {
     const st = c.stages || [], it = c.items || [];
     if (st.length !== 6 || it.length !== 6) err(w, 'needs exactly 6 stages and 6 items');
     st.forEach((s, i) => { if (s.n !== i + 1) err(w, `stage ${i+1} numbered ${s.n}`); if (!/^\d{4}$/.test(s.time||'')) err(w, `stage ${s.n} time must be 24-hour HHMM`);
-      if (i && s.time < st[i-1].time) err(w, `stage ${s.n} goes back in time`); if (!s.chart) err(w, `stage ${s.n} chart`); });
+      if (i && s.time < st[i-1].time) err(w, `stage ${s.n} goes back in time`); if (!s.chart) err(w, `stage ${s.n} chart`);
+      ((s.chart || {}).labs || []).forEach((l, j) => ['name', 'value', 'time'].forEach(k => { if (!l || typeof l[k] !== 'string' || !l[k].trim()) err(w, `stage ${s.n} lab ${j + 1} needs ${k} (the app shows name, value, unit, range, time)`); })); });
     it.forEach((q, i) => {
       const iw = `${w} ${q.id}`;
       if (q.id !== `${c.id}-i${i+1}`) err(iw, `item ${i+1} id must be ${c.id}-i${i+1}`);
