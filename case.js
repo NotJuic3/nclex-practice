@@ -27,6 +27,8 @@
 .mrow{border:2px solid var(--edge);border-radius:14px;padding:10px 12px;margin:0 0 10px}
 .mrow .rt{display:block;margin-bottom:8px}
 .mrow .chips .chip{flex:1 1 0;text-align:center}
+.mrow .chips .chip{min-width:0;padding-left:8px;padding-right:8px}
+@media (max-width:560px){.mrow.c3 .chips{flex-direction:column;gap:6px}.mrow.c3 .chips .chip{flex:none;width:100%}}
 .mrow.ok{border-color:var(--goodedge);background:var(--goodbg)}.mrow.bad{border-color:var(--badedge);background:var(--coralbg)}
 .mrow .chip:disabled{opacity:1}.mrow .chip:disabled[aria-pressed=false]{opacity:.5}
 .mrow .why{display:block;font-size:15px;color:var(--mute);margin-top:6px}
@@ -104,7 +106,7 @@
       if (q.type === 'matrix') {
         return `<div id="opts">${q.rows.map(r => { const got = pick[r.key] || [], ans = q.answer[r.key];
           const right = got.length === ans.length && got.every(k => ans.includes(k));
-          return `<div class="mrow ${reveal ? (right ? 'ok' : 'bad') : ''}" role="group" aria-label="${esc(r.text)}"><span class="rt">${esc(r.text)}</span>
+          return `<div class="mrow ${q.columns.length > 2 ? 'c3' : ''} ${reveal ? (right ? 'ok' : 'bad') : ''}" role="group" aria-label="${esc(r.text)}"><span class="rt">${esc(r.text)}</span>
             <div class="chips">${q.columns.map(cl => `<button class="chip" data-r="${r.key}" data-c="${cl.key}" aria-pressed="${got.includes(cl.key)}" ${reveal ? 'disabled' : ''}>${esc(cl.text)}</button>`).join('')}</div>
             ${reveal ? `<span class="why"><b>${right ? 'Correct' : 'Answer: ' + esc(q.columns.filter(x => ans.includes(x.key)).map(x => x.text).join(', '))}.</b> ${esc(q.rationales[r.key])}</span>` : ''}</div>`; }).join('')}</div>`;
       }
@@ -133,7 +135,7 @@
       let pick = s.cur && s.cur.i === i ? s.cur.p : (q.type === 'mc' || q.type === 'sata' ? [] : {});
       const draw = () => {
         app.innerHTML = `<div class="case-wrap">${chart(c, q.stage, tab)}
-          <section class="sheet"><span class="cstep">${esc(q.cjmm)} · ${esc(c.stages[q.stage - 1].time)}</span>
+          <section class="sheet"><span class="cstep">${esc(q.cjmm)} · ${(d => d ? esc(d[0]) + ' · ' : '')(/^Day \d+/.exec(c.stages[q.stage - 1].label || ''))}${esc(c.stages[q.stage - 1].time)}</span>
             <h2 style="margin-top:8px">${esc(q.stem)}</h2>
             ${itemBody(q, pick, false)}
             <p class="empty" style="font-size:14px;margin:4px 0 0">You can't go back after you submit, like the real exam. Answers and rationales come at the end of the case.</p>

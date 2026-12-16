@@ -1,1 +1,3204 @@
-[]
+[
+ {
+  "id": "c1",
+  "status": "live",
+  "title": "Adult admitted with a persistent cough and shortness of breath",
+  "client": {
+   "age": 54,
+   "sex": "male",
+   "setting": "medical-surgical unit",
+   "admitReason": "Cough for 4 days that has not improved with rest, with increasing shortness of breath; rule out pneumonia",
+   "history": "Current smoker, 1 pack per day for 20 years. No known lung disease. No home medications.",
+   "allergies": "No known drug allergies"
+  },
+  "stages": [
+   {
+    "n": 1,
+    "time": "0800",
+    "label": "Admission",
+    "chart": {
+     "nursesNotes": [
+      "0800 Arrived on the unit from the emergency department. Reports a cough for 4 days that rest has not helped; since yesterday he becomes short of breath walking to the bathroom. Reports chills and tiredness. Coughing up small amounts of thick yellow sputum. Pain 3/10 in the right lower chest, only when he coughs. Alert and oriented x4. Speaks in full sentences without pausing for breath. Crackles over the right lower lobe; other lung fields clear. Nail beds pink, no clubbing. Skin warm. NPO until a bedside swallow screen is done; client aware."
+     ],
+     "vitals": [
+      {
+       "time": "0800",
+       "T": "38.6 C (101.5 F)",
+       "HR": 104,
+       "RR": 24,
+       "BP": "118/74",
+       "SpO2": "90% on room air",
+       "pain": "3/10 right lower chest with cough"
+      }
+     ],
+     "labs": [],
+     "orders": [
+      "Oxygen by nasal cannula 1-6 L/min; titrate to keep SpO2 greater than 92%",
+      "Continuous pulse oximetry",
+      "Vital signs every hour",
+      "Insert peripheral IV; saline lock",
+      "CBC now",
+      "Blood cultures x3 from separate sites, now",
+      "Sputum culture and sensitivity, now",
+      "Chest x-ray, portable, now",
+      "Ceftriaxone IV every 24 hours (dose per provider order); give first dose once blood cultures and sputum specimen are collected",
+      "Azithromycin IV every 24 hours (dose per provider order); give first dose once blood cultures and sputum specimen are collected",
+      "NPO pending bedside swallow screen"
+     ]
+    }
+   },
+   {
+    "n": 2,
+    "time": "0900",
+    "label": "One hour after admission",
+    "chart": {
+     "nursesNotes": [
+      "0808 Nasal cannula started at 2 L/min per titration order. 0812 SpO2 93%.",
+      "0810 Peripheral IV placed, left forearm, saline lock.",
+      "0815 Lab drew blood for CBC and 3 sets of blood cultures from separate sites.",
+      "0825 Sitting upright; after several slow deep breaths, coughed about 5 mL of thick yellow sputum into a sterile cup. Labeled and sent for culture.",
+      "0830 Portable chest x-ray done at bedside.",
+      "0835 Cultures confirmed collected. Ceftriaxone IV first dose started. 0845 Azithromycin IV first dose started.",
+      "0900 Coughing often. Oriented x4, speaking in full sentences. Crackles unchanged over the right lower lobe. Swallow screen not yet done; remains NPO."
+     ],
+     "vitals": [
+      {
+       "time": "0900",
+       "T": "38.7 C (101.7 F)",
+       "HR": 102,
+       "RR": 22,
+       "BP": "120/76",
+       "SpO2": "93% on 2 L/min nasal cannula",
+       "pain": "3/10 right lower chest with cough"
+      }
+     ],
+     "labs": [
+      {
+       "name": "WBC",
+       "value": "15,200",
+       "unit": "cells/mm3",
+       "range": "4,500-11,000",
+       "time": "0815 (resulted 0855)"
+      },
+      {
+       "name": "Chest x-ray (portable)",
+       "value": "Whitish opacity in the right lower lobe",
+       "unit": "",
+       "range": "Clear lung fields",
+       "time": "0830 (read 0858)"
+      }
+     ],
+     "orders": []
+    }
+   },
+   {
+    "n": 3,
+    "time": "1000",
+    "label": "Two hours after admission",
+    "chart": {
+     "nursesNotes": [
+      "0930 SpO2 91% on 2 L/min. Flow raised to 4 L/min per titration order. 0935 SpO2 93%.",
+      "1000 Client on call light: \"I can't get enough air.\" Found slid down in bed with the head of the bed at about 30 degrees; says he feels too weak to pull himself up and much weaker than this morning. Speaks 3-4 words between breaths. Neck muscles tighten with each breath. Forehead damp with sweat. Restless, keeps shifting; still oriented x4. Cough now dry and weak; unable to bring up sputum. Crackles over the right lower lobe with diminished sounds at the right base."
+     ],
+     "vitals": [
+      {
+       "time": "1000",
+       "T": "38.8 C (101.8 F)",
+       "HR": 118,
+       "RR": 32,
+       "BP": "134/82",
+       "SpO2": "88% on 4 L/min nasal cannula",
+       "pain": "4/10 right lower chest with cough"
+      }
+     ],
+     "labs": [],
+     "orders": []
+    }
+   },
+   {
+    "n": 4,
+    "time": "1005",
+    "label": "Five minutes later",
+    "chart": {
+     "nursesNotes": [
+      "1003 Nasal cannula checked: prongs in both nares, tubing not kinked, flow at 4 L/min.",
+      "1005 SpO2 87%. Client says, \"I can't catch my breath.\" Still slid down in bed; speaking in 3-4 word phrases."
+     ],
+     "vitals": [
+      {
+       "time": "1005",
+       "HR": 120,
+       "RR": 34,
+       "BP": "136/82",
+       "SpO2": "87% on 4 L/min nasal cannula"
+      }
+     ],
+     "labs": [],
+     "orders": []
+    }
+   },
+   {
+    "n": 5,
+    "time": "1030",
+    "label": "Rapid response and new orders",
+    "chart": {
+     "nursesNotes": [
+      "1006 Head of bed raised to high Fowler; client leaning forward on the overbed table. Nasal cannula increased to 6 L/min per titration order.",
+      "1008 Rapid response team called. 1009 SpO2 89%.",
+      "1012 Rapid response team and respiratory therapist at bedside; provider arrived 1015. Arterial blood gas drawn 1016 on 6 L/min nasal cannula.",
+      "1025 Provider orders received (below). Charge nurse arranging a step-down unit bed.",
+      "1030 Still leaning forward, speaking in short phrases, neck muscles working. Lips and mouth dry. Remains NPO."
+     ],
+     "vitals": [
+      {
+       "time": "1030",
+       "T": "38.8 C (101.8 F)",
+       "HR": 116,
+       "RR": 30,
+       "BP": "132/80",
+       "SpO2": "90% on 6 L/min nasal cannula",
+       "pain": "4/10 right lower chest with cough"
+      }
+     ],
+     "labs": [
+      {
+       "name": "ABG pH",
+       "value": "7.33",
+       "unit": "",
+       "range": "7.35-7.45",
+       "time": "1016"
+      },
+      {
+       "name": "ABG PaCO2",
+       "value": "49",
+       "unit": "mm Hg",
+       "range": "35-45",
+       "time": "1016"
+      },
+      {
+       "name": "ABG PaO2",
+       "value": "62",
+       "unit": "mm Hg",
+       "range": "80-100",
+       "time": "1016"
+      },
+      {
+       "name": "ABG HCO3",
+       "value": "25",
+       "unit": "mEq/L",
+       "range": "22-26",
+       "time": "1016"
+      }
+     ],
+     "orders": [
+      "CPAP via mask now; settings per respiratory therapy and provider order",
+      "Keep SpO2 greater than 92%; notify provider if SpO2 stays 92% or below on CPAP",
+      "Transfer to step-down unit",
+      "Continuous pulse oximetry; vital signs every 15 minutes until transfer",
+      "0.9% sodium chloride IV at 75 mL/hr",
+      "Repeat arterial blood gas 1 hour after CPAP started",
+      "Remain NPO"
+     ]
+    }
+   },
+   {
+    "n": 6,
+    "time": "1200",
+    "label": "Four hours after admission, step-down unit",
+    "chart": {
+     "nursesNotes": [
+      "1035 CPAP mask applied by respiratory therapist at ordered settings; client sitting upright, tolerating mask.",
+      "1038 0.9% sodium chloride started at 75 mL/hr.",
+      "1045 SpO2 93% on CPAP. Still breathing fast, with less neck muscle effort than at 1030.",
+      "1100 SpO2 93% on CPAP. Less restless.",
+      "1110 Report given to step-down unit nurse. Transferred to step-down unit on CPAP with the respiratory therapist and nurse.",
+      "1135 Repeat arterial blood gas drawn; results below.",
+      "1200 Resting in high Fowler position on CPAP. Breathing even and unlabored; no neck muscle use. Calm, oriented x4; answers questions with nods and short replies. Skin warm and dry. Crackles still present over the right lower lobe."
+     ],
+     "vitals": [
+      {
+       "time": "1045",
+       "HR": 113,
+       "RR": 28,
+       "BP": "130/78",
+       "SpO2": "93% on CPAP"
+      },
+      {
+       "time": "1100",
+       "HR": 110,
+       "RR": 26,
+       "BP": "128/78",
+       "SpO2": "93% on CPAP"
+      },
+      {
+       "time": "1200",
+       "T": "38.8 C (101.8 F)",
+       "HR": 104,
+       "RR": 18,
+       "BP": "124/76",
+       "SpO2": "95% on CPAP",
+       "pain": "4/10 right lower chest with cough"
+      }
+     ],
+     "labs": [
+      {
+       "name": "ABG pH",
+       "value": "7.38",
+       "unit": "",
+       "range": "7.35-7.45",
+       "time": "1135"
+      },
+      {
+       "name": "ABG PaCO2",
+       "value": "42",
+       "unit": "mm Hg",
+       "range": "35-45",
+       "time": "1135"
+      },
+      {
+       "name": "ABG PaO2",
+       "value": "84",
+       "unit": "mm Hg",
+       "range": "80-100",
+       "time": "1135"
+      },
+      {
+       "name": "ABG HCO3",
+       "value": "25",
+       "unit": "mEq/L",
+       "range": "22-26",
+       "time": "1135"
+      }
+     ],
+     "orders": []
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "c1-i1",
+    "stage": 1,
+    "clientNeeds": "Reduction of Risk Potential",
+    "difficulty": "easy",
+    "type": "matrix",
+    "scoring": "zero-one",
+    "multi": false,
+    "stem": "The nurse reviews the 0800 admission findings for a 54-year-old client with a 4-day cough and increasing shortness of breath. For each finding, indicate whether it requires follow-up or does not require follow-up.",
+    "columns": [
+     {
+      "key": "c1",
+      "text": "Requires follow-up"
+     },
+     {
+      "key": "c2",
+      "text": "Does not require follow-up"
+     }
+    ],
+    "rows": [
+     {
+      "key": "r1",
+      "text": "SpO2 90% on room air"
+     },
+     {
+      "key": "r2",
+      "text": "Respiratory rate 24/min"
+     },
+     {
+      "key": "r3",
+      "text": "Temperature 38.6 C (101.5 F)"
+     },
+     {
+      "key": "r4",
+      "text": "Crackles over the right lower lobe"
+     },
+     {
+      "key": "r5",
+      "text": "Blood pressure 118/74 mm Hg"
+     },
+     {
+      "key": "r6",
+      "text": "Alert and oriented x4"
+     },
+     {
+      "key": "r7",
+      "text": "Speaks in full sentences without pausing"
+     }
+    ],
+    "answer": {
+     "r1": [
+      "c1"
+     ],
+     "r2": [
+      "c1"
+     ],
+     "r3": [
+      "c1"
+     ],
+     "r4": [
+      "c1"
+     ],
+     "r5": [
+      "c2"
+     ],
+     "r6": [
+      "c2"
+     ],
+     "r7": [
+      "c2"
+     ]
+    },
+    "rationales": {
+     "r1": "Requires follow-up. An SpO2 under 92% is a value the nurse reports right away, and the normal adult range is 94% to 100%. This client needs the ordered oxygen started and his SpO2 watched closely. Some clients with chronic lung disease have a lower SpO2 target that the provider and respiratory therapist set for them, but this client has no such history, and a low reading during an acute illness needs follow-up either way.",
+     "r2": "Requires follow-up. At 24/min he is above the adult upper limit of 20, which is tachypnea. A change in breathing rate is often one of the earliest warnings that breathing is getting worse, so it must be counted carefully and trended.",
+     "r3": "Requires follow-up. A temperature above 38 C (100.4 F) is a fever and points to infection. Follow-up here means tracking the temperature trend along with other signs of infection. It does not mean urgent treatment: a moderate fever helps the body fight infection, and antipyretics are used mainly when a fever is very high or the client is uncomfortable.",
+     "r4": "Requires follow-up. Crackles are an abnormal (adventitious) breath sound. Crackles limited to one lobe fit a lung infection and need ongoing reassessment.",
+     "r5": "Does not require follow-up. At 118/74 he sits just under the 120/80 adult cutoff, so this reading is normal. A systolic pressure below 100 would be a reason to report.",
+     "r6": "Does not require follow-up. A drop in level of consciousness, restlessness or confusion can signal low oxygen or high carbon dioxide. Being alert and oriented x4 is this client's normal and shows no such change yet.",
+     "r7": "Does not require follow-up. Needing to stop between short phrases or single words signals a serious breathing problem. Speaking in full sentences shows that, at this moment, he can still move enough air to talk normally."
+    },
+    "sources": [
+     {
+      "fact": "SpO2 below 92% (or below the prescribed target) is reported immediately",
+      "cite": "Clinical-Nursing-Skills.txt:39838-39839"
+     },
+     {
+      "fact": "Normal SpO2 94-100%",
+      "cite": "Medical-Surgical_Nursing.txt:19389"
+     },
+     {
+      "fact": "Normal adult RR 12-20; above 20 = tachypnea",
+      "cite": "Medical-Surgical_Nursing.txt:19386-19389"
+     },
+     {
+      "fact": "RR and work-of-breathing changes are early warning signs; count RR accurately",
+      "cite": "Medical-Surgical_Nursing.txt:18988-18990"
+     },
+     {
+      "fact": "Fever = temperature above 100.4 F (38 C)",
+      "cite": "Fundamentals_of_Nursing.txt:15367-15368"
+     },
+     {
+      "fact": "Fever is a sign of systemic infection in pneumonia",
+      "cite": "Medical-Surgical_Nursing.txt:20722-20723"
+     },
+     {
+      "fact": "Low-grade fever is a natural immune defense",
+      "cite": "Fundamentals_of_Nursing.txt:22518-22520"
+     },
+     {
+      "fact": "Antipyretic indicated when fever is uncomfortable or very high; lowering fever not always wanted",
+      "cite": "Clinical-Nursing-Skills.txt:31091-31092"
+     },
+     {
+      "fact": "Pneumonia: crackles or diminished breath sounds over affected fields",
+      "cite": "Medical-Surgical_Nursing.txt:20727-20728"
+     },
+     {
+      "fact": "Adventitious sounds such as crackles are an unexpected finding",
+      "cite": "Clinical-Nursing-Skills.txt:39832-39835"
+     },
+     {
+      "fact": "Normal adult BP below 120/80 mm Hg",
+      "cite": "Fundamentals_of_Nursing.txt:16486-16487"
+     },
+     {
+      "fact": "SBP below 100 is a report-immediately threshold",
+      "cite": "Clinical-Nursing-Skills.txt:39896-39900"
+     },
+     {
+      "fact": "Drop in LOC, restlessness, anxiety are reported immediately",
+      "cite": "Clinical-Nursing-Skills.txt:39840-39844"
+     },
+     {
+      "fact": "Hypoxemia or hypercapnia causes decreased LOC, restlessness, confusion",
+      "cite": "Medical-Surgical_Nursing.txt:19375-19384"
+     },
+     {
+      "fact": "Speech limited to short sentences, phrases or single words signals serious lung problems",
+      "cite": "Medical-Surgical_Nursing.txt:19445-19447"
+     },
+     {
+      "fact": "SpO2 targets for chronic lung disease (COPD) are set with RT and provider",
+      "cite": "Medical-Surgical_Nursing.txt:20215-20216"
+     },
+     {
+      "fact": "COPD SpO2 target may be lower, 88-92%",
+      "cite": "Clinical-Nursing-Skills.txt:56663-56664"
+     }
+    ],
+    "cjmm": "Recognize Cues"
+   },
+   {
+    "id": "c1-i2",
+    "stage": 2,
+    "clientNeeds": "Physiological Adaptation",
+    "difficulty": "medium",
+    "type": "dropdown",
+    "scoring": "zero-one",
+    "stem": "At 0900 the nurse reviews the client's chest x-ray report and CBC. Complete the sentences by choosing from the lists of options.",
+    "template": "The client's need for oxygen and the crackles over his right lower lobe are most likely caused by {{b1}}. His WBC of 15,200 cells/mm3 most likely reflects {{b2}}.",
+    "blanks": {
+     "b1": {
+      "options": [
+       {
+        "key": "A",
+        "text": "fluid and pus filling the air sacs of the right lower lobe"
+       },
+       {
+        "key": "B",
+        "text": "narrowing of the upper airway"
+       },
+       {
+        "key": "C",
+        "text": "long-term low oxygen from chronic lung disease"
+       }
+      ],
+      "answer": "A"
+     },
+     "b2": {
+      "options": [
+       {
+        "key": "A",
+        "text": "an allergic reaction to the antibiotics"
+       },
+       {
+        "key": "B",
+        "text": "the body's response to an infection"
+       },
+       {
+        "key": "C",
+        "text": "a weakened immune defense"
+       }
+      ],
+      "answer": "B"
+     }
+    },
+    "rationales": {
+     "b1": "A is correct. When the air sacs (alveoli) of a lung lobe become inflamed and fill with fluid and pus, less oxygen gets into the blood. The same lobe has crackles, and the x-ray shows a whitish opacity there, which is how consolidation looks on a chest x-ray. B is wrong: upper-airway narrowing would produce a high-pitched stridor, and no one has heard that here. C is wrong: he has no known lung disease and no clubbing, the sign of long-term low oxygen.",
+     "b2": "B is correct. His count of 15,200 sits well above the 11,000 upper limit (normal 4,500 to 11,000). White cells climb when the immune system is attacking invading germs, which is common in pneumonia. A is wrong: the CBC was drawn at 0815 along with the cultures, before the first antibiotic dose at 0835, so the drug could not have caused it. Collecting cultures first lets the lab identify the organism and test which drugs work against it. C is wrong: a weakened immune defense would show as a WBC below the normal range of 4,500 to 11,000, not above it."
+    },
+    "sources": [
+     {
+      "fact": "Inflamed alveoli fill with fluid/pus, impairing oxygenation and ventilation",
+      "cite": "Medical-Surgical_Nursing.txt:20605-20607"
+     },
+     {
+      "fact": "Crackles or diminished sounds over affected fields in pneumonia",
+      "cite": "Medical-Surgical_Nursing.txt:20727-20728"
+     },
+     {
+      "fact": "Consolidation appears as a whitish opacity on chest x-ray",
+      "cite": "Medical-Surgical_Nursing.txt:20737-20738"
+     },
+     {
+      "fact": "Stridor = narrowed upper airway",
+      "cite": "Medical-Surgical_Nursing.txt:19358-19360"
+     },
+     {
+      "fact": "Clubbing = chronic hypoxia, not a pneumonia sign",
+      "cite": "Medical-Surgical_Nursing.txt:19492-19494"
+     },
+     {
+      "fact": "Adult WBC normal 4,500-11,000 cells/mm3",
+      "cite": "Clinical-Nursing-Skills.txt:64957-64966"
+     },
+     {
+      "fact": "WBC above 11,000 = fighting infection; a low WBC = depleted defense (rationale uses the charted 4,500-11,000 range)",
+      "cite": "Medical-Surgical_Nursing.txt:32535-32536"
+     },
+     {
+      "fact": "CBC may show elevated WBC in pneumonia",
+      "cite": "Medical-Surgical_Nursing.txt:20738-20739"
+     },
+     {
+      "fact": "Ordered cultures identify organism and drug response; antimicrobial given afterward",
+      "cite": "Medical-Surgical_Nursing.txt:13818-13820"
+     },
+     {
+      "fact": "Culture and sensitivity obtained before first antibiotic dose (sepsis section)",
+      "cite": "Medical-Surgical_Nursing.txt:52653-52654"
+     }
+    ],
+    "cjmm": "Analyze Cues"
+   },
+   {
+    "id": "c1-i3",
+    "stage": 3,
+    "clientNeeds": "Physiological Adaptation",
+    "difficulty": "medium",
+    "type": "mc",
+    "scoring": "zero-one",
+    "stem": "At 1000 the nurse finds the client with the changes shown in the chart. Which client problem is the nurse's priority?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Anxiety related to the unfamiliar hospital setting"
+     },
+     {
+      "key": "B",
+      "text": "Falling oxygenation related to worsening breathing"
+     },
+     {
+      "key": "C",
+      "text": "Elevated temperature related to the lung infection"
+     },
+     {
+      "key": "D",
+      "text": "Risk for aspiration related to the delayed swallow screen"
+     }
+    ],
+    "answer": [
+     "B"
+    ],
+    "rationales": {
+     "A": "Wrong. His restlessness and anxiety appeared along with a falling SpO2 and harder breathing. In a client like this they are signs of low oxygen or rising carbon dioxide, not a separate emotional problem to address first.",
+     "B": "Correct. The ABCs (airway, breathing, circulation) start with the airway, and his is open: he is talking, and no stridor (the sign of a narrowed upper airway) has been noted. Breathing is the step under threat. His respiratory rate has climbed to 32, he manages only 3 to 4 words per breath, his neck muscles strain with each breath, he is sweating and restless, and his SpO2 is 88% even after the oxygen was raised. Nothing else on this list threatens him as quickly as his failing oxygen exchange.",
+     "C": "Wrong. The fever is a real sign of infection and is still being tracked, but a moderate fever is part of the body's defense and does not threaten him right now. It ranks below a breathing problem under the ABCs.",
+     "D": "Wrong. He is already NPO until the swallow screen, so the aspiration risk is being managed. A potential problem that is already controlled ranks below an actual breathing problem that is getting worse."
+    },
+    "sources": [
+     {
+      "fact": "Pneumonia priority = respiratory distress and falling oxygenation",
+      "cite": "Medical-Surgical_Nursing.txt:20800"
+     },
+     {
+      "fact": "Low SpO2, rising RR, labored breathing, mental status change -> oxygen urgently needed",
+      "cite": "Medical-Surgical_Nursing.txt:20802-20803"
+     },
+     {
+      "fact": "Speech limited to phrases/words = serious lung problem",
+      "cite": "Medical-Surgical_Nursing.txt:19445-19447"
+     },
+     {
+      "fact": "Labored breathing cues: diaphoresis, accessory (neck) muscle use",
+      "cite": "Medical-Surgical_Nursing.txt:19448-19449"
+     },
+     {
+      "fact": "Hypoxemia/hypercapnia -> restlessness, anxiety, irritability",
+      "cite": "Medical-Surgical_Nursing.txt:19375-19384"
+     },
+     {
+      "fact": "SpO2 below 92% reported immediately",
+      "cite": "Clinical-Nursing-Skills.txt:39838-39839"
+     },
+     {
+      "fact": "Hypercapnia/distress: assess ABCs first",
+      "cite": "Medical-Surgical_Nursing.txt:18238-18239"
+     },
+     {
+      "fact": "Low-grade fever = natural immune defense",
+      "cite": "Fundamentals_of_Nursing.txt:22518-22520"
+     },
+     {
+      "fact": "Antipyretic indicated when fever uncomfortable or very high",
+      "cite": "Clinical-Nursing-Skills.txt:31092"
+     },
+     {
+      "fact": "Suspected pneumonia -> NPO until swallow screen (aspiration prevention)",
+      "cite": "Medical-Surgical_Nursing.txt:20789-20794"
+     },
+     {
+      "fact": "Stridor signals a narrowed upper airway",
+      "cite": "Medical-Surgical_Nursing.txt:19358-19360"
+     },
+     {
+      "fact": "In severe distress, speech may stop entirely",
+      "cite": "Medical-Surgical_Nursing.txt:19447-19448"
+     },
+     {
+      "fact": "Severe pneumonia cues: accessory muscle use, trouble speaking",
+      "cite": "Medical-Surgical_Nursing.txt:20728-20729"
+     },
+     {
+      "fact": "A client who can talk in a normal voice has a patent airway; next assess breathing",
+      "cite": "Medical-Surgical_Nursing.txt:70542-70548"
+     }
+    ],
+    "cjmm": "Prioritize Hypotheses"
+   },
+   {
+    "id": "c1-i4",
+    "stage": 4,
+    "clientNeeds": "Reduction of Risk Potential",
+    "difficulty": "medium",
+    "type": "matrix",
+    "scoring": "zero-one",
+    "multi": false,
+    "stem": "At 1005 the nurse has confirmed the nasal cannula is working, and the client's SpO2 is 87% on 4 L/min. For each potential nursing action, indicate whether it is indicated, non-essential, or contraindicated for the client at this time.",
+    "columns": [
+     {
+      "key": "c1",
+      "text": "Indicated"
+     },
+     {
+      "key": "c2",
+      "text": "Non-essential"
+     },
+     {
+      "key": "c3",
+      "text": "Contraindicated"
+     }
+    ],
+    "rows": [
+     {
+      "key": "r1",
+      "text": "Increase the nasal cannula flow to 6 L/min"
+     },
+     {
+      "key": "r2",
+      "text": "Raise the head of the bed to high Fowler and let him lean forward on the overbed table"
+     },
+     {
+      "key": "r3",
+      "text": "Call the rapid response team"
+     },
+     {
+      "key": "r4",
+      "text": "Anticipate that an arterial blood gas will be ordered"
+     },
+     {
+      "key": "r5",
+      "text": "Increase the nasal cannula flow to 8 L/min"
+     },
+     {
+      "key": "r6",
+      "text": "Lower the head of the bed flat so he can rest"
+     },
+     {
+      "key": "r7",
+      "text": "Wait until the next hourly vital-sign check to report these changes"
+     },
+     {
+      "key": "r8",
+      "text": "Give the client information about quitting smoking"
+     }
+    ],
+    "answer": {
+     "r1": [
+      "c1"
+     ],
+     "r2": [
+      "c1"
+     ],
+     "r3": [
+      "c1"
+     ],
+     "r4": [
+      "c1"
+     ],
+     "r5": [
+      "c3"
+     ],
+     "r6": [
+      "c3"
+     ],
+     "r7": [
+      "c3"
+     ],
+     "r8": [
+      "c2"
+     ]
+    },
+    "rationales": {
+     "r1": "Indicated. The oxygen order allows 1 to 6 L/min by nasal cannula to keep SpO2 above 92%, and his SpO2 is 87%. Raising the flow to 6 L/min is within the order and is one of the first things to do.",
+     "r2": "Indicated. He has slid down in bed. Sitting fully upright and leaning forward on the overbed table (tripod position) gives the lungs more room to expand and lowers the work of breathing. Positioning is done at the same time as the oxygen change.",
+     "r3": "Indicated. Every sign points to a client who is getting worse fast: his breathing rate is 32 to 34, he can get out only 3 to 4 words per breath, his neck muscles strain with each breath, he has turned restless, and his SpO2 keeps dropping even though the oxygen was already turned up. Together they tell the nurse his oxygen problem is outrunning what a nasal cannula can fix, and he may soon need help to breathe. After the quick bedside steps (oxygen and positioning), the nurse calls this team so he can be stabilized before the provider arrives. Some facilities also use an early warning score built from vital signs and level of consciousness, such as the MEWS, that sets a level for calling the team, but the decision here rests on what the nurse sees at the bedside.",
+     "r4": "Indicated. An arterial blood gas is used when breathing is getting worse. It shows how well he is ventilating (PaCO2) and gives a more accurate oxygen level than pulse oximetry.",
+     "r5": "Contraindicated. A nasal cannula is used at 1 to 6 L/min, and the order caps the flow at 6 L/min. Any oxygen beyond that needs a new order.",
+     "r6": "Contraindicated. Laying him flat would take away the room his lungs need. Someone this short of breath naturally sits up and leans forward, so he needs the bed raised, not lowered.",
+     "r7": "Contraindicated. Worsening shortness of breath, restlessness and an SpO2 below 92% must be reported right away. Holding the report for the next scheduled check would delay help while he is getting worse, which can harm him.",
+     "r8": "Non-essential. Smoking raises the risk of pneumonia, so quitting matters for this client. Teaching it now wouldn't harm him, but it wouldn't help the emergency either, and he is too short of breath to take it in. It belongs later, once he is stable."
+    },
+    "sources": [
+     {
+      "fact": "Titration order example: O2 to keep SpO2 >92%",
+      "cite": "Clinical-Nursing-Skills.txt:40343"
+     },
+     {
+      "fact": "Nasal cannula 1-6 L/min",
+      "cite": "Clinical-Nursing-Skills.txt:40221-40222"
+     },
+     {
+      "fact": "Nasal cannula above 6 L/min is outside the table range",
+      "cite": "Clinical-Nursing-Skills.txt:40221"
+     },
+     {
+      "fact": "Oxygen is a drug and requires an order",
+      "cite": "Clinical-Nursing-Skills.txt:40204"
+     },
+     {
+      "fact": "Story: nurse first raised O2 to 6 L at the bedside, then called rapid response",
+      "cite": "Clinical-Nursing-Skills.txt:53759-53761"
+     },
+     {
+      "fact": "Tripod/orthopneic: seated, leaning on overbed table",
+      "cite": "Clinical-Nursing-Skills.txt:18053-18054"
+     },
+     {
+      "fact": "Tripod opens thoracic space -> less work of breathing",
+      "cite": "Medical-Surgical_Nursing.txt:19433"
+     },
+     {
+      "fact": "SOB + high RR: upright position for max lung expansion; O2 concurrently (postop scope)",
+      "cite": "Medical-Surgical_Nursing.txt:60675-60679"
+     },
+     {
+      "fact": "Struggling clients often cannot lie flat",
+      "cite": "Medical-Surgical_Nursing.txt:19424-19427"
+     },
+     {
+      "fact": "Low SpO2, rising RR, labored breathing and mental status change mean oxygen and possibly ventilation are urgently needed",
+      "cite": "Medical-Surgical_Nursing.txt:20802-20803"
+     },
+     {
+      "fact": "Speech limited to short phrases or single words signals a serious lung problem",
+      "cite": "Medical-Surgical_Nursing.txt:19445-19447"
+     },
+     {
+      "fact": "Labored-breathing cues include use of neck accessory muscles",
+      "cite": "Medical-Surgical_Nursing.txt:19448-19449"
+     },
+     {
+      "fact": "Hypoxemia or hypercapnia causes restlessness",
+      "cite": "Medical-Surgical_Nursing.txt:19375-19384"
+     },
+     {
+      "fact": "Client in distress: assess ABCs and get urgent help",
+      "cite": "Medical-Surgical_Nursing.txt:18238-18239"
+     },
+     {
+      "fact": "MEWS scores vital signs and level of consciousness as an early warning of deterioration",
+      "cite": "Clinical-Nursing-Skills.txt:30006-30008"
+     },
+     {
+      "fact": "MEWS sets a score at which the nurse activates the rapid response team",
+      "cite": "Clinical-Nursing-Skills.txt:30011-30012"
+     },
+     {
+      "fact": "Rapid response nurse stabilizes deteriorating clients until provider arrives",
+      "cite": "Fundamentals_of_Nursing.txt:2266-2267"
+     },
+     {
+      "fact": "Worsening dyspnea, restlessness reported immediately",
+      "cite": "Clinical-Nursing-Skills.txt:39840-39844"
+     },
+     {
+      "fact": "SpO2 below 92% reported immediately",
+      "cite": "Clinical-Nursing-Skills.txt:39838-39839"
+     },
+     {
+      "fact": "ABG used when respiratory status deteriorating; PaO2 more accurate than SpO2",
+      "cite": "Clinical-Nursing-Skills.txt:57079-57084"
+     },
+     {
+      "fact": "PaCO2 reflects ventilation efficiency",
+      "cite": "Clinical-Nursing-Skills.txt:57085-57086"
+     },
+     {
+      "fact": "Hypercapnia suspected -> ABG per provider",
+      "cite": "Medical-Surgical_Nursing.txt:18238-18240"
+     },
+     {
+      "fact": "Smoking increases the risk of pneumonia",
+      "cite": "Medical-Surgical_Nursing.txt:20686"
+     },
+     {
+      "fact": "Learning works best when the client is ready to learn",
+      "cite": "Fundamentals_of_Nursing.txt:39314-39317"
+     }
+    ],
+    "cjmm": "Generate Solutions"
+   },
+   {
+    "id": "c1-i5",
+    "stage": 5,
+    "clientNeeds": "Physiological Adaptation",
+    "difficulty": "medium",
+    "type": "sata",
+    "scoring": "plus-minus",
+    "stem": "At 1030 the provider has written new orders, and the client is waiting for a step-down unit bed. Which actions should the nurse take at this time? Select all that apply.",
+    "options": [
+     {
+      "key": "A",
+      "text": "Work with the respiratory therapist to apply CPAP now at the ordered settings"
+     },
+     {
+      "key": "B",
+      "text": "Start the 0.9% sodium chloride infusion at 75 mL/hr"
+     },
+     {
+      "key": "C",
+      "text": "Hold CPAP until he reaches the step-down unit"
+     },
+     {
+      "key": "D",
+      "text": "Prepare a focused report on his breathing and oxygen status for the step-down unit"
+     },
+     {
+      "key": "E",
+      "text": "Lower the head of the bed flat while the CPAP mask is fitted"
+     },
+     {
+      "key": "F",
+      "text": "Keep continuous pulse oximetry on and reassess his breathing frequently"
+     },
+     {
+      "key": "G",
+      "text": "Give oral acetaminophen for the temperature of 38.8 C (101.8 F)"
+     }
+    ],
+    "answer": [
+     "A",
+     "B",
+     "D",
+     "F"
+    ],
+    "rationales": {
+     "A": "Correct. CPAP is ordered now. The positive pressure helps him take bigger breaths, so he can blow off the extra carbon dioxide and raise his oxygen, which is what his ABG (low PaO2, high PaCO2, low pH) calls for. CPAP settings come from the respiratory therapist and provider order, so the nurse works with the therapist rather than choosing them.",
+     "B": "Correct. The IV fluid is ordered, his lips and mouth are dry, and he has been NPO since admission. 0.9% sodium chloride is an isotonic fluid that stays in the bloodstream and replaces volume. Because he already has crackles, the nurse keeps a close eye on his breathing while it runs, since too much fluid would make it harder.",
+     "C": "Wrong. The order says CPAP now. His oxygen and carbon dioxide levels are already abnormal, and waiting for a bed could let him tire further.",
+     "D": "Correct. He is moving to a unit with closer monitoring. A report focused on what the receiving unit needs, such as his breathing, oxygen needs and recent changes, supports a safe handoff.",
+     "E": "Wrong. Lying flat limits lung expansion in a client who is struggling to breathe. He should stay upright while the mask is applied.",
+     "F": "Correct. Oxygen therapy calls for assessment before, during and after each change. He needs close watching for whether CPAP is working, and an SpO2 that stays at 92% or below must be reported.",
+     "G": "Wrong. He is NPO, so nothing is given by mouth, and no antipyretic is ordered. His fever is a sign of infection that is being tracked, not an urgent problem; antipyretics are mainly for a very high or uncomfortable fever."
+    },
+    "sources": [
+     {
+      "fact": "CPAP/BiPAP = noninvasive positive pressure ventilation",
+      "cite": "Medical-Surgical_Nursing.txt:18243-18244"
+     },
+     {
+      "fact": "CPAP purpose: deeper breaths, CO2 removal, oxygenation",
+      "cite": "Medical-Surgical_Nursing.txt:18244-18245"
+     },
+     {
+      "fact": "CPAP used to treat respiratory acidosis by improving ventilation",
+      "cite": "Medical-Surgical_Nursing.txt:18241-18243"
+     },
+     {
+      "fact": "Respiratory acidosis: pH <7.35 + PaCO2 >45",
+      "cite": "Medical-Surgical_Nursing.txt:18210-18212"
+     },
+     {
+      "fact": "Normal ABG pH 7.35-7.45, PaO2 80-100, PaCO2 35-45",
+      "cite": "Medical-Surgical_Nursing.txt:18064-18075"
+     },
+     {
+      "fact": "CPAP has no fixed range; use RT settings/provider order",
+      "cite": "Clinical-Nursing-Skills.txt:40288-40291"
+     },
+     {
+      "fact": "Care team includes RT; nurse collaborates",
+      "cite": "Medical-Surgical_Nursing.txt:20909-20911"
+     },
+     {
+      "fact": "Dry mucous membranes suggest need for volume (sepsis section)",
+      "cite": "Medical-Surgical_Nursing.txt:52634-52637"
+     },
+     {
+      "fact": "Step-down = more monitoring than med-surg",
+      "cite": "Fundamentals_of_Nursing.txt:19116-19117"
+     },
+     {
+      "fact": "Transfer report focused on what receiving unit needs",
+      "cite": "Fundamentals_of_Nursing.txt:18104-18106"
+     },
+     {
+      "fact": "Struggling clients often cannot lie flat",
+      "cite": "Medical-Surgical_Nursing.txt:19424-19427"
+     },
+     {
+      "fact": "Assess before, during, after O2 therapy",
+      "cite": "Clinical-Nursing-Skills.txt:40206-40207"
+     },
+     {
+      "fact": "SpO2 below 92% or below target reported immediately",
+      "cite": "Clinical-Nursing-Skills.txt:39838-39839"
+     },
+     {
+      "fact": "No oral intake (food, fluid, meds) until swallow screened",
+      "cite": "Medical-Surgical_Nursing.txt:20789-20796"
+     },
+     {
+      "fact": "Low-grade fever = immune defense",
+      "cite": "Fundamentals_of_Nursing.txt:22518-22520"
+     },
+     {
+      "fact": "Antipyretic indicated when fever uncomfortable or very high",
+      "cite": "Clinical-Nursing-Skills.txt:31092"
+     },
+     {
+      "fact": "Isotonic fluids (0.9% NaCl) stay intravascular; used for dehydration; monitor for fluid overload",
+      "cite": "Clinical-Nursing-Skills.txt:26572-26579"
+     },
+     {
+      "fact": "Fluid overload causes dyspnea and crackles from fluid in the lungs",
+      "cite": "Clinical-Nursing-Skills.txt:25903"
+     }
+    ],
+    "cjmm": "Take Action"
+   },
+   {
+    "id": "c1-i6",
+    "stage": 6,
+    "clientNeeds": "Reduction of Risk Potential",
+    "difficulty": "medium",
+    "type": "matrix",
+    "scoring": "zero-one",
+    "multi": false,
+    "stem": "At 1200 the nurse on the step-down unit evaluates the client's response to treatment. An outcome is met only when the finding is back within the normal range, matches the expected normal finding, or meets the ordered target. For each finding, indicate whether the outcome is met or not met.",
+    "columns": [
+     {
+      "key": "c1",
+      "text": "Outcome met"
+     },
+     {
+      "key": "c2",
+      "text": "Outcome not met"
+     }
+    ],
+    "rows": [
+     {
+      "key": "r1",
+      "text": "Respiratory rate 18/min"
+     },
+     {
+      "key": "r2",
+      "text": "SpO2 95% on CPAP"
+     },
+     {
+      "key": "r3",
+      "text": "ABG pH 7.38, PaCO2 42 mm Hg, PaO2 84 mm Hg"
+     },
+     {
+      "key": "r4",
+      "text": "No neck muscle use with breathing"
+     },
+     {
+      "key": "r5",
+      "text": "Calm and oriented x4, no restlessness"
+     },
+     {
+      "key": "r6",
+      "text": "Heart rate 104/min"
+     },
+     {
+      "key": "r7",
+      "text": "Temperature 38.8 C (101.8 F)"
+     },
+     {
+      "key": "r8",
+      "text": "Crackles over the right lower lobe"
+     }
+    ],
+    "answer": {
+     "r1": [
+      "c1"
+     ],
+     "r2": [
+      "c1"
+     ],
+     "r3": [
+      "c1"
+     ],
+     "r4": [
+      "c1"
+     ],
+     "r5": [
+      "c1"
+     ],
+     "r6": [
+      "c2"
+     ],
+     "r7": [
+      "c2"
+     ],
+     "r8": [
+      "c2"
+     ]
+    },
+    "rationales": {
+     "r1": "Met. A rate of 18/min is back within the normal adult range of 12 to 20.",
+     "r2": "Met. 95% is above the ordered target of greater than 92% and within the normal range of 94% to 100%.",
+     "r3": "Met. pH (7.35-7.45), PaCO2 (35-45) and PaO2 (80-100) are all back in their normal ranges, so the respiratory acidosis and low oxygen have resolved.",
+     "r4": "Met. Breathing without accessory muscles is the expected normal finding; neck muscle use earlier was a sign of labored breathing.",
+     "r5": "Met. Restlessness earlier was a sign of low oxygen or high carbon dioxide. A calm, oriented client shows his mental status is back to baseline.",
+     "r6": "Not met. The heart rate has come down from 120, but the normal adult range is 60 to 100, so 104 is still above it.",
+     "r7": "Not met. The temperature has stayed at 38.8 C (101.8 F) since 1000, and any reading above 38 C (100.4 F) is still a fever.",
+     "r8": "Not met. The expected finding is clear breath sounds; crackles that remain are still an abnormal finding. The nurse keeps reassessing lung sounds as treatment continues."
+    },
+    "sources": [
+     {
+      "fact": "Normal adult RR 12-20",
+      "cite": "Medical-Surgical_Nursing.txt:19387-19388"
+     },
+     {
+      "fact": "SpO2 normal 94-100%",
+      "cite": "Medical-Surgical_Nursing.txt:19389"
+     },
+     {
+      "fact": "Titration target example SpO2 >92%",
+      "cite": "Clinical-Nursing-Skills.txt:40343"
+     },
+     {
+      "fact": "ABG targets pH 7.35-7.45, PaCO2 35-45, PaO2 80-100",
+      "cite": "Medical-Surgical_Nursing.txt:18066-18070"
+     },
+     {
+      "fact": "Expected: no accessory muscle use",
+      "cite": "Clinical-Nursing-Skills.txt:39815-39817"
+     },
+     {
+      "fact": "Accessory (neck) muscle use = labored breathing",
+      "cite": "Medical-Surgical_Nursing.txt:19448-19449"
+     },
+     {
+      "fact": "Mental status back to baseline; hypoxemia/hypercapnia caused restlessness",
+      "cite": "Medical-Surgical_Nursing.txt:19375-19384"
+     },
+     {
+      "fact": "HR 60-100",
+      "cite": "Clinical-Nursing-Skills.txt:39929-39930"
+     },
+     {
+      "fact": "Fever >100.4 F",
+      "cite": "Fundamentals_of_Nursing.txt:15367-15368"
+     },
+     {
+      "fact": "Expected: normal breath sounds; adventitious sounds absent",
+      "cite": "Clinical-Nursing-Skills.txt:39832-39834"
+     },
+     {
+      "fact": "Persisting crackles = unexpected",
+      "cite": "Clinical-Nursing-Skills.txt:39832-39835"
+     },
+     {
+      "fact": "Track SpO2, O2 requirement, lung sounds when evaluating pneumonia",
+      "cite": "Medical-Surgical_Nursing.txt:20835-20840"
+     }
+    ],
+    "cjmm": "Evaluate Outcomes"
+   }
+  ],
+  "approved": "2026-12-14"
+ },
+ {
+  "id": "c2",
+  "status": "live",
+  "title": "Adolescent brought to the emergency department with suicidal thoughts and a plan",
+  "client": {
+   "age": 16,
+   "sex": "male",
+   "setting": "Emergency department, then adolescent psychiatric unit",
+   "admitReason": "Thoughts of suicide with a plan and intent; self-inflicted cuts on forearms and thighs",
+   "history": "Older brother died 4 months ago. No known medical conditions. No home medications. No known prior suicide attempts.",
+   "allergies": "No known drug allergies"
+  },
+  "stages": [
+   {
+    "n": 1,
+    "time": "0020",
+    "label": "Day 1, 0020: Emergency department arrival",
+    "chart": {
+     "nursesNotes": [
+      "0020 16-year-old male arrived by ambulance after a friend he had messaged called for help. Came alone; staff are calling his mother. Wearing a long-sleeved hooded sweatshirt with a drawstring. Alert and oriented to person, place, and time. Pupils equal and reactive to light. Sits quietly, looks at the floor, answers in short phrases; cooperative.",
+      "0025 Healed thin linear scars on both forearms and both thighs. Several new superficial cuts on the left forearm and both thighs; edges closed, minimal oozing, no redness, swelling, or drainage. Rates pain at the cuts 2/10, 'stinging.'",
+      "0030 Client states that since his older brother died 4 months ago 'nothing has felt the same.' Says nothing is fun anymore and he feels down all the time. Reports he can barely eat and lies awake most nights. States, 'I just wish it would all end.'",
+      "0035 Asked directly whether he is thinking of killing himself, client says yes. Asked whether he has a plan, he says he would swallow all of the medicines in the cabinet at home. Says he has thought about it for about 2 weeks and meant to do it. Denies taking any medication, alcohol, or drugs tonight. Thanked for his honesty.",
+      "0040 Placed in a room cleared of hazards for clients at risk of self-harm, with a 1:1 observer in constant view."
+     ],
+     "vitals": [
+      {
+       "time": "0025",
+       "T": "36.8 C (98.2 F)",
+       "HR": 88,
+       "RR": 16,
+       "BP": "118/72",
+       "pain": "2/10 at cuts, stinging"
+      }
+     ],
+     "labs": [],
+     "orders": [
+      "Medical screening examination by ED provider",
+      "Urine drug screen, now",
+      "1:1 constant observation per ED protocol"
+     ]
+    }
+   },
+   {
+    "n": 2,
+    "time": "0050",
+    "label": "Day 1, 0050: Mother arrives",
+    "chart": {
+     "nursesNotes": [
+      "0050 Mother arrived, tearful. Nurse gathered history from her first. She reports the brother died suddenly in a car crash 4 months ago. Since then the client quit the basketball team, stopped seeing friends, stays in his room, and his grades have fallen from mostly Bs to failing. Says he snaps at the family over small things. She did not know about the cuts. No known prior suicide attempts. Medicine cabinet at home holds the family's prescription and over-the-counter medicines and is not locked. No firearms in the home. She says, 'I thought he was just grieving and being a moody teenager.'",
+      "0110 Nurse then spoke with the client alone after explaining that what he shares stays private unless his safety is at risk. He says cutting 'makes the feeling go away for a while' and that he was not trying to die when he cut. Says the plan with the pills is different: 'That one is for real.' States he feels like a burden to his parents. Denies alcohol or drug use."
+     ],
+     "vitals": [],
+     "labs": [],
+     "orders": []
+    }
+   },
+   {
+    "n": 3,
+    "time": "0330",
+    "label": "Day 1, 0330: Medical clearance",
+    "chart": {
+     "nursesNotes": [
+      "0300 ED provider examined the client: no signs of ingestion found, client again denies taking any medication. Documents client as medically stable for psychiatric admission. Bed requested on the adolescent psychiatric unit.",
+      "0315 Client ate a few crackers, refused the rest of the tray. Says he is exhausted.",
+      "0320 Client asks the 1:1 observer to wait outside while he uses the bathroom. Tells the nurse, 'I'm fine now. I don't need anybody watching me. I just want to go home.' Still says he does not see the point of things getting better.",
+      "0325 Mother asks, 'He seems so much calmer now. Can't I just take him home and keep an eye on him?'"
+     ],
+     "vitals": [
+      {
+       "time": "0300",
+       "T": "36.7 C (98.1 F)",
+       "HR": 84,
+       "RR": 16,
+       "BP": "116/70"
+      }
+     ],
+     "labs": [
+      {
+       "name": "Urine drug screen",
+       "value": "Negative",
+       "unit": "",
+       "range": "Negative",
+       "time": "0250"
+      }
+     ],
+     "orders": [
+      "Admit to adolescent psychiatric unit",
+      "Psychiatry evaluation in the morning"
+     ]
+    }
+   },
+   {
+    "n": 4,
+    "time": "0600",
+    "label": "Day 1, 0600: Arrival on adolescent psychiatric unit",
+    "chart": {
+     "nursesNotes": [
+      "0550 Transferred from the ED by wheelchair with the 1:1 observer; mother accompanied him.",
+      "0600 Arrived on the adolescent psychiatric unit. Still wearing his own hooded sweatshirt and sneakers with laces; carrying a backpack. Flat expression, short answers. Says thoughts of ending his life are 'still there.' Cuts unchanged: edges closed, no redness or drainage."
+     ],
+     "vitals": [
+      {
+       "time": "0600",
+       "T": "36.8 C (98.2 F)",
+       "HR": 80,
+       "RR": 16,
+       "BP": "114/68"
+      }
+     ],
+     "labs": [],
+     "orders": [
+      "Regular diet",
+      "Vital signs every shift"
+     ]
+    }
+   },
+   {
+    "n": 5,
+    "time": "0900",
+    "label": "Day 1, 0900: First antidepressant dose",
+    "chart": {
+     "nursesNotes": [
+      "0830 Seen by the psychiatrist with his mother present. Belongings searched on arrival; laces, drawstring, and phone charger sent home with mother. Remains on 1:1 observation.",
+      "0855 Mother says he has asked her to bring his phone charger back from home tonight. Client asks, 'How long until this pill makes me feel normal?'"
+     ],
+     "vitals": [],
+     "labs": [],
+     "orders": [
+      "Fluoxetine 10 mg PO once daily in the morning; first dose now",
+      "Continue 1:1 constant observation",
+      "Suicide precautions per unit policy"
+     ]
+    }
+   },
+   {
+    "n": 6,
+    "time": "1400",
+    "label": "Day 10, 1400: Several days into treatment",
+    "chart": {
+     "nursesNotes": [
+      "Days 2-5: Attends groups but speaks little. Sleeping 4-6 hours a night; eating 25-50% of meals. Says suicidal thoughts 'come and go.' Takes each dose under direct observation.",
+      "Day 6: Psychiatrist reassessed suicide risk; observation changed to checks every 15 minutes at irregular times.",
+      "Day 8: Fluoxetine increased per order.",
+      "Day 10, 0600: Up, showered, and dressed before staff prompting; energy noticeably higher over the past 2 days. Tidied his room.",
+      "Day 10, 1100: In group, talked about his brother for the first time. Shared a memory of playing basketball with him and cried. Afterward asked the group leader if they could talk more tomorrow.",
+      "Day 10, 1300: Observed giving his headphones and sketchbook to a peer. At lunch told a staff member, 'Everyone will be better off soon. I won't be a burden much longer.'",
+      "Day 10, 1400: Ate 75% of breakfast and lunch. Slept 8 hours last night."
+     ],
+     "vitals": [
+      {
+       "time": "1400",
+       "T": "36.7 C (98.1 F)",
+       "HR": 82,
+       "RR": 16,
+       "BP": "116/72"
+      }
+     ],
+     "labs": [],
+     "orders": [
+      "Day 6: Change observation to checks every 15 minutes at irregular intervals",
+      "Day 8: Fluoxetine 20 mg PO once daily in the morning (increase from 10 mg)"
+     ]
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "c2-i1",
+    "stage": 1,
+    "clientNeeds": "Psychosocial Integrity",
+    "difficulty": "easy",
+    "type": "matrix",
+    "scoring": "zero-one",
+    "multi": false,
+    "stem": "At 0040 the nurse reviews the emergency department findings for this 16-year-old client. For each finding, indicate whether it requires follow-up or does not require follow-up.",
+    "columns": [
+     {
+      "key": "c1",
+      "text": "Requires follow-up"
+     },
+     {
+      "key": "c2",
+      "text": "Does not require follow-up"
+     }
+    ],
+    "rows": [
+     {
+      "key": "r1",
+      "text": "Plans to swallow all the medicines in the home cabinet"
+     },
+     {
+      "key": "r2",
+      "text": "Has not enjoyed anything since his brother died"
+     },
+     {
+      "key": "r3",
+      "text": "New superficial cuts on the left forearm and both thighs"
+     },
+     {
+      "key": "r4",
+      "text": "Barely eating and awake most nights"
+     },
+     {
+      "key": "r5",
+      "text": "Heart rate 88/min"
+     },
+     {
+      "key": "r6",
+      "text": "Respiratory rate 16/min"
+     },
+     {
+      "key": "r7",
+      "text": "Blood pressure 118/72 mm Hg"
+     },
+     {
+      "key": "r8",
+      "text": "Oriented to person, place, and time"
+     }
+    ],
+    "answer": {
+     "r1": [
+      "c1"
+     ],
+     "r2": [
+      "c1"
+     ],
+     "r3": [
+      "c1"
+     ],
+     "r4": [
+      "c1"
+     ],
+     "r5": [
+      "c2"
+     ],
+     "r6": [
+      "c2"
+     ],
+     "r7": [
+      "c2"
+     ],
+     "r8": [
+      "c2"
+     ]
+    },
+    "rationales": {
+     "r1": "Requires follow-up. He names a method (swallowing every medicine in the home cabinet), says he has thought about it for about 2 weeks, and says he meant to do it. Because he has picked how, has the pills to use, and says he meant it, his danger of an attempt in the near term is high. The medicines sit in his home, so the nurse also notes his access to them when judging how deadly the plan is.",
+     "r2": "Requires follow-up. Losing pleasure in things he used to enjoy (anhedonia) is one of the two core signs of depression, and depression raises the chance of suicide.",
+     "r3": "Requires follow-up. New cuts next to healed scars on the arms and thighs show self-harm that keeps happening, not a single event. He says he does not cut to die, yet a history of hurting himself still makes a suicide attempt later more likely. The nurse also watches the cuts for infection, which is judged by pain, redness, swelling, and pus appearing together; his cuts sting, but they show no redness, swelling, or drainage.",
+     "r4": "Requires follow-up. Depression often shows up in how much a person eats and sleeps, and short sleep is one of the listed signs of suicide risk. A 16-year-old needs about 8 to 10 hours of sleep a day, so lying awake most nights is a real problem.",
+     "r5": "Does not require follow-up. The nurse compares it with adolescent norms, not adult ones: a teen's resting heart rate is normally about 60 to 100/min (one source uses 50 to 100), and 88 is inside both ranges.",
+     "r6": "Does not require follow-up. A normal adolescent respiratory rate is about 12 to 20/min (one source uses 12 to 18), and 16 is inside both ranges.",
+     "r7": "Does not require follow-up. For adolescents, a normal systolic pressure is about 110 to 131 mm Hg and a normal diastolic pressure about 64 to 83 mm Hg, so 118/72 is normal for his age.",
+     "r8": "Does not require follow-up. Orientation to person, place, and time, along with pupils that react to light, is part of a normal baseline neuro check. Having a first set of findings on record gives the nurse something to compare against if his condition shifts later."
+    },
+    "sources": [
+     {
+      "fact": "A suicide plan includes a plan, the means to carry it out, and intent to die",
+      "cite": "Clinical-Nursing-Skills.txt:45235-45236"
+     },
+     {
+      "fact": "A plan with means and a timeline is strongly linked to imminent risk",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:187-189"
+     },
+     {
+      "fact": "Lethality assessment includes how detailed the plan is and access to means such as drugs",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:56-62"
+     },
+     {
+      "fact": "Ask about medications that are deadly in excess",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:18018-18021"
+     },
+     {
+      "fact": "Anhedonia = marked loss of pleasure or interest in once-enjoyed activities",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:22106-22107"
+     },
+     {
+      "fact": "One required symptom of major depression is depressed mood or lost interest/pleasure",
+      "cite": "Pharmacology.txt:21027-21029"
+     },
+     {
+      "fact": "Depression is a major suicide risk factor",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:42-45, 139-142"
+     },
+     {
+      "fact": "Warning signs include dropping enjoyed activities",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:146-149"
+     },
+     {
+      "fact": "Self-harm cues: cuts on arms, thighs, hidden areas",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:101-108"
+     },
+     {
+      "fact": "Cutting is the most common self-harm, mainly arms, legs, torso",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:378-383"
+     },
+     {
+      "fact": "Self-harm is a significant suicide risk factor and predicts later attempts",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:93-95, 416-417"
+     },
+     {
+      "fact": "Self-harm is not necessarily a wish to die",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:92-94"
+     },
+     {
+      "fact": "Infection criteria: pain, redness, swelling, purulence",
+      "cite": "Clinical-Nursing-Skills.txt:14632"
+     },
+     {
+      "fact": "Appetite and sleep can rise or fall in depression",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:22107-22109"
+     },
+     {
+      "fact": "Warning signs include too little sleep",
+      "cite": "Clinical-Nursing-Skills.txt:45277-45291"
+     },
+     {
+      "fact": "Teens need 8-10 h of sleep a day",
+      "cite": "Fundamentals_of_Nursing.txt:67425-67426"
+     },
+     {
+      "fact": "Adolescent norms: T 36.4-37.5 C, HR 60-100, SBP 110-131, DBP 64-83, RR 12-20",
+      "cite": "Fundamentals_of_Nursing.txt:15237-15267"
+     },
+     {
+      "fact": "Adolescent pulse 60-100/min",
+      "cite": "Fundamentals_of_Nursing.txt:16246-16247"
+     },
+     {
+      "fact": "Adolescent HR 50-100 (alternate source)",
+      "cite": "Clinical-Nursing-Skills.txt:31409-31414"
+     },
+     {
+      "fact": "Adolescent RR 12-18 (alternate source)",
+      "cite": "Clinical-Nursing-Skills.txt:31565-31567"
+     },
+     {
+      "fact": "Neuro check: pupil reaction, orientation x3",
+      "cite": "Medical-Surgical_Nursing.txt:71060-71063"
+     },
+     {
+      "fact": "Baseline neuro assessment early so later change can be detected",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:4681-4683"
+     }
+    ],
+    "cjmm": "Recognize Cues"
+   },
+   {
+    "id": "c2-i2",
+    "stage": 2,
+    "clientNeeds": "Psychosocial Integrity",
+    "difficulty": "medium",
+    "type": "dropdown",
+    "scoring": "zero-one",
+    "stem": "At 0115 the nurse has gathered history from the client's mother and then spoken with the client alone. Complete the sentence by choosing from the lists of options.",
+    "template": "The client's cutting is most consistent with {{b1}}, and his months of low mood, lost interest, and falling school performance since his brother's death are most consistent with {{b2}}.",
+    "blanks": {
+     "b1": {
+      "options": [
+       {
+        "key": "A",
+        "text": "injuries caused by a family member"
+       },
+       {
+        "key": "B",
+        "text": "injuries from risk-taking typical of his age"
+       },
+       {
+        "key": "C",
+        "text": "self-injury used to cope with emotional pain"
+       },
+       {
+        "key": "D",
+        "text": "an earlier suicide attempt"
+       }
+      ],
+      "answer": "C"
+     },
+     "b2": {
+      "options": [
+       {
+        "key": "A",
+        "text": "a reaction to drug or alcohol use"
+       },
+       {
+        "key": "B",
+        "text": "an expected grief reaction that will ease with time"
+       },
+       {
+        "key": "C",
+        "text": "signs of depression that need treatment"
+       },
+       {
+        "key": "D",
+        "text": "normal adolescent moodiness"
+       }
+      ],
+      "answer": "C"
+     }
+    },
+    "rationales": {
+     "b1": "He says cutting makes the feeling go away for a while and that he was not trying to die when he cut. That fits self-injury: the cutting is his tool for handling painful feelings, and his goal is relief, not death. It is not harmless, though. A history of self-injury makes a future suicide attempt more likely, which is one more reason his risk is treated as high. A is wrong: Skin checks in a psychiatric emergency do look for signs of abuse, so the nurse keeps this in mind for any injury. Here, though, he describes making the cuts himself and why, and nothing from him or his mother suggests anyone else caused them. B is wrong: Risk-taking does rise during the teen years, which makes this tempting. But these are deliberate cuts in a pattern on his forearms and thighs that he says he makes to ease emotional pain, not accidental injuries from risky activities. D is wrong: To call an injury an attempt, the person must have meant to die, and he says he did not when he cut. The cuts are also shallow and repeated over time. His intent to die is tied to the pill plan, which he himself calls different.",
+     "b2": "Grief alone would be expected after losing his brother. What points to depression is that he has thoughts of suicide, his mood has stayed low for 4 months, and his school and social life have fallen apart (off the team, away from friends, failing grades). In teens, depression often shows as irritability and trouble at school, which fits his snapping at the family and his falling grades. Much of this picture comes from his mother, and her report counts as assessment data alongside his own. A is wrong: The nurse asks about drugs and alcohol, and a urine drug screen was ordered, because depressive symptoms are sometimes brought on by using or stopping a substance. But he denies alcohol and drug use, and his symptoms began after his brother's death and have continued for months since. B is wrong: This is tempting because grief keeps no set schedule, and a grieving person may withdraw, eat less, and feel drained without being ill. What takes him beyond expected grief is how long and how much his symptoms disrupt his life, plus the suicidal thoughts. Waiting for time to fix it would leave a dangerous, treatable problem untreated. D is wrong: Some conflict with parents and quick flashes of temper are a normal part of growing up, and his mother first read his behavior this way. Normal moodiness does not bring months of lost interest, failing grades, withdrawal from friends, and a plan to die."
+    },
+    "sources": [
+     {
+      "fact": "Self-harm: deliberate injury to cope with distress or regain control; not necessarily a wish to die",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:92-94"
+     },
+     {
+      "fact": "NSSI = deliberate self-injury without intent to die; cutting common",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:366-369"
+     },
+     {
+      "fact": "NSSI and attempts differ by intent, lethality, frequency",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:410-415"
+     },
+     {
+      "fact": "NSSI still raises later attempt risk; needs immediate attention",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:416-420"
+     },
+     {
+      "fact": "Risk-taking rises at puberty and peaks in late adolescence",
+      "cite": "Fundamentals_of_Nursing.txt:94409"
+     },
+     {
+      "fact": "Personal search includes skin check for wounds and signs of abuse",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:4676-4678"
+     },
+     {
+      "fact": "Sadness after loss that persists for weeks, impairs function, or brings self-harm/suicidal thoughts suggests depression",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:21771-21775"
+     },
+     {
+      "fact": "Mood disorder vs normal mood judged by duration, intensity, functional impact",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:21771-21773"
+     },
+     {
+      "fact": "Children/adolescents may show irritability, school trouble, behavior problems",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:21785-21793"
+     },
+     {
+      "fact": "Older children's grief signs include falling grades, withdrawal, suicidal thoughts",
+      "cite": "Fundamentals_of_Nursing.txt:87069-87073"
+     },
+     {
+      "fact": "Prolonged or extreme isolation after loss may signal depression",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:12203-12205, 12222-12226"
+     },
+     {
+      "fact": "Youth data come from both the child and the parent/caregiver",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:8367-8370"
+     },
+     {
+      "fact": "Teen's concern may differ from the parent's",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:8383-8388"
+     },
+     {
+      "fact": "Grief has no fixed timeline",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:12164-12171"
+     },
+     {
+      "fact": "Appetite loss, low energy, sleep trouble, withdrawal can be expected grief (distractor basis)",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:12266-12272"
+     },
+     {
+      "fact": "Asserting autonomy and emotional outbursts are part of adolescence (distractor basis)",
+      "cite": "Fundamentals_of_Nursing.txt:93571-93573"
+     },
+     {
+      "fact": "Ask about drugs and alcohol",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:4748-4753"
+     },
+     {
+      "fact": "Substance/medication-induced depressive disorder from use or withdrawal",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:21982-21983"
+     },
+     {
+      "fact": "Urine drug screen sometimes ordered in psychiatric emergency",
+      "cite": "Medical-Surgical_Nursing.txt:71070-71071"
+     }
+    ],
+    "cjmm": "Analyze Cues"
+   },
+   {
+    "id": "c2-i3",
+    "stage": 3,
+    "clientNeeds": "Psychosocial Integrity",
+    "difficulty": "medium",
+    "type": "dropdown-rationale",
+    "scoring": "rationale",
+    "linked": [
+     [
+      "b1",
+      "b2"
+     ]
+    ],
+    "stem": "At 0330 the client is waiting for a bed on the adolescent psychiatric unit. Complete the sentence by choosing from the lists of options.",
+    "template": "The nurse's priority concern at this time is the client's risk for {{b1}} as evidenced by {{b2}}.",
+    "blanks": {
+     "b1": {
+      "options": [
+       {
+        "key": "A",
+        "text": "wound infection"
+       },
+       {
+        "key": "B",
+        "text": "inadequate nutrition"
+       },
+       {
+        "key": "C",
+        "text": "sleep deprivation"
+       },
+       {
+        "key": "D",
+        "text": "suicide"
+       }
+      ],
+      "answer": "D"
+     },
+     "b2": {
+      "options": [
+       {
+        "key": "A",
+        "text": "eating a few crackers and refusing the rest of his tray"
+       },
+       {
+        "key": "B",
+        "text": "minimal oozing and stinging pain where the skin is broken"
+       },
+       {
+        "key": "C",
+        "text": "a pill plan, an unlocked medicine cabinet, and asking the observer to leave"
+       },
+       {
+        "key": "D",
+        "text": "saying he is exhausted after a long night in the emergency department"
+       }
+      ],
+      "answer": "C"
+     }
+    },
+    "rationales": {
+     "b1": "Nothing threatens his airway, breathing, or circulation: he is alert and talking, and his vital signs are within adolescent ranges. Once the ABCs are secure, keeping a client with suicidal thoughts safe comes first. He ate some crackers and his vital signs are stable, so food and rest, though poor, are not putting his life at risk tonight. With those basic needs met for now, Maslow's hierarchy points to safety as the next need, and that means protecting him from suicide. A is wrong: His cuts have closed edges with no redness, swelling, or drainage, so there are no signs of infection now. A possible infection is a lower priority than a present risk to his life. B is wrong: He is eating very little, and this needs attention, but missing meals over a few days is not an immediate threat to his life. It ranks below safety. C is wrong: He has slept poorly and is exhausted, and rest will help, but poor sleep is not an immediate threat to his life and can be addressed once he is safe.",
+     "b2": "He still holds the plan to swallow the medicines at home, the cabinet there is unlocked, and he asked the observer to wait outside the bathroom, where he would be out of sight. Someone who has chosen how, can get to the pills, and says he means it is at the top level of risk. Saying he is fine and wants to go home does not lower that risk: clients may hide their intent, and he still sees no point in things getting better. His mother's wish to take him home because he seems calmer is understandable, but nothing about the plan or the means has changed, and the first days of an admission are already a riskier period. A is wrong: Eating very little is a real concern that fits his depression, but it is not an immediate danger and does not point to the most urgent risk. B is wrong: A little oozing and mild stinging are expected in fresh shallow cuts with closed edges. An infected wound shows pain, redness, swelling, and pus together, and his cuts have no redness, swelling, or drainage. This finding does not show what makes his situation urgent. D is wrong: Feeling worn out after a night in the emergency department is expected and can be eased with rest once he is safe. It does not show the danger that sets the priority."
+    },
+    "sources": [
+     {
+      "fact": "Safety is the immediate priority for a suicidal client; nurse starts precautions",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:308-309"
+     },
+     {
+      "fact": "Safe environment is a priority nursing intervention",
+      "cite": "Clinical-Nursing-Skills.txt:45238-45239"
+     },
+     {
+      "fact": "Adolescent vital-sign norms",
+      "cite": "Fundamentals_of_Nursing.txt:15237-15267"
+     },
+     {
+      "fact": "Psych + medical emergency: ABCDE triage first",
+      "cite": "Medical-Surgical_Nursing.txt:71057-71060"
+     },
+     {
+      "fact": "A suicide plan includes a plan, the means, and intent to die",
+      "cite": "Clinical-Nursing-Skills.txt:45235-45236"
+     },
+     {
+      "fact": "A plan with means and a timeline is strongly linked to imminent risk",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:187-189"
+     },
+     {
+      "fact": "Easy access to lethal means is a youth risk factor",
+      "cite": "Population_Health_for_Nurses.txt:37529-37531, 37546"
+     },
+     {
+      "fact": "Clients may hide intent; protective factors never remove risk",
+      "cite": "Clinical-Nursing-Skills.txt:45296-45301"
+     },
+     {
+      "fact": "Screening tools are not foolproof; repeated assessment needed",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:226-228"
+     },
+     {
+      "fact": "Admission and discharge transitions are higher-risk windows",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:236-238"
+     },
+     {
+      "fact": "Warning signs include hopelessness",
+      "cite": "Clinical-Nursing-Skills.txt:45277-45291"
+     },
+     {
+      "fact": "High risk calls for constant 1:1 observation",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:283-285"
+     },
+     {
+      "fact": "Infection criteria: pain, redness, swelling, purulence",
+      "cite": "Clinical-Nursing-Skills.txt:14632"
+     },
+     {
+      "fact": "Appetite change is a depression symptom",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:22107-22109"
+     },
+     {
+      "fact": "Client documented medically stable for psychiatric admission after clearance (context)",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:4673-4674"
+     },
+     {
+      "fact": "Maslow: physiological needs form the base and must be met at least minimally to sustain life before higher needs (safety)",
+      "cite": "Fundamentals_of_Nursing.txt:14340-14346; Fundamentals_of_Nursing.txt:9658-9663"
+     }
+    ],
+    "cjmm": "Prioritize Hypotheses"
+   },
+   {
+    "id": "c2-i4",
+    "stage": 4,
+    "clientNeeds": "Safety and Infection Prevention and Control",
+    "difficulty": "medium",
+    "type": "matrix",
+    "scoring": "zero-one",
+    "multi": false,
+    "stem": "At 0600 the client arrives on the adolescent psychiatric unit, and the nurse plans his care for the first day. For each intervention, indicate whether it is indicated, non-essential, or contraindicated.",
+    "columns": [
+     {
+      "key": "c1",
+      "text": "Indicated"
+     },
+     {
+      "key": "c2",
+      "text": "Non-essential"
+     },
+     {
+      "key": "c3",
+      "text": "Contraindicated"
+     }
+    ],
+    "rows": [
+     {
+      "key": "r1",
+      "text": "Keep 1:1 observation at all times, including in the bathroom and shower"
+     },
+     {
+      "key": "r2",
+      "text": "Search his clothing and belongings and remove cords, laces, drawstrings, belts, and sharp items"
+     },
+     {
+      "key": "r3",
+      "text": "Change to room checks every 30 minutes on a set schedule"
+     },
+     {
+      "key": "r4",
+      "text": "Start a written safety plan with him and his mother that includes the 988 crisis line, people he can call, what helps him cope, and signs that he is struggling"
+     },
+     {
+      "key": "r5",
+      "text": "Agree to keep what he shares secret from his mother and the treatment team"
+     },
+     {
+      "key": "r6",
+      "text": "Request an order for wrist restraints to prevent further cutting"
+     },
+     {
+      "key": "r7",
+      "text": "Begin grief counseling focused on his brother's death"
+     }
+    ],
+    "answer": {
+     "r1": [
+      "c1"
+     ],
+     "r2": [
+      "c1"
+     ],
+     "r3": [
+      "c3"
+     ],
+     "r4": [
+      "c1"
+     ],
+     "r5": [
+      "c3"
+     ],
+     "r6": [
+      "c3"
+     ],
+     "r7": [
+      "c2"
+     ]
+    },
+    "rationales": {
+     "r1": "Indicated. He still has thoughts of ending his life and a plan, so he needs the closest level of watching. Privacy in the bathroom or shower is exactly where a high-risk client could act, so the 1:1 staff member keeps him in sight there too. In the emergency department he already asked his observer to wait outside the bathroom.",
+     "r2": "Indicated. He arrived in a sweatshirt with a drawstring and sneakers with laces, carrying a backpack. Cords, laces, belts, and sharp objects can be used for hanging or cutting. A search of his clothes and bag on arrival finds those items so staff can take them away.",
+     "r3": "Contraindicated. Checks on a fixed schedule let a client learn when no one will look in. When checks are used at all, they are frequent and at irregular times, and a high-risk client like him needs constant observation instead. Set 30-minute checks on his first day would leave long, predictable gaps.",
+     "r4": "Indicated. There is no reason to hold this until discharge, and working on it from day one is appropriate. When his mother helps write it, she learns what to watch for at home, and at 16 he should have a real say in what goes into it.",
+     "r5": "Contraindicated. Teens often speak more openly when given privacy, but that privacy has limits: anything that puts his safety at risk must be shared with the people caring for him. Promising complete secrecy is a promise the nurse cannot keep, and it could hide new suicidal thoughts from the team. The nurse instead explains, as was done in the emergency department, that what he shares stays private unless his safety is at risk.",
+     "r6": "Contraindicated. He is calm and cooperative, and constant observation plus removal of sharp items already protect him from cutting. Restraints are kept for when nothing less restrictive works, and even then a provider must order them, so there is no reason to use them here.",
+     "r7": "Non-essential. Working through his brother's death will matter for his recovery, and grieving teens can be helped by counseling, groups, and family therapy. On the first day, though, the priority is keeping him safe while his risk is highest, so structured grief counseling belongs later in his care. Brief supportive talk, letting him share his sadness, and asking him directly about suicidal thoughts are still appropriate today."
+    },
+    "sources": [
+     {
+      "fact": "Safety is the immediate priority for a suicidal client; nurse starts suicide precautions",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:308-309"
+     },
+     {
+      "fact": "High risk: constant 1:1 observation, even while showering",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:283-285"
+     },
+     {
+      "fact": "Remove sharps, cords, and certain medications from the client area",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:309-311"
+     },
+     {
+      "fact": "Inpatient units are designed to reduce chances of hanging",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:272-274"
+     },
+     {
+      "fact": "Personal search: clothing check for banned items",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:4676-4678"
+     },
+     {
+      "fact": "Checks must be frequent and irregular, not predictable",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:311-314"
+     },
+     {
+      "fact": "Lower risk: frequent checks set by risk assessment",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:285-287"
+     },
+     {
+      "fact": "Safety plan contents: coping strategies, warning signs, supports, emergency contacts",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:326-327"
+     },
+     {
+      "fact": "Safety planning can start at admission",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:9404-9406"
+     },
+     {
+      "fact": "988 Suicide and Crisis Lifeline",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:323-326"
+     },
+     {
+      "fact": "Involve family in the safety plan; teach warning signs",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:18021-18023; Psychiatric-Mental_Health_Nursing_part2.txt:327-329"
+     },
+     {
+      "fact": "Include the adolescent in decisions",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:16618-16620"
+     },
+     {
+      "fact": "Private talk with a teen gives a franker alliance",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:8383-8388"
+     },
+     {
+      "fact": "Teen confidentiality is conditional; suicidal ideation is disclosed",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:8380-8382"
+     },
+     {
+      "fact": "Tell teen that talk is conditionally confidential",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:8381-8382"
+     },
+     {
+      "fact": "Restraints only as a last resort with a provider order",
+      "cite": "Medical-Surgical_Nursing.txt:71076-71078"
+     },
+     {
+      "fact": "Teen grief interventions: CBT, group, family therapy, school support",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:12431-12466"
+     },
+     {
+      "fact": "Grief support: validate sadness, encourage expression, be present",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:12272-12274"
+     },
+     {
+      "fact": "Ask directly about suicide; asking does not plant the idea",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:319-321"
+     },
+     {
+      "fact": "Talking openly about suicidal thoughts often relieves the client",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:316-317"
+     }
+    ],
+    "cjmm": "Generate Solutions"
+   },
+   {
+    "id": "c2-i5",
+    "stage": 5,
+    "clientNeeds": "Pharmacological and Parenteral Therapies",
+    "difficulty": "medium",
+    "type": "sata",
+    "scoring": "plus-minus",
+    "stem": "At 0900 the nurse brings the client's first dose of fluoxetine 10 mg. His mother is with him. Which actions should the nurse take at this time? Select all that apply.",
+    "options": [
+     {
+      "key": "A",
+      "text": "Tell the mother she may bring the phone charger tonight"
+     },
+     {
+      "key": "B",
+      "text": "Tell the client and his mother that improvement usually takes several weeks"
+     },
+     {
+      "key": "C",
+      "text": "Leave the dose at the bedside so he can take it after breakfast"
+     },
+     {
+      "key": "D",
+      "text": "Change observation to checks every 15 minutes now that treatment has started"
+     },
+     {
+      "key": "E",
+      "text": "Discuss with the mother ways to limit his access to medicines at home"
+     },
+     {
+      "key": "F",
+      "text": "Watch the client swallow the dose"
+     },
+     {
+      "key": "G",
+      "text": "Teach the mother to tell his care team at once if his depression deepens or his talk of suicide increases"
+     }
+    ],
+    "answer": [
+     "B",
+     "E",
+     "F",
+     "G"
+    ],
+    "rationales": {
+     "F": "Correct. Watching him swallow is how the nurse knows the dose went down. Clients at risk of suicide sometimes collect pills for an overdose, for example by holding a dose in the cheek and removing it later ('cheeking'), so no dose is handed over unwatched.",
+     "B": "Correct. He has asked how long it will take. Full benefit usually needs 4 to 6 weeks or more, though some change may come at around 2 weeks, so the honest answer is several weeks. Knowing this keeps him and his mother from deciding too soon that the drug has failed.",
+     "G": "Correct. Antidepressants have a boxed warning for people younger than 24, teens included, because suicidal thoughts and actions can go up in this age group. His mother sees him often and can catch a change early, so she needs to know that a deeper low mood or more talk of suicide is something to report right away, not save for the next visit.",
+     "E": "Correct. His plan was to swallow the medicines in the unlocked cabinet at home, where he will eventually return. Making those pills hard to reach is a safety step that needs the family's help, and his mother is here now to begin that talk.",
+     "C": "Wrong. A dose left unattended defeats direct observation: he could hide it and save it with other pills. Every dose is given and watched by the nurse.",
+     "A": "Wrong. The charger was sent home because its cord could be used for hanging. Cords are among the items kept away from a client at risk of suicide, so the nurse explains to the mother why it must stay home.",
+     "D": "Wrong. Starting an antidepressant does not lower his risk today. The drug takes weeks to work, and suicidal thinking can rise early in treatment. The order is to continue 1:1 observation, and the level of observation changes only after his suicide risk is reassessed."
+    },
+    "sources": [
+     {
+      "fact": "Direct observation of medication administration; watch for hoarding/cheeking",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:156-159"
+     },
+     {
+      "fact": "Hoarding risk: client may fake taking doses; observe administration",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:156-159"
+     },
+     {
+      "fact": "Onset ~2 weeks for first effects; 4-6 weeks for full effect",
+      "cite": "Pharmacology.txt:21619-21629"
+     },
+     {
+      "fact": "Several weeks before client feels better",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:5832, 22181"
+     },
+     {
+      "fact": "Full effect is not reached in the first 2 weeks",
+      "cite": "Pharmacology.txt:21619-21629"
+     },
+     {
+      "fact": "Boxed warning: more suicidal thinking/behavior under age 24",
+      "cite": "Pharmacology.txt:21652-21656"
+     },
+     {
+      "fact": "Boxed warning on all antidepressants, especially adolescents and young adults",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:154-155"
+     },
+     {
+      "fact": "Teach to report worsening depression or suicidal ideation immediately",
+      "cite": "Pharmacology.txt:21632-21633"
+     },
+     {
+      "fact": "Teach family warning signs and involve them in the safety plan",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:18021-18023; Psychiatric-Mental_Health_Nursing_part2.txt:327-329"
+     },
+     {
+      "fact": "Limit lethal-means access jointly with family and client",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:176-178"
+     },
+     {
+      "fact": "Reducing access to lethal means is protective",
+      "cite": "Population_Health_for_Nurses.txt:37529-37531, 37546"
+     },
+     {
+      "fact": "Restrict access to some antidepressants when self-harm risk",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:5852-5853"
+     },
+     {
+      "fact": "Remove cords from the client area",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:309-311"
+     },
+     {
+      "fact": "Inpatient units reduce chances of hanging",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:272-274"
+     },
+     {
+      "fact": "High risk: constant 1:1 observation",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:283-285"
+     },
+     {
+      "fact": "Check frequency is set by structured risk assessment",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:285-287"
+     },
+     {
+      "fact": "Reassess suicide risk after medication changes",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:293-295"
+     },
+     {
+      "fact": "Early in treatment, energy returns before suicidal ideation fades",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:150-154"
+     },
+     {
+      "fact": "Fluoxetine adolescent dose 10 mg/day; usually given in the morning",
+      "cite": "Pharmacology.txt:21169-21171; Pharmacology.txt:21210-21211, 21165"
+     },
+     {
+      "fact": "Nurse makes sure the client takes the medication and is not 'cheeking' it",
+      "cite": "Population_Health_for_Nurses.txt:43862"
+     }
+    ],
+    "cjmm": "Take Action"
+   },
+   {
+    "id": "c2-i6",
+    "stage": 6,
+    "clientNeeds": "Psychosocial Integrity",
+    "difficulty": "hard",
+    "type": "matrix",
+    "scoring": "zero-one",
+    "multi": false,
+    "stem": "At 1400 on Day 10 the nurse evaluates the client's progress. Expected outcome: the client's suicide risk decreases. For each Day 10 finding, indicate whether it suggests improvement or is a warning sign that needs follow-up.",
+    "columns": [
+     {
+      "key": "c1",
+      "text": "Suggests improvement"
+     },
+     {
+      "key": "c2",
+      "text": "Warning sign that needs follow-up"
+     }
+    ],
+    "rows": [
+     {
+      "key": "r1",
+      "text": "Ate 75% of breakfast and lunch"
+     },
+     {
+      "key": "r2",
+      "text": "Slept 8 hours last night"
+     },
+     {
+      "key": "r3",
+      "text": "Talked about his brother in group for the first time"
+     },
+     {
+      "key": "r4",
+      "text": "Gave his headphones and sketchbook to a peer"
+     },
+     {
+      "key": "r5",
+      "text": "Said he won't be a burden much longer"
+     },
+     {
+      "key": "r6",
+      "text": "Energy noticeably higher over the past 2 days"
+     }
+    ],
+    "answer": {
+     "r1": [
+      "c1"
+     ],
+     "r2": [
+      "c1"
+     ],
+     "r3": [
+      "c1"
+     ],
+     "r4": [
+      "c2"
+     ],
+     "r5": [
+      "c2"
+     ],
+     "r6": [
+      "c2"
+     ]
+    },
+    "rationales": {
+     "r1": "Suggests improvement. On Days 2 to 5 he ate 25 to 50% of meals. Eating 75% shows his appetite coming back, which fits easing depression.",
+     "r2": "Suggests improvement. Teens need about 8 to 10 hours of sleep a day. He was sleeping 4 to 6 hours a night earlier, so 8 hours shows his sleep recovering.",
+     "r3": "Suggests improvement. Sharing a memory of his brother and crying in front of the group is healthy grief work, and group is one of the settings that helps grieving teens.",
+     "r4": "Warning sign that needs follow-up. Handing over things that matter to him is a known suicide warning sign. The nurse follows up right away rather than treating it as simple generosity.",
+     "r5": "Warning sign that needs follow-up. Feeling like a burden to others is a suicide warning sign, and saying everyone will be better off soon suggests he may be thinking of acting. With today's other warning signs, the nurse reports it right away, because new signs like these mean his current 15-minute checks may no longer be enough.",
+     "r6": "Warning sign that needs follow-up. On Day 10 the fluoxetine has had little time to work (first effects take about 2 weeks), and the dose was raised only 2 days ago. Teens on these drugs are watched closely for exactly this reason: a burst of energy can arrive before his suicidal thinking has eased, so he may now have the drive to act on a plan he still holds. More energy, seen with giving things away and talk of not being a burden, points to higher risk, not recovery."
+    },
+    "sources": [
+     {
+      "fact": "Appetite change is a depression symptom",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:22107-22109"
+     },
+     {
+      "fact": "Teens need 8-10 h of sleep a day",
+      "cite": "Fundamentals_of_Nursing.txt:67425-67426"
+     },
+     {
+      "fact": "Grief support: validate sadness, encourage emotional expression",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:12272-12274"
+     },
+     {
+      "fact": "Teen grief interventions include group work",
+      "cite": "Psychiatric-Mental_Health_Nursing_part1.txt:12431-12466"
+     },
+     {
+      "fact": "Warning signs: giving away possessions, feeling a burden, talk of wanting to die",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:146-149"
+     },
+     {
+      "fact": "New hopelessness, agitation, withdrawal: reassess observation level at once",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:288-290"
+     },
+     {
+      "fact": "Reassess risk after medication adjustment",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:293-295"
+     },
+     {
+      "fact": "Reassess suicide risk after any medication adjustment",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:293-295"
+     },
+     {
+      "fact": "Protective factors lower but never remove risk; clients may hide intent",
+      "cite": "Clinical-Nursing-Skills.txt:45296-45301"
+     },
+     {
+      "fact": "Onset ~2 weeks for first effects; 4-6 weeks for full effect",
+      "cite": "Pharmacology.txt:21619-21629"
+     },
+     {
+      "fact": "Fluoxetine adolescent dose 10 mg/day, may increase to 20 mg/day after 1 week",
+      "cite": "Pharmacology.txt:21169-21171"
+     },
+     {
+      "fact": "Early-treatment danger: energy returns before suicidal ideation fades, raising attempt risk",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:150-154"
+     },
+     {
+      "fact": "Boxed warning: more suicidal thinking/behavior under age 24",
+      "cite": "Pharmacology.txt:21652-21656"
+     },
+     {
+      "fact": "Boxed warning especially for adolescents and young adults",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:154-155"
+     },
+     {
+      "fact": "Fluoxetine adverse effects include suicidal ideation, especially in children and adolescents",
+      "cite": "Pharmacology.txt:21247"
+     },
+     {
+      "fact": "Checks frequent and irregular for lower-risk clients",
+      "cite": "Psychiatric-Mental_Health_Nursing_part2.txt:311-314"
+     }
+    ],
+    "cjmm": "Evaluate Outcomes"
+   }
+  ],
+  "approved": "2026-12-15"
+ },
+ {
+  "id": "c3",
+  "status": "live",
+  "title": "Adult with gunshot wounds to the arm and chest",
+  "client": {
+   "age": 28,
+   "sex": "male",
+   "setting": "Emergency department (trauma room)",
+   "admitReason": "Gunshot wound to the right upper arm and two gunshot wounds to the right chest",
+   "history": "Per client: no known medical conditions, no daily medications, no prior surgeries.",
+   "allergies": "No known drug allergies"
+  },
+  "stages": [
+   {
+    "n": 1,
+    "time": "0215",
+    "label": "0215: Arrival",
+    "chart": {
+     "nursesNotes": [
+      "0205 Ambulance crew phoned ahead: adult male with gunshot wounds to the right arm and right chest, about 10 minutes out. Trauma room readied: cardiac monitor, suction, bag-mask device, oxygen, and intubation supplies at the bedside; two IV setups with 16-gauge catheters primed; blood warmer set up; blood bank asked to have type O red blood cells ready; room warmed.",
+      "0215 Arrived by ambulance. Handoff received from the ambulance crew. Gunshot wound to the right upper arm with a tourniquet already in place above it; bright red blood still flowing from the wound. Two open wounds on the right front of the chest. Skin pale and cool. Restless, keeps asking, 'Am I going to die?'",
+      "0217 Speaking in full sentences with a clear voice. Opens eyes on his own, oriented to person, place, and time, follows commands (GCS 15).",
+      "0218 Provider tightened the arm tourniquet until the bleeding stopped. Two 16-gauge IVs placed in the left arm; blood drawn and sent. Capillary refill 4 seconds."
+     ],
+     "vitals": [
+      {
+       "time": "0218",
+       "T": "36.8 C (98.2 F)",
+       "HR": 124,
+       "RR": 26,
+       "BP": "106/80",
+       "SpO2": "88% on room air",
+       "pain": "9/10 right arm and right chest"
+      }
+     ],
+     "labs": [],
+     "orders": [
+      "Oxygen 15 L/min by non-rebreather mask",
+      "Continuous cardiac monitoring and pulse oximetry",
+      "Two large-bore (16-gauge) IV lines",
+      "CBC, lactate, type and crossmatch, now",
+      "Type O red blood cells, 2 units, through blood warmer",
+      "Indwelling urinary catheter; measure hourly urine output"
+     ]
+    }
+   },
+   {
+    "n": 2,
+    "time": "0228",
+    "label": "0228: Breathing and circulation reassessed",
+    "chart": {
+     "nursesNotes": [
+      "0225 Clothing cut off for the full-body check; skin wet with blood; warm blankets placed over him. Breath sounds absent on the right; clear on the left. Right side of the chest rises less than the left. Trachea midline. Back checked: one open wound on the right upper back (exit wound) in addition to the two entry wounds on the right front of the chest. Each of the three chest wounds covered with petroleum gauze, tape on three edges and the fourth edge free, per provider order.",
+      "0227 Arm wound: no further bleeding. Still restless. Skin pale, cool, and clammy. Capillary refill 4 seconds. Indwelling urinary catheter placed at 0220 per order. First unit of type O red blood cells started through the blood warmer at 0226.",
+      "0228 Portable chest x-ray ordered; technician paged."
+     ],
+     "vitals": [
+      {
+       "time": "0228",
+       "T": "36.4 C (97.5 F)",
+       "HR": 130,
+       "RR": 28,
+       "BP": "100/78",
+       "SpO2": "93% on 15 L/min non-rebreather",
+       "pain": "8/10 right chest, 7/10 right arm"
+      }
+     ],
+     "labs": [
+      {
+       "name": "Hemoglobin",
+       "value": "13.2",
+       "unit": "g/dL",
+       "range": "14-17.4 (male)",
+       "time": "0228"
+      },
+      {
+       "name": "Lactate",
+       "value": "3.4",
+       "unit": "mmol/L",
+       "range": "Less than 2",
+       "time": "0228"
+      },
+      {
+       "name": "Type and crossmatch",
+       "value": "In progress",
+       "unit": "",
+       "range": "",
+       "time": "0228"
+      }
+     ],
+     "orders": [
+      "Portable chest x-ray",
+      "Petroleum gauze dressing taped on three sides to each open chest wound, front and back"
+     ]
+    }
+   },
+   {
+    "n": 3,
+    "time": "0240",
+    "label": "0240: Breathing worsens",
+    "chart": {
+     "nursesNotes": [
+      "0238 Client suddenly more short of breath: 'I can't get any air.' Using neck muscles to breathe. Lips bluish. Breath sounds still absent on the right. Trachea no longer midline. On reassessment, the dressing over the right back wound has come off unnoticed; client had been lying on it and it is soaked with blood. Exit wound on the right back is uncovered. Front dressings in place.",
+      "0239 First unit of red blood cells completed; second unit started through the blood warmer. Arm wound dry. Chest x-ray technician not yet arrived.",
+      "0240 Provider notified and is coming to the bedside."
+     ],
+     "vitals": [
+      {
+       "time": "0240",
+       "T": "36.0 C (96.8 F)",
+       "HR": 142,
+       "RR": 36,
+       "BP": "80/56",
+       "SpO2": "84% on 15 L/min non-rebreather",
+       "pain": "8/10 right chest"
+      }
+     ],
+     "labs": [],
+     "orders": []
+    }
+   },
+   {
+    "n": 4,
+    "time": "0245",
+    "label": "0245: Provider at the bedside",
+    "chart": {
+     "nursesNotes": [
+      "0244 Provider at the bedside, examined the client, and states the right chest needs emergency treatment now, here in the trauma room. Chest x-ray technician estimates 10 more minutes.",
+      "0245 Pulse oximeter reads 83%; waveform is weak. Right back wound still uncovered. Client is anxious and still talking in short phrases."
+     ],
+     "vitals": [
+      {
+       "time": "0245",
+       "T": "36.0 C (96.8 F)",
+       "HR": 144,
+       "RR": 38,
+       "BP": "78/54",
+       "SpO2": "83% on 15 L/min non-rebreather",
+       "pain": "8/10 right chest"
+      }
+     ],
+     "labs": [],
+     "orders": [
+      "Right chest tube insertion at the bedside, now",
+      "Continue oxygen 15 L/min by non-rebreather mask"
+     ]
+    }
+   },
+   {
+    "n": 5,
+    "time": "0300",
+    "label": "0300: After the chest tube",
+    "chart": {
+     "nursesNotes": [
+      "0246 New petroleum gauze over the back wound, tape on three edges and the fourth edge free. Chest tube insertion supplies and drainage system set up at the bedside.",
+      "0250 Right chest tube placed by the provider (sterile procedure). Nurse passed the drainage tubing; provider attached it to the tube. Drainage system on suction at the level ordered by the provider. Bloody drainage in the collection chamber; bubbling in the water-seal chamber. Client says breathing is easier.",
+      "0300 Breath sounds faint on the right. Trachea midline. All three chest wound dressings in place. Second unit of red blood cells infusing through the blood warmer; third unit ready from the blood bank. Skin cool. Rates right chest pain 7/10 and asks for pain medicine. Provider ordered IV ketamine at a pain-relief dose."
+     ],
+     "vitals": [
+      {
+       "time": "0300",
+       "T": "35.9 C (96.6 F)",
+       "HR": 112,
+       "RR": 24,
+       "BP": "98/66",
+       "SpO2": "94% on 15 L/min non-rebreather",
+       "pain": "7/10 right chest"
+      }
+     ],
+     "labs": [],
+     "orders": [
+      "Chest tube to suction at ordered level",
+      "Ketamine IV at a pain-relief dose, now",
+      "Type O red blood cells, 2 more units, through blood warmer",
+      "Vital signs, SpO2, and breath sounds every 15 minutes",
+      "Repeat CBC and lactate at 0315",
+      "Portable chest x-ray after chest tube placement"
+     ]
+    }
+   },
+   {
+    "n": 6,
+    "time": "0320",
+    "label": "0320: Reassessment",
+    "chart": {
+     "nursesNotes": [
+      "0305 Ketamine given IV per order; pain 4/10 at 0320. Third unit of red blood cells infusing through the blood warmer. Post-placement chest x-ray done; result pending.",
+      "0320 Breath sounds heard on the right, softer than the left. Trachea midline. Calm, oriented, talking in full sentences. Lips pink. Capillary refill 2 seconds. Less bubbling in the water-seal chamber than at 0250; insertion-site dressing and all three chest wound dressings dry and intact. Urine output 20 mL in the past hour."
+     ],
+     "vitals": [
+      {
+       "time": "0320",
+       "T": "35.8 C (96.4 F)",
+       "HR": 96,
+       "RR": 20,
+       "BP": "108/70",
+       "SpO2": "96% on 15 L/min non-rebreather",
+       "pain": "4/10 right chest"
+      }
+     ],
+     "labs": [
+      {
+       "name": "Hemoglobin",
+       "value": "10.1",
+       "unit": "g/dL",
+       "range": "14-17.4 (male)",
+       "time": "0315"
+      },
+      {
+       "name": "Lactate",
+       "value": "2.6",
+       "unit": "mmol/L",
+       "range": "Less than 2",
+       "time": "0315"
+      }
+     ],
+     "orders": []
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "c3-i1",
+    "stage": 1,
+    "clientNeeds": "Physiological Adaptation",
+    "difficulty": "easy",
+    "type": "matrix",
+    "scoring": "zero-one",
+    "multi": false,
+    "stem": "A 28-year-old client arrived by ambulance at 0215 with a gunshot wound to the right upper arm and two gunshot wounds to the right chest. The nurse reviews the findings from 0215 to 0218. For each finding, indicate whether it requires follow-up or does not require follow-up.",
+    "columns": [
+     {
+      "key": "c1",
+      "text": "Requires follow-up"
+     },
+     {
+      "key": "c2",
+      "text": "Does not require follow-up"
+     }
+    ],
+    "rows": [
+     {
+      "key": "r1",
+      "text": "Heart rate 124/min"
+     },
+     {
+      "key": "r2",
+      "text": "Speaking in full sentences with a clear voice"
+     },
+     {
+      "key": "r3",
+      "text": "Respiratory rate 26/min"
+     },
+     {
+      "key": "r4",
+      "text": "Capillary refill 4 seconds"
+     },
+     {
+      "key": "r5",
+      "text": "Oriented to person, place, and time; GCS 15"
+     },
+     {
+      "key": "r6",
+      "text": "SpO2 88% on room air"
+     },
+     {
+      "key": "r7",
+      "text": "Restless, keeps asking whether he is going to die"
+     },
+     {
+      "key": "r8",
+      "text": "Temperature 36.8 C (98.2 F)"
+     },
+     {
+      "key": "r9",
+      "text": "Skin pale and cool"
+     }
+    ],
+    "answer": {
+     "r1": [
+      "c1"
+     ],
+     "r2": [
+      "c2"
+     ],
+     "r3": [
+      "c1"
+     ],
+     "r4": [
+      "c1"
+     ],
+     "r5": [
+      "c2"
+     ],
+     "r6": [
+      "c1"
+     ],
+     "r7": [
+      "c1"
+     ],
+     "r8": [
+      "c2"
+     ],
+     "r9": [
+      "c1"
+     ]
+    },
+    "rationales": {
+     "r1": "Requires follow-up. A resting adult heart rate is 60 to 100/min, and his is 124. A pulse over 100 is one of the trend signs the nurse watches for in a client who is losing blood, and the heart also speeds up when part of a lung collapses. It needs to be trended with every set of vital signs.",
+     "r2": "Does not require follow-up. His clear speech tells the nurse that air is passing freely through his mouth and throat. In the ABCDE sequence the airway comes first; with his airway open, attention shifts to breathing and circulation.",
+     "r3": "Requires follow-up. At 26/min he is above the adult range of 12 to 20. Fast breathing is seen in shock from blood loss and also when a chest wound lets a lung collapse, so in this client it is a key cue.",
+     "r4": "Requires follow-up. At 4 seconds, color is slow to come back to his nail beds, which means his hands and feet are getting too little blood. In a bleeding client, this slow refill is a common sign of shock.",
+     "r5": "Does not require follow-up. He opens his eyes on his own, knows where he is, and obeys commands, earning a full GCS of 15, which is a normal result. The nurse will keep rechecking it, since falling oxygen or ongoing bleeding could lower it later.",
+     "r6": "Requires follow-up. At 88% on room air, his oxygen saturation is well below the normal floor of 95%. Two bullets have entered his right chest, and a partly collapsed lung on that side could explain the low value, so he needs the ordered high-flow oxygen now.",
+     "r7": "Requires follow-up. Fear after a shooting is understandable, but anxiety and restlessness are also among the first signs of shock from blood loss. Alongside his fast pulse and cool skin, the nurse treats this as a possible sign of poor perfusion, not only fear.",
+     "r8": "Does not require follow-up. At 36.8 C his temperature sits within the adult range of 36.4 to 37.5 C. It still gets trended, because a client in shock can lose heat, but this first value is normal.",
+     "r9": "Requires follow-up. With heavy blood loss, the vessels in the skin clamp down so that what blood is left goes to the organs he can't live without. Pale, cool skin shows this is happening."
+    },
+    "sources": [
+     {
+      "fact": "ABCDE done strictly in order; airway first for any age/cause; airway problems fixed before moving on",
+      "cite": "Medical-Surgical_Nursing.txt:70525-70537"
+     },
+     {
+      "fact": "A: patent if normal voice; unconscious -> head-tilt chin-lift; RN asks provider for artificial airway",
+      "cite": "Medical-Surgical_Nursing.txt:70542-70548"
+     },
+     {
+      "fact": "D = level of consciousness; GCS (eye, verbal, motor) most used; causes incl. hypoxia, bleeding, recent analgesics",
+      "cite": "Medical-Surgical_Nursing.txt:70597-70604"
+     },
+     {
+      "fact": "GCS range 3-15; 15 normal; 8 or less = severe head injury",
+      "cite": "Clinical-Nursing-Skills.txt:29959-29962"
+     },
+     {
+      "fact": "E: temp first (extremes may mean shock); inspect whole body incl. back, groin; warm/cool as indicated",
+      "cite": "Medical-Surgical_Nursing.txt:70610-70613"
+     },
+     {
+      "fact": "adult temp 97.5-99.5 F (36.4-37.5 C) oral; HR 60-100; RR 12-20; BP 90-120/60-80",
+      "cite": "Fundamentals_of_Nursing.txt:15269-15271"
+     },
+     {
+      "fact": "SpO2 95-100% normal; under 95% -> check hypoxia or technical error",
+      "cite": "Fundamentals_of_Nursing.txt:15546-15550"
+     },
+     {
+      "fact": "capillary refill time extended due to low vascular volume (hypovolemic shock)",
+      "cite": "Medical-Surgical_Nursing.txt:52006-52007"
+     },
+     {
+      "fact": "one of earliest signs: mental status change, usually anxiety",
+      "cite": "Medical-Surgical_Nursing.txt:51978-51980"
+     },
+     {
+      "fact": "classic: HR up, BP down, RR up, UO down, cool clammy skin (skin cool = blood shunted to vital organs)",
+      "cite": "Medical-Surgical_Nursing.txt:51980-51987"
+     },
+     {
+      "fact": "trend cues: HR >100, narrowed pulse pressure, cold pale skin, delayed cap refill, anxiety",
+      "cite": "Medical-Surgical_Nursing.txt:52247-52252"
+     },
+     {
+      "fact": "series of VS more telling than one set; report concerning trend to provider",
+      "cite": "Medical-Surgical_Nursing.txt:52243-52245"
+     },
+     {
+      "fact": "chest wall trauma lets air in; rising pressure collapses lung, cuts oxygenation/ventilation area",
+      "cite": "Medical-Surgical_Nursing.txt:20312-20315"
+     },
+     {
+      "fact": "vitals: RR up, SpO2 down, HR up",
+      "cite": "Medical-Surgical_Nursing.txt:20357-20358"
+     },
+     {
+      "fact": "Capillary refill should ideally be under 3 seconds",
+      "cite": "Medical-Surgical_Nursing.txt:70777-70782"
+     }
+    ],
+    "cjmm": "Recognize Cues"
+   },
+   {
+    "id": "c3-i2",
+    "stage": 2,
+    "clientNeeds": "Physiological Adaptation",
+    "difficulty": "medium",
+    "type": "dropdown",
+    "scoring": "zero-one",
+    "stem": "At 0228 the nurse reviews the reassessment findings and the first lab results. Complete the sentences by choosing from the lists of options.",
+    "template": "The client's absent breath sounds on the right and the smaller rise of the right side of his chest are most consistent with {{b1}}. His rising heart rate, cool and clammy skin, capillary refill of 4 seconds, restlessness, and lactate of 3.4 mmol/L are most consistent with {{b2}}.",
+    "blanks": {
+     "b1": {
+      "options": [
+       {
+        "key": "A",
+        "text": "fluid overload in both lungs from the blood transfusion"
+       },
+       {
+        "key": "B",
+        "text": "air or blood collecting in the right pleural space"
+       },
+       {
+        "key": "C",
+        "text": "a blocked upper airway"
+       },
+       {
+        "key": "D",
+        "text": "shallow breathing from chest pain"
+       }
+      ],
+      "answer": "B"
+     },
+     "b2": {
+      "options": [
+       {
+        "key": "A",
+        "text": "a normal stress response that needs no treatment"
+       },
+       {
+        "key": "B",
+        "text": "late shock that is no longer reversible"
+       },
+       {
+        "key": "C",
+        "text": "early shock from blood loss"
+       },
+       {
+        "key": "D",
+        "text": "a reaction to the blood transfusion"
+       }
+      ],
+      "answer": "C"
+     }
+    },
+    "rationales": {
+     "b1": "Two bullets entered the right chest. Air or blood that gathers between the right lung and the chest wall leaves that lung no room to open, so it moves much less air. Breath sounds lost on one side only, with that side moving less, fit this picture. The ordered chest x-ray will help show whether air, blood, or both are present, and either one can be drained with a chest tube. A is wrong: Extra fluid in the lungs would affect both sides, but his left lung is clear. Also, the right-sided findings were charted at 0225, before the first unit of blood was started at 0226. C is wrong: At 0217 he was speaking in full sentences with a clear voice, which shows his upper airway is open. A blocked upper airway would also cut off air to both lungs, not just the right one. D is wrong: Pain can make breaths shallow, but shallow breaths are still heard on both sides. Breath sounds that are absent on the right while the left stays clear point to a problem inside the right chest.",
+     "b2": "To protect the brain and heart after blood loss, his nervous system pushes his pulse up and narrows the small vessels in his skin; that is why his skin is cool, clammy, and slow to pink up. His restlessness matters too, because a brain short of blood often shows it first as agitation, and a lactate of 3.4 shows his tissues are running low on oxygen. Compensation is holding his blood pressure in range for now, so a normal pressure does not rule out early shock. This is the stage where stopping the bleeding and replacing blood can still bring him all the way back. A is wrong: Fear can speed up the heart, but it does not explain a high lactate. A lactate above 2 mmol/L shows tissues are short of oxygen and are making energy without it, and his hemoglobin of 13.2 g/dL is already below the male range of 14 to 17.4 g/dL. These findings need treatment, not watching. B is wrong: Late shock means the body can no longer be pulled back, even with full treatment. He shows none of that yet: his blood pressure is still 100/78, he was fully oriented at 0217, and his first unit of blood has only just started, so his shock can still be turned around. D is wrong: His fast heart rate, cool skin, slow capillary refill, and restlessness were already charted between 0215 and 0218, before the first unit of blood was started at 0226. A reaction to the transfusion cannot explain findings that came before it."
+    },
+    "sources": [
+     {
+      "fact": "chest wall trauma lets air in; rising pressure collapses lung, cuts oxygenation/ventilation area",
+      "cite": "Medical-Surgical_Nursing.txt:20312-20315"
+     },
+     {
+      "fact": "exam: unequal chest expansion; breath sounds decreased or absent on affected side",
+      "cite": "Medical-Surgical_Nursing.txt:20452-20455"
+     },
+     {
+      "fact": "hemothorax = blood collecting in pleural space; listed cause of relative hypovolemia",
+      "cite": "Medical-Surgical_Nursing.txt:51932-51942"
+     },
+     {
+      "fact": "chest tube indications incl. hemothorax; anything that takes up the space the lungs need to inflate is a problem",
+      "cite": "Clinical-Nursing-Skills.txt:40527-40531"
+     },
+     {
+      "fact": "early shock: SNS fight-or-flight -> epi/norepi/cortisol -> vasoconstriction, HR up, glucose up",
+      "cite": "Medical-Surgical_Nursing.txt:51575-51578"
+     },
+     {
+      "fact": "initial stage: no overt signs; anaerobic shift, lactic acid rising; maybe agitation, slight UO drop; BP normal/slightly high",
+      "cite": "Medical-Surgical_Nursing.txt:51644-51659"
+     },
+     {
+      "fact": "compensatory stage: BP low, HR high, RR normal-slightly up, temp normal, cool skin, UO down; reversible if cause fixed",
+      "cite": "Medical-Surgical_Nursing.txt:51716-51726"
+     },
+     {
+      "fact": "refractory: hypotension persists despite treatment, mottled skin, UO low-to-none; recovery unlikely",
+      "cite": "Medical-Surgical_Nursing.txt:51833-51849"
+     },
+     {
+      "fact": "early hypovolemic shock BP normal to slightly HIGH (compensation) -> low BP is NOT an early sign",
+      "cite": "Medical-Surgical_Nursing.txt:51950-51955"
+     },
+     {
+      "fact": "one of earliest signs: mental status change, usually anxiety",
+      "cite": "Medical-Surgical_Nursing.txt:51978-51980"
+     },
+     {
+      "fact": "classic: HR up, BP down, RR up, UO down, cool clammy skin (skin cool = blood shunted to vital organs)",
+      "cite": "Medical-Surgical_Nursing.txt:51980-51987"
+     },
+     {
+      "fact": "trend cues: HR >100, narrowed pulse pressure, cold pale skin, delayed cap refill, anxiety",
+      "cite": "Medical-Surgical_Nursing.txt:52247-52252"
+     },
+     {
+      "fact": "hemorrhagic shock CBC: RBC, Hgb, Hct low; may also fall from fluid dilution (H&H timing caveat only via dilution; no \"lag\" statement)",
+      "cite": "Medical-Surgical_Nursing.txt:52048-52050"
+     },
+     {
+      "fact": "lactate high (anaerobic metabolism); normal lactic acid <2 mmol/L",
+      "cite": "Medical-Surgical_Nursing.txt:51967-51968"
+     },
+     {
+      "fact": "adult Hgb normal F 12-16, M 14-17.4 g/dL; Hct 37-50%; Hct ~3x Hgb",
+      "cite": "Fundamentals_of_Nursing.txt:50612-50624"
+     },
+     {
+      "fact": "A: patent if normal voice; unconscious -> head-tilt chin-lift; RN asks provider for artificial airway",
+      "cite": "Medical-Surgical_Nursing.txt:70542-70548"
+     },
+     {
+      "fact": "adult temp 97.5-99.5 F (36.4-37.5 C) oral; HR 60-100; RR 12-20; BP 90-120/60-80",
+      "cite": "Fundamentals_of_Nursing.txt:15269-15271"
+     }
+    ],
+    "cjmm": "Analyze Cues"
+   },
+   {
+    "id": "c3-i3",
+    "stage": 3,
+    "clientNeeds": "Physiological Adaptation",
+    "difficulty": "medium",
+    "type": "dropdown-rationale",
+    "scoring": "rationale",
+    "linked": [
+     [
+      "b1",
+      "b2"
+     ]
+    ],
+    "stem": "At 0240 the nurse reassesses the client. Complete the sentence by choosing from the lists of options.",
+    "template": "The nurse's priority concern at this time is {{b1}}, as evidenced by {{b2}}.",
+    "blanks": {
+     "b1": {
+      "options": [
+       {
+        "key": "A",
+        "text": "acute pain from the chest wounds"
+       },
+       {
+        "key": "B",
+        "text": "fear and anxiety after being shot"
+       },
+       {
+        "key": "C",
+        "text": "a tension pneumothorax"
+       },
+       {
+        "key": "D",
+        "text": "fluid overload from the blood transfusion"
+       }
+      ],
+      "answer": "C"
+     },
+     "b2": {
+      "options": [
+       {
+        "key": "A",
+        "text": "pain rated 8/10 at the chest wounds"
+       },
+       {
+        "key": "B",
+        "text": "sudden air hunger, a shifted trachea, and SpO2 84%"
+       },
+       {
+        "key": "C",
+        "text": "asking at 0215 whether he was going to die"
+       },
+       {
+        "key": "D",
+        "text": "a second unit of red blood cells started 13 minutes after the first"
+       }
+      ],
+      "answer": "B"
+     }
+    },
+    "rationales": {
+     "b1": "Using the ABCs, his airway is open, so breathing is the first problem, and it is failing fast. In a few minutes he went from talking to gasping, began pulling with his neck muscles, turned blue at the lips, and dropped to 84% on high-flow oxygen while his blood pressure fell. The finding that settles it is his trachea, which no longer sits in the middle of his neck. This is a life-threatening emergency, and the x-ray technician has not even arrived yet. The air is escaping from his injured right lung into the pleural space. The back dressing that came off must be replaced, but it is a separate problem and did not cause the pressure. He is also still in shock from blood loss, yet this chest pressure lowers blood pressure too, and breathing comes before circulation. A is wrong: His pain is severe and will be treated, but pain does not threaten his breathing or circulation as fast as the pressure building in his right chest. Under the ABCs it ranks behind the breathing problem. B is wrong: He was frightened on arrival, and he deserves a calm, honest answer. But his air hunger, blue lips, and shifted trachea come from his chest, not from fear, and an emotional need never outranks a breathing emergency. D is wrong: Fluid overload would affect both lungs and would not push the trachea to one side. His breath sounds are missing on the right only, and his trachea has shifted, which points to pressure inside the right chest.",
+     "b2": "Together these show a sudden, worsening breathing problem with a shifted trachea, the finding that sets a tension pneumothorax apart from a lung that is simply collapsed. These are the cues that make this the priority. A is wrong: A pain score supports a pain problem, not a breathing emergency, and his chest pain has been 8/10 since 0228 without change. C is wrong: His question at arrival shows fear and could be offered as evidence of anxiety. It came 25 minutes earlier and says nothing about the sudden change in his breathing. D is wrong: The timing of the blood units would be offered as evidence of fluid overload. He is getting blood quickly because he is losing blood, and his chest findings are on the right side only."
+    },
+    "sources": [
+     {
+      "fact": "ABCDE done strictly in order; airway first for any age/cause; airway problems fixed before moving on",
+      "cite": "Medical-Surgical_Nursing.txt:70525-70537"
+     },
+     {
+      "fact": "B: count RR; symmetric chest rise; trachea midline; accessory muscle use",
+      "cite": "Medical-Surgical_Nursing.txt:70558-70562"
+     },
+     {
+      "fact": "tension = large air volume, major collapse, high pressure shifts heart and trachea",
+      "cite": "Medical-Surgical_Nursing.txt:20330-20333"
+     },
+     {
+      "fact": "symptoms: sudden dyspnea, cough, severe chest pain worse with movement",
+      "cite": "Medical-Surgical_Nursing.txt:20353-20355"
+     },
+     {
+      "fact": "air enters the pleural space through chest-wall trauma or a rupture of the inner (visceral) pleura; pressure collapses the lung",
+      "cite": "Medical-Surgical_Nursing.txt:20313-20314"
+     },
+     {
+      "fact": "vitals: RR up, SpO2 down, HR up",
+      "cite": "Medical-Surgical_Nursing.txt:20357-20358"
+     },
+     {
+      "fact": "exam: unequal chest expansion; breath sounds decreased or absent on affected side",
+      "cite": "Medical-Surgical_Nursing.txt:20452-20455"
+     },
+     {
+      "fact": "tension-specific signs: hypotension, cyanosis, tracheal deviation (trachea off midline)",
+      "cite": "Medical-Surgical_Nursing.txt:20361-20362"
+     },
+     {
+      "fact": "tension: treat immediately; do NOT wait for imaging",
+      "cite": "Medical-Surgical_Nursing.txt:20378-20380"
+     },
+     {
+      "fact": "priority: respiratory distress, low oxygenation; RN monitors VS, gives O2, preps for imaging/procedures",
+      "cite": "Medical-Surgical_Nursing.txt:20460-20462"
+     },
+     {
+      "fact": "tension = emergency, risk of decompensation/death; RN anticipates emergent treatment",
+      "cite": "Medical-Surgical_Nursing.txt:20464-20465"
+     },
+     {
+      "fact": "blood products used when shock is from blood loss; PRBCs/plasma for bleeding losses",
+      "cite": "Medical-Surgical_Nursing.txt:52151, 52298-52299"
+     }
+    ],
+    "cjmm": "Prioritize Hypotheses"
+   },
+   {
+    "id": "c3-i4",
+    "stage": 4,
+    "clientNeeds": "Physiological Adaptation",
+    "difficulty": "medium",
+    "type": "matrix",
+    "scoring": "zero-one",
+    "multi": false,
+    "stem": "At 0245 the provider is at the bedside and has ordered a right chest tube to be inserted now. The nurse plans care for the next few minutes. For each potential nursing action, indicate whether it is indicated, non-essential, or contraindicated for the client at this time.",
+    "columns": [
+     {
+      "key": "c1",
+      "text": "Indicated"
+     },
+     {
+      "key": "c2",
+      "text": "Non-essential"
+     },
+     {
+      "key": "c3",
+      "text": "Contraindicated"
+     }
+    ],
+    "rows": [
+     {
+      "key": "r1",
+      "text": "Set up the chest tube insertion supplies and drainage system for the provider"
+     },
+     {
+      "key": "r2",
+      "text": "Keep the non-rebreather mask at 15 L/min with the reservoir bag partly inflated"
+     },
+     {
+      "key": "r3",
+      "text": "Ask the provider to wait for the chest x-ray before treating the right chest"
+     },
+     {
+      "key": "r4",
+      "text": "Reapply a three-sided occlusive dressing to the uncovered back wound"
+     },
+     {
+      "key": "r5",
+      "text": "Tape the new back dressing down on all four sides to seal the wound completely"
+     },
+     {
+      "key": "r6",
+      "text": "Place the client in Trendelenburg position to raise his blood pressure"
+     },
+     {
+      "key": "r7",
+      "text": "Ask the client what time the shooting happened"
+     },
+     {
+      "key": "r8",
+      "text": "Ask the client when he last had a tetanus shot"
+     }
+    ],
+    "answer": {
+     "r1": [
+      "c1"
+     ],
+     "r2": [
+      "c1"
+     ],
+     "r3": [
+      "c3"
+     ],
+     "r4": [
+      "c1"
+     ],
+     "r5": [
+      "c3"
+     ],
+     "r6": [
+      "c3"
+     ],
+     "r7": [
+      "c2"
+     ],
+     "r8": [
+      "c2"
+     ]
+    },
+    "rationales": {
+     "r1": "Indicated. The provider inserts the chest tube. Getting the sterile kit and the drainage unit ready at the bedside means no time is lost, and during the procedure the nurse stays with him, watches his vital signs, and helps the provider.",
+     "r2": "Indicated. With an SpO2 of 83%, he needs the most oxygen this mask can deliver. Fifteen liters per minute is the top of its range, and keeping some oxygen in the bag means each breath draws from it rather than from room air. This continues the current order.",
+     "r3": "Contraindicated. The provider has already judged that his chest needs treatment now, and the technician is still 10 minutes away. With his SpO2 at 83% and his pressure falling, he may not have 10 minutes to give.",
+     "r4": "Indicated. Every open wound that goes into the chest gets the same cover: airtight gauze with one edge left free. His back wound has been open since its dressing came off, and covering it again is quick and does not hold up the chest tube.",
+     "r5": "Contraindicated. Sealing all four edges would trap air in his chest. With nowhere for it to go, pressure in his right chest would build again, just as it did at 0238.",
+     "r6": "Contraindicated. Tilting the head of the bed down is no longer advised for low blood pressure because it makes breathing harder, and he is already struggling to breathe.",
+     "r7": "Non-essential. The time of the injury is part of his history and will be recorded later, once the threats to his life are handled. It takes one short answer, does no harm, and changes nothing about the chest tube or his oxygen right now.",
+     "r8": "Non-essential. Asking about the last tetanus shot is part of caring for any gunshot wound, but it can wait until he is stable. It does nothing for his breathing in the next few minutes."
+    },
+    "sources": [
+     {
+      "fact": "tension: treat immediately; do NOT wait for imaging",
+      "cite": "Medical-Surgical_Nursing.txt:20378-20380"
+     },
+     {
+      "fact": "non-rebreather: 10-15 L/min, FiO2 60-80%; reservoir bag kept partly inflated",
+      "cite": "Clinical-Nursing-Skills.txt:40267-40271"
+     },
+     {
+      "fact": "priority: respiratory distress, low oxygenation; RN monitors VS, gives O2, preps for imaging/procedures",
+      "cite": "Medical-Surgical_Nursing.txt:20460-20462"
+     },
+     {
+      "fact": "tension = emergency, risk of decompensation/death; RN anticipates emergent treatment",
+      "cite": "Medical-Surgical_Nursing.txt:20464-20465"
+     },
+     {
+      "fact": "open penetrating wound or dislodged tube -> three-sided occlusive dressing",
+      "cite": "Medical-Surgical_Nursing.txt:20462-20464"
+     },
+     {
+      "fact": "material: petroleum (Vaseline) gauze or plastic; taped on 3 edges, 1 side open",
+      "cite": "Medical-Surgical_Nursing.txt:20547-20551"
+     },
+     {
+      "fact": "inhale: dressing seals, blocks air entry; exhale: pleural air exits open edge",
+      "cite": "Medical-Surgical_Nursing.txt:20552-20554"
+     },
+     {
+      "fact": "insertion: provider, sterile, bedside or OR; RN reassures, assesses often, gives pain/anxiety meds, sets up system",
+      "cite": "Clinical-Nursing-Skills.txt:40533-40536"
+     },
+     {
+      "fact": "position: supine, legs raised ~12 in; NOT Trendelenburg (impairs breathing)",
+      "cite": "Medical-Surgical_Nursing.txt:52307-52310"
+     },
+     {
+      "fact": "wound check: foreign bodies incl. clothing shreds, bullet fragments; ask last tetanus shot",
+      "cite": "Clinical-Nursing-Skills.txt:14738-14740"
+     },
+     {
+      "fact": "NOT true: Trendelenburg no longer recommended for hypotension; raises brain pressure, impairs breathing",
+      "cite": "Fundamentals_of_Nursing.txt:32725-32731"
+     },
+     {
+      "fact": "RN: rapid data, starts interventions (oxygen, CPR), follows orders; medical diagnosis = provider; scope varies by state",
+      "cite": "Fundamentals_of_Nursing.txt:26687-26691; Medical-Surgical_Nursing.txt:1130-1135"
+     },
+     {
+      "fact": "secondary survey (more detailed condition and history) follows the primary survey",
+      "cite": "Fundamentals_of_Nursing.txt:26652-26653"
+     }
+    ],
+    "cjmm": "Generate Solutions"
+   },
+   {
+    "id": "c3-i5",
+    "stage": 5,
+    "clientNeeds": "Reduction of Risk Potential",
+    "difficulty": "medium",
+    "type": "sata",
+    "scoring": "plus-minus",
+    "stem": "At 0300 the right chest tube placed for the tension pneumothorax is in, and the client is receiving blood. Which actions should the nurse take at this time? Select all that apply.",
+    "options": [
+     {
+      "key": "A",
+      "text": "Check every connection between the chest tube and the drainage system"
+     },
+     {
+      "key": "B",
+      "text": "Inspect the insertion-site dressing and note the amount and color of drainage"
+     },
+     {
+      "key": "C",
+      "text": "Turn up the suction to help the right lung reexpand faster"
+     },
+     {
+      "key": "D",
+      "text": "Notify the provider right away that the water-seal chamber is bubbling"
+     },
+     {
+      "key": "E",
+      "text": "Give the next ordered unit of red blood cells through the blood warmer once the current unit is done"
+     },
+     {
+      "key": "F",
+      "text": "Check that the back wound dressing is still in place and taped on three sides"
+     },
+     {
+      "key": "G",
+      "text": "Recheck vital signs, SpO2, and breath sounds every 15 minutes and report a worsening trend"
+     }
+    ],
+    "answer": [
+     "A",
+     "B",
+     "E",
+     "F",
+     "G"
+    ],
+    "rationales": {
+     "A": "Correct. Chest drainage works in one direction only, out of the body. A loose joint between the tube and the unit could let room air back toward the lung, so the nurse checks every connection.",
+     "B": "Correct. Routine tube care includes a look at the gauze around the tube and a record of the volume and color in the collection chamber. Because his drainage is bloody and he is still being treated for blood loss, the amount needs close tracking.",
+     "C": "Wrong. The nurse does not pick the suction level; it comes from the provider's order. Raising it to speed things up would be acting outside that order.",
+     "D": "Wrong. This tube was placed to let trapped air out of the right chest. Here, bubbles in the water seal simply show that air is coming out, which is the job the tube was placed to do. His breathing is easier, so this is not a reason to call.",
+     "E": "Correct. Two more units are ordered, and the order calls for the warmer. His temperature is already low from exposure and blood loss, and unwarmed blood would cool him further.",
+     "F": "Correct. The back dressing slipped off once already while he lay on it. The nurse confirms it still covers the hole and still has one free edge. If it slips again while he lies on it, the back wound is open once more, so checking it is part of every reassessment.",
+     "G": "Correct. These checks are ordered every 15 minutes. The nurse compares each set with the last one. A climbing heart rate, a falling SpO2, or breath sounds fading again on the right gets called to the provider at once."
+    },
+    "sources": [
+     {
+      "fact": "open penetrating wound or dislodged tube -> three-sided occlusive dressing",
+      "cite": "Medical-Surgical_Nursing.txt:20462-20464"
+     },
+     {
+      "fact": "material: petroleum (Vaseline) gauze or plastic; taped on 3 edges, 1 side open",
+      "cite": "Medical-Surgical_Nursing.txt:20547-20551"
+     },
+     {
+      "fact": "inhale: dressing seals, blocks air entry; exhale: pleural air exits open edge",
+      "cite": "Medical-Surgical_Nursing.txt:20552-20554"
+     },
+     {
+      "fact": "insertion: provider, sterile, bedside or OR; RN reassures, assesses often, gives pain/anxiety meds, sets up system",
+      "cite": "Clinical-Nursing-Skills.txt:40533-40536"
+     },
+     {
+      "fact": "chest tube drains air, fluid, or blood; lung reexpands, oxygenation improves",
+      "cite": "Medical-Surgical_Nursing.txt:20514-20515"
+     },
+     {
+      "fact": "drainage unit one-way only: out of body, nothing back in",
+      "cite": "Medical-Surgical_Nursing.txt:20518-20521"
+     },
+     {
+      "fact": "suction amount set by provider order, not nurse choice",
+      "cite": "Medical-Surgical_Nursing.txt:20521-20522"
+     },
+     {
+      "fact": "water seal bubbling expected when draining pneumothorax air",
+      "cite": "Medical-Surgical_Nursing.txt:20536-20539"
+     },
+     {
+      "fact": "bubbling NOT expected when draining fluid only; may mean system break",
+      "cite": "Medical-Surgical_Nursing.txt:20539-20541"
+     },
+     {
+      "fact": "RN checks secure tube-device connection, output, insertion-site dressing",
+      "cite": "Medical-Surgical_Nursing.txt:20469-20471"
+     },
+     {
+      "fact": "improvement: better oxygenation, lung reexpansion; monitor SpO2, O2 need, lung sounds, repeat imaging",
+      "cite": "Medical-Surgical_Nursing.txt:20474-20478"
+     },
+     {
+      "fact": "series of VS more telling than one set; report concerning trend to provider",
+      "cite": "Medical-Surgical_Nursing.txt:52243-52245"
+     },
+     {
+      "fact": "blood products used when shock is from blood loss; PRBCs/plasma for bleeding losses",
+      "cite": "Medical-Surgical_Nursing.txt:52151, 52298-52299"
+     },
+     {
+      "fact": "multiple units: cold blood -> hypothermia; blood warmers used \"at some institutions\"",
+      "cite": "Medical-Surgical_Nursing.txt:52183-52185"
+     },
+     {
+      "fact": "keep pt warm; cold pt more prone to acidosis",
+      "cite": "Medical-Surgical_Nursing.txt:52315"
+     },
+     {
+      "fact": "adult temp 97.5-99.5 F (36.4-37.5 C) oral; HR 60-100; RR 12-20; BP 90-120/60-80",
+      "cite": "Fundamentals_of_Nursing.txt:15269-15271"
+     },
+     {
+      "fact": "E: inspect whole body; warming measures if indicated",
+      "cite": "Medical-Surgical_Nursing.txt:70610-70613"
+     }
+    ],
+    "cjmm": "Take Action"
+   },
+   {
+    "id": "c3-i6",
+    "stage": 6,
+    "clientNeeds": "Physiological Adaptation",
+    "difficulty": "medium",
+    "type": "matrix",
+    "scoring": "zero-one",
+    "multi": false,
+    "stem": "At 0320 the nurse evaluates the client's response to the chest tube, the blood transfusion, and warming. The nurse is looking for four things: SpO2 back in the normal range, air moving in the right lung again, enough blood reaching his organs, and a body temperature back in the normal range. For each finding from 0315 to 0320, indicate whether it shows improvement or needs follow-up.",
+    "columns": [
+     {
+      "key": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "key": "c2",
+      "text": "Needs follow-up"
+     }
+    ],
+    "rows": [
+     {
+      "key": "r1",
+      "text": "SpO2 96% on non-rebreather, up from 83%"
+     },
+     {
+      "key": "r2",
+      "text": "Urine output 20 mL in the past hour"
+     },
+     {
+      "key": "r3",
+      "text": "Breath sounds heard on the right, where they had been absent"
+     },
+     {
+      "key": "r4",
+      "text": "Temperature 35.8 C (96.4 F)"
+     },
+     {
+      "key": "r5",
+      "text": "Trachea midline"
+     },
+     {
+      "key": "r6",
+      "text": "Heart rate 96/min"
+     },
+     {
+      "key": "r7",
+      "text": "Hemoglobin 10.1 g/dL"
+     },
+     {
+      "key": "r8",
+      "text": "Less bubbling in the water-seal chamber than at 0250"
+     }
+    ],
+    "answer": {
+     "r1": [
+      "c1"
+     ],
+     "r2": [
+      "c2"
+     ],
+     "r3": [
+      "c1"
+     ],
+     "r4": [
+      "c2"
+     ],
+     "r5": [
+      "c1"
+     ],
+     "r6": [
+      "c1"
+     ],
+     "r7": [
+      "c2"
+     ],
+     "r8": [
+      "c1"
+     ]
+    },
+    "rationales": {
+     "r1": "Shows improvement. His SpO2 has climbed from 83% before the chest tube to 96%, inside the normal range of 95% to 100%. Better oxygenation is one sign the lung is filling again.",
+     "r2": "Needs follow-up. His kidneys made only 20 mL in the past hour. They need to put out at least 30 mL each hour before the nurse can count them as well supplied with blood, so the perfusion goal is not met and the nurse reports it.",
+     "r3": "Shows improvement. Breath sounds returning on the right show the lung is reexpanding now that the trapped air is draining. They are still softer than on the left, so the nurse keeps listening at each check.",
+     "r4": "Needs follow-up. His temperature has dropped at almost every check since arrival and is now below the adult range of 36.4 to 37.5 C. Blood loss and lying uncovered and wet during the full-body check have cooled him. Cooling also feeds acid buildup in the blood, so warming continues and his temperature is checked closely.",
+     "r5": "Shows improvement. Before the chest tube his trachea had shifted off midline from the pressure in the right chest. A midline trachea shows that pressure has been relieved.",
+     "r6": "Shows improvement. His heart rate has come down from 144 to 96, back inside the 60 to 100 range. A heart rate in that range is one sign that treatment for blood loss is working.",
+     "r7": "Needs follow-up. His hemoglobin has fallen from 13.2 to 10.1 g/dL even though he is receiving blood, and it is well below the male range of 14 to 17.4 g/dL. Along with the bloody chest tube drainage, this suggests he is still losing blood, so the nurse reports it.",
+     "r8": "Shows improvement. Fewer bubbles mean less air is leaving the right chest, which is what happens as the lung seals and the air pocket shrinks. Compared with 0250, the drop fits a healing lung; the dressings are dry and breath sounds are back, so a blocked tube is unlikely."
+    },
+    "sources": [
+     {
+      "fact": "tension = large air volume, major collapse, high pressure shifts heart and trachea",
+      "cite": "Medical-Surgical_Nursing.txt:20330-20333"
+     },
+     {
+      "fact": "tension-specific signs: hypotension, cyanosis, tracheal deviation (trachea off midline)",
+      "cite": "Medical-Surgical_Nursing.txt:20361-20362"
+     },
+     {
+      "fact": "chest tube drains air, fluid, or blood; lung reexpands, oxygenation improves",
+      "cite": "Medical-Surgical_Nursing.txt:20514-20515"
+     },
+     {
+      "fact": "improvement: better oxygenation, lung reexpansion; monitor SpO2, O2 need, lung sounds, repeat imaging",
+      "cite": "Medical-Surgical_Nursing.txt:20474-20478"
+     },
+     {
+      "fact": "resolving pneumothorax -> less air output in drainage system",
+      "cite": "Medical-Surgical_Nursing.txt:20478-20479"
+     },
+     {
+      "fact": "progressive: UO <30 mL/hr, BUN + Cr up; recovery still possible if timely treatment",
+      "cite": "Medical-Surgical_Nursing.txt:51763-51766"
+     },
+     {
+      "fact": "UO 30 mL/hr = adequate kidney perfusion; advanced shock UO <=30 mL/hr",
+      "cite": "Medical-Surgical_Nursing.txt:52008-52010, 52034"
+     },
+     {
+      "fact": "hemorrhagic shock CBC: RBC, Hgb, Hct low; may also fall from fluid dilution (H&H timing caveat only via dilution; no \"lag\" statement)",
+      "cite": "Medical-Surgical_Nursing.txt:52048-52050"
+     },
+     {
+      "fact": "adult Hgb normal F 12-16, M 14-17.4 g/dL; Hct 37-50%; Hct ~3x Hgb",
+      "cite": "Fundamentals_of_Nursing.txt:50612-50624"
+     },
+     {
+      "fact": "keep pt warm; cold pt more prone to acidosis",
+      "cite": "Medical-Surgical_Nursing.txt:52315"
+     },
+     {
+      "fact": "response cues: UO >=30 mL/hr, peripheral pulses present, HR 60-100, normal LOC, less anxiety (SBP wording \"20 mmHg from baseline\" garbled)",
+      "cite": "Medical-Surgical_Nursing.txt:52322-52331"
+     },
+     {
+      "fact": "E: temp first (extremes may mean shock); inspect whole body incl. back, groin; warm/cool as indicated",
+      "cite": "Medical-Surgical_Nursing.txt:70610-70613"
+     },
+     {
+      "fact": "adult temp 97.5-99.5 F (36.4-37.5 C) oral; HR 60-100; RR 12-20; BP 90-120/60-80",
+      "cite": "Fundamentals_of_Nursing.txt:15269-15271"
+     },
+     {
+      "fact": "SpO2 95-100% normal; under 95% -> check hypoxia or technical error",
+      "cite": "Fundamentals_of_Nursing.txt:15546-15550"
+     }
+    ],
+    "cjmm": "Evaluate Outcomes"
+   }
+  ],
+  "approved": "2026-12-16"
+ }
+]
