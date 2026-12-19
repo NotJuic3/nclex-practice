@@ -145,7 +145,7 @@ select{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid va
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;color:var(--mute);margin-bottom:12px}
 .prog{height:8px;background:var(--line);border-radius:4px;margin-bottom:16px;overflow:hidden}.prog i{display:block;height:100%;background:var(--teal2);transition:width .3s}
 .segs{display:flex;gap:4px;margin-bottom:16px}.segs i{flex:1;height:8px;border-radius:4px;background:var(--line)}
-.segs i.d{background:var(--teal2)}.segs i.ok{background:var(--goodedge)}.segs i.bad{background:var(--badedge)}.segs i.pt{background:#e0a800}.segs i.now{background:var(--ink)}
+.segs i.d{--m:var(--teal2)}.segs i.ok{--m:var(--goodedge)}.segs i.bad{--m:var(--badedge)}.segs i.pt{--m:#e0a800}.segs i.now{--m:var(--ink)}.segs i:is(.d,.ok,.bad,.pt,.now){background:var(--m)}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px 3px 8px;border-radius:999px;background:light-dark(#f0f2f5,#232d32);margin:0 0 10px}
 .pill::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
 .stem{font-size:19px;line-height:1.5;margin:0 0 18px}
@@ -171,7 +171,22 @@ div.opt{cursor:default}
 .verdict.ok{color:var(--good);background:var(--goodbg);border-color:var(--goodedge)}
 .verdict.bad{color:var(--coral);background:var(--coralbg);border-color:var(--badedge)}
 .verdict.sm{font-size:17px;padding:8px 12px}
-@media(prefers-reduced-motion:no-preference){.verdict.pop{animation:pop .28s ease-out}@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:none;opacity:1}}}
+/* MOTION: small and useful only, all inside no-preference so "Reduce motion" on the phone turns every one off.
+   - tap an option: it presses down like the buttons, and its letter box pops once when it becomes selected
+   - graded (answers-as-you-go only): verdict fades up, a wrong pick gives one small shake, the right answer's
+     green fades in. Scoped to #opts.graded so opening an item in the review list doesn't replay it.
+   - progress: the segment for the question you just answered fills left to right; the long bar slides
+   - results: numbers in the monitor strip count up (JS, countUp) and category bars grow from zero */
+@media(prefers-reduced-motion:no-preference){
+ .verdict.pop{animation:pop .28s ease-out}@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:none;opacity:1}}
+ .opt{transition:transform .08s,border-color .15s,background-color .15s}
+ button.opt:active{transform:translateY(2px)}
+ .opt[aria-pressed=true] .k{animation:tick .2s ease-out}@keyframes tick{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:none}}
+ #opts.graded .opt.bad{animation:nudge .32s ease-in-out}@keyframes nudge{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+ #opts.graded .opt.ok,#opts.graded .opt.miss{animation:okfade .45s ease-out}@keyframes okfade{from{background-color:var(--sheet);border-color:var(--edge)}}
+ .segs i.just{background:linear-gradient(var(--m),var(--m)) left/0 100% no-repeat var(--line);animation:segfill .4s ease-out .05s forwards}@keyframes segfill{to{background-size:100% 100%}}
+ .grow .cbar i{animation:grow .6s cubic-bezier(.2,.7,.3,1) both}@keyframes grow{from{width:0}}
+}
 .note{font-size:15px;padding:10px 14px;border-left:4px solid var(--teal2);background:var(--tealbg);border-radius:0 10px 10px 0;margin:10px 0}
 details{margin-top:12px;font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--teal2);font-weight:700}
 details ul{margin:4px 0;padding-left:20px}details li{margin-bottom:6px}details li em{color:var(--mute);font-style:normal;display:block}
@@ -313,14 +328,29 @@ function greeting(first){ const h = new Date().getHours(), n = S.count;
   return h < 5 ? `Still up? Let's get ${n} in.` : h < 12 ? `Morning. Let's get ${n} in.` : h < 17 ? `Afternoon. Let's get ${n} in.` : `Evening. Let's get ${n} in.`; }
 // Progress across the top of a question: one segment per question for short sets, a bar for long ones.
 // marks: per answered question 'ok' | 'bad' | 'pt' (only when answers are shown as you go), else 'd'.
+// Moving one step forward animates: the bar starts at the old width (slideProg moves it on), or the segment just
+// answered gets "just" so CSS fills it. Any other jump (new set, resume) draws straight away.
+let lastProg = null;
 function progress(i, n, marks = []){
-  if (n > 20) return `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}" aria-label="Progress"><i style="width:${100*i/n}%"></i></div>`;
-  return `<div class="segs" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}" aria-label="Question ${i+1} of ${n}">${Array.from({length:n}, (_, j) => `<i class="${j < i ? (marks[j] || 'd') : j === i ? 'now' : ''}"></i>`).join('')}</div>`;
+  const step = lastProg && lastProg.n === n && lastProg.i === i - 1; lastProg = {i, n};
+  if (n > 20) return `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}" aria-label="Progress"><i style="width:${100*(step ? i-1 : i)/n}%" data-to="${100*i/n}"></i></div>`;
+  return `<div class="segs" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}" aria-label="Question ${i+1} of ${n}">${Array.from({length:n}, (_, j) => `<i class="${j < i ? (marks[j] || 'd') + (step && j === i-1 ? ' just' : '') : j === i ? 'now' : ''}"></i>`).join('')}</div>`;
+}
+// Call after the screen is in the page. Two frames so the browser paints the old width before the transition.
+function slideProg(){ const b = app.querySelector('.prog i[data-to]'); if (b) requestAnimationFrame(() => requestAnimationFrame(() => b.style.width = b.dataset.to + '%')); }
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Results: score and points in the monitor strip count up from 0 (about 0.7 s). Streak, time, rank "…" and blanks don't.
+function countUp(){
+  if (calm()) return;
+  head.querySelectorAll('.mon>div').forEach(c => { if (/streak/i.test(c.querySelector('.ml').textContent)) return; const b = c.querySelector('b'), t = b.firstChild; if (!t || t.nodeType !== 3 || !/^\d+(\.\d+)?$/.test(t.data)) return;
+    const end = +t.data, dp = (t.data.split('.')[1] || '').length, t0 = performance.now(); if (!end) return;
+    const f = now => { const k = Math.min(1, (now - t0) / 700); t.data = (end * (1 - Math.pow(1 - k, 3))).toFixed(dp); if (k < 1) requestAnimationFrame(f); else t.data = end.toFixed(dp); };
+    t.data = (0).toFixed(dp); requestAnimationFrame(f); });
 }
 const markOf = x => x.ok ? 'ok' : x.sc.partial ? 'pt' : 'bad';
 
 // ---- Anonymous answer log (see supabase/README.md). Off when config.js is blank or the player turns it off.
-const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.5';
+const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.6';
 const logReady = () => !!(LOG.url && LOG.key);
 const logOn = () => logReady() && S.share !== false;
 function deviceId(){
@@ -488,6 +518,7 @@ function showQ(){
   $('#sub').onclick = () => submit(q, [...picked].sort());
   $('#quit').onclick = () => run.done.length ? summary() : home();
   $('#flag').onclick = () => report(q);
+  slideProg();
 }
 // Scores one answer, logs it, and adds it to this browser's history (stats, streak, "Retry missed").
 // Practice and mock both use it, so every mode counts the same way.
@@ -507,13 +538,13 @@ function submit(q, pick){
   run.done.push({q, pick, ok, sc});
   if (!run.instant) return next();
   app.querySelectorAll('.opt').forEach(b => b.disabled = true);
-  $('#opts').innerHTML = optsReveal(q, pick);
+  $('#opts').innerHTML = optsReveal(q, pick); $('#opts').classList.add('graded');
   // Verdict goes ABOVE the options so the result is read before the option colours.
   $('#verd').innerHTML = `<p class="verdict pop ${ok?'ok':'bad'}" role="status">${ok ? ICON.check : sc.partial ? ICON.half : ICON.x}${verdict(sc)}</p>${recap(q, pick)}${q.type==='sata'?`<p class="meta" style="margin:-8px 0 12px">${SATA_RULE}</p>`:''}`;
   $('#after').innerHTML = extras(q);
   const last = run.i === run.qs.length-1;
   $('#sub').textContent = last ? 'See summary' : 'Next question'; $('#sub').disabled = false; $('#sub').onclick = next;
-  $('#verd').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  $('#verd').scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block:'start'});
 }
 function next(){ run.i++; run.i < run.qs.length ? showQ() : summary(); }
 function optsReveal(q, pick){
@@ -538,11 +569,11 @@ function summary(){
   for (const x of d) { const c = cats[x.q.clientNeeds] ||= {n:0,r:0}; c.n++; c.r += x.sc.frac; }
   header(pct(pts,d.length) >= 80 ? 'Nice set.' : 'Set done.', '', monitor([{l:'Score', v:pct(pts,d.length), u:'%', t:`${fmt(pts)} of ${d.length}`, k:'y'},
     {l:'Fully right', v:full, t:`of ${d.length}${part ? ` · ${part} part` : ''}`, k:'c'}, {l:'Streak', v:streak(), u:'d', t:'keep it going', k:'g'}]));
-  app.innerHTML = `<section class="sheet">${part ? '<p class="empty" style="margin:0 0 10px;font-size:15px">Partly right select-all answers earn part of a point.</p>' : ''}
+  app.innerHTML = `<section class="sheet grow">${part ? '<p class="empty" style="margin:0 0 10px;font-size:15px">Partly right select-all answers earn part of a point.</p>' : ''}
     <h2>By category</h2>${Object.entries(cats).sort((a,b) => a[1].r/a[1].n - b[1].r/b[1].n).map(([c,v]) => catRow(c, v.r, v.n, {flags:false})).join('')}
     <div class="row"><button class="btn pri" id="again">Practice again</button>${d.some(x=>!x.ok)?'<button class="btn" id="redo">Retry the ones I missed</button>':''}<button class="btn ghost" id="home">Home</button></div><p style="margin:14px 0 0"><button class="link" data-fb>Send feedback about the app</button></p></section>
    ${reviewList(d)}`;
-  bindReview(d);
+  bindReview(d); countUp();
   $('#again').onclick = () => start(pool());
   if ($('#redo')) $('#redo').onclick = () => start(d.filter(x => !x.ok).map(x => x.q), 'retry');
   $('#home').onclick = home;
@@ -567,7 +598,7 @@ function bindReview(d){
       box.querySelector('[data-f]').onclick = () => report(x.q);
       const n = box.querySelector('[data-nm]'); if (n) n.onclick = () => openRev(+n.dataset.nm, true); }
     box.hidden = !open; b.setAttribute('aria-expanded', open);
-    if (scroll || open) b.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    if (scroll || open) b.scrollIntoView({block:'start', behavior: calm() ? 'auto' : 'smooth'});
   };
   app.querySelectorAll('.rev>button').forEach(b => b.onclick = () => openRev(+b.dataset.i));
   app.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => {
@@ -682,7 +713,7 @@ function mockQ(){
   };
   if ($('#mpz')) $('#mpz').onclick = () => { m.pausedAt = Date.now(); m.everPaused = true; save(); mockPaused(); };
   $('#mend').onclick = confirmEnd;
-  startTick();
+  startTick(); slideProg();
 }
 function mockPaused(){
   stopTick(); const m = S.mock;
@@ -720,14 +751,14 @@ function mockResults(d, rec){
   header('Mock results', `${esc(M.SIZES[rec.size].label)}${part ? ` · ${part} partly right` : ''}${skip ? ` · ${skip} not answered` : ''}`,
     monitor([{l:'Score', v:rec.pct, u:'%', t:`${rec.pts} of ${d.length}`, k:'y'}, {l:'Fully right', v:full, t:`of ${d.length}`, k:'c'},
       {l:'Time used', v:clock(rec.usedMs), t:`of ${clock(rec.limitMs)}`, k:'g'}]));
-  app.innerHTML = `<section class="sheet">${ending ? `<p class="empty" style="margin:0;font-size:15px">${ending}</p>` : ''}
+  app.innerHTML = `<section class="sheet grow">${ending ? `<p class="empty" style="margin:0;font-size:15px">${ending}</p>` : ''}
     <p class="note" id="chbonus" hidden></p>
     ${rec.paused ? '<p class="note">You paused the clock during this mock, so your time is not exam-like.</p>' : ''}
     <p class="note">This is a practice score, not a pass/fail prediction. The real NCLEX adapts to each test taker and isn't scored as a percentage. This mock also had no Next Gen case studies.</p>
     <h2 style="margin-top:16px">By category</h2><p class="empty" style="margin:0;font-size:15px">Weakest first.</p>${Object.entries(cats).sort((a,b) => a[1].r/a[1].n - b[1].r/b[1].n).map(([c,v]) => catRow(c, v.r, v.n, {flags:false})).join('')}
     <div class="row">${d.some(x => !x.ok) ? '<button class="btn pri" id="redo">Practice the ones I missed</button>' : ''}<button class="btn ghost" id="home">Home</button></div><p style="margin:14px 0 0"><button class="link" data-fb>Send feedback about the app</button></p></section>
    ${reviewList(d)}`;
-  bindReview(d);
+  bindReview(d); countUp();
   if ($('#redo')) $('#redo').onclick = () => start(d.filter(x => !x.ok).map(x => x.q), 'retry');
   $('#home').onclick = home;
   window.scrollTo(0,0);
@@ -876,6 +907,7 @@ function chQ(w, qs, q, done){
   };
   $('#quit').onclick = home;
   $('#flag').onclick = () => report(q);
+  slideProg();
 }
 function chResults(w){
   const qs = chQs(w), got = new Map((w.answers || []).map(a => [a.id, a]));
@@ -893,7 +925,7 @@ function chResults(w){
     <p id="chsm" class="empty" style="font-size:15px"></p>
     <p class="empty" style="font-size:15px;margin:4px 0 0">A new set of 20 starts Monday. Until then, the rationales are below.</p></section>
    ${reviewList(d)}`;
-  bindReview(d);
+  bindReview(d); countUp();
   $('#chb').onclick = () => chBoard('week'); $('#home').onclick = home;
   // Rank for the monitor strip: one extra board call. Left as "…" if the server can't be reached.
   chCall('challenge_board', {p_code: S.ch.code, p_scope: 'week'}).then(b => { const me = (b.rows || []).find(r => r.me), cells = head.querySelectorAll('.mon>div');
