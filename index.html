@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shift Ready · NCLEX practice</title>
+<title>Shift Ready · Always free NCLEX practice</title>
+<meta name="description" content="Shift Ready: always free NCLEX-RN practice questions with rationales, a timed mock NCLEX, Next Gen case studies and a weekly class challenge. No sign-up.">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1416" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,6 +40,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.01em}
 .brand{display:flex;gap:9px;align-items:center;font:800 20px/1 var(--disp);color:var(--teal2);background:none;border:0;padding:0;margin:0;min-height:44px;cursor:pointer;border-radius:10px;text-align:left}
 .brand i{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
 .brand i svg{display:block}
+.bname{display:flex;flex-direction:column;gap:3px}
+.tagline{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:13px;font-weight:700;line-height:1;color:var(--mute)}
 body:not([data-scr=home]) #aboutbtn{display:none}
 h1{font-size:clamp(28px,7.4vw,38px);line-height:1.08;margin:10px 0 4px;text-wrap:balance}
 h2{font-size:20px;line-height:1.2;margin:0 0 10px}
@@ -241,7 +244,7 @@ footer a{color:var(--teal2)}
 </head>
 <body>
 <header class="band"><div class="in">
- <div class="brandrow"><button type="button" class="brand" id="homebtn" aria-label="Shift Ready, go to the home page" title="Home"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span id="appname">Shift Ready</span></button><button class="link" id="aboutbtn" hidden>About</button></div>
+ <div class="brandrow"><button type="button" class="brand" id="homebtn" aria-label="Shift Ready, always free NCLEX practice. Go to the home page" title="Home"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span class="bname"><span id="appname">Shift Ready</span><small class="tagline">Always free NCLEX practice</small></span></button><button class="link" id="aboutbtn" hidden>About</button></div>
  <div id="head"><h1>Loading questions…</h1></div>
 </div></header>
 <main class="wrap" id="app"></main>
@@ -350,7 +353,7 @@ function countUp(){
 const markOf = x => x.ok ? 'ok' : x.sc.partial ? 'pt' : 'bad';
 
 // ---- Anonymous answer log (see supabase/README.md). Off when config.js is blank or the player turns it off.
-const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.7';
+const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.8';
 const logReady = () => !!(LOG.url && LOG.key);
 const logOn = () => logReady() && S.share !== false;
 function deviceId(){
