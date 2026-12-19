@@ -36,7 +36,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.01em}
 .band{padding:18px max(4vw,16px) 0}
 .band .in{max-width:680px;margin:0 auto}
 .brandrow{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
-.brand{display:flex;gap:9px;align-items:center;font:800 20px/1 var(--disp);color:var(--teal2)}
+.brand{display:flex;gap:9px;align-items:center;font:800 20px/1 var(--disp);color:var(--teal2);background:none;border:0;padding:0;margin:0;min-height:44px;cursor:pointer;border-radius:10px;text-align:left}
 .brand i{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
 .brand i svg{display:block}
 body:not([data-scr=home]) #aboutbtn{display:none}
@@ -241,7 +241,7 @@ footer a{color:var(--teal2)}
 </head>
 <body>
 <header class="band"><div class="in">
- <div class="brandrow"><span class="brand"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span id="appname">Shift Ready</span></span><button class="link" id="aboutbtn" hidden>About</button></div>
+ <div class="brandrow"><button type="button" class="brand" id="homebtn" aria-label="Shift Ready, go to the home page" title="Home"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span id="appname">Shift Ready</span></button><button class="link" id="aboutbtn" hidden>About</button></div>
  <div id="head"><h1>Loading questions…</h1></div>
 </div></header>
 <main class="wrap" id="app"></main>
@@ -350,7 +350,7 @@ function countUp(){
 const markOf = x => x.ok ? 'ok' : x.sc.partial ? 'pt' : 'bad';
 
 // ---- Anonymous answer log (see supabase/README.md). Off when config.js is blank or the player turns it off.
-const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.6';
+const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.7';
 const logReady = () => !!(LOG.url && LOG.key);
 const logOn = () => logReady() && S.share !== false;
 function deviceId(){
@@ -495,6 +495,7 @@ function verdict(sc){ return sc.full ? 'Correct' : sc.partial ? `Partly right: $
 function showQ(){
   const q = run.qs[run.i], picked = new Set(); window.scrollTo(0,0); run.shown = Date.now(); run.conf = null;
   header(`Question ${run.i+1} of ${run.qs.length}`, run.instant ? "Answers shown after each question" : "Answers and rationales at the end");
+  document.body.dataset.scr = 'set';
   app.innerHTML = `<section class="sheet ${q.type==='sata'?'sata-q':''}">
     ${progress(run.i, run.qs.length, run.instant ? run.done.map(markOf) : [])}
     <span class="pill" style="--c:${catOf(q.clientNeeds).c}">${esc(catOf(q.clientNeeds).s)}</span>
@@ -687,6 +688,7 @@ function mockQ(){
   const i = m.answers.length; if (i >= m.ids.length) return finishMock('done');
   const q = byId(m.ids[i]), picked = new Set(); let conf = null; m.shown = Date.now(); save(); window.scrollTo(0,0);
   header('Mock NCLEX', `Question ${i+1} of ${m.ids.length}`, timerHTML(m));
+  document.body.dataset.scr = 'mock';
   app.innerHTML = `<section class="sheet ${q.type==='sata'?'sata-q':''}">
     ${progress(i, m.ids.length)}
     <p class="stem">${esc(q.stem)}</p>${q.type==='sata'?'<p class="sata">Select all that apply.</p>':''}
@@ -732,6 +734,32 @@ function confirmEnd(){
   $('#dend').onclick = () => { dlg.close(); finishMock('ended'); };
   $('#dkeep').onclick = () => dlg.close();
 }
+// The Shift Ready logo goes home. Challenge answers and case studies save as you go, and the mock is
+// saved after every answer, so only two screens ask first: a practice set with answers (it isn't saved,
+// leaving skips its results) and a mock with a running clock (the clock keeps going while away).
+function goHome(){
+  const scr = document.body.dataset.scr;
+  if (scr === 'home') return window.scrollTo(0,0);
+  const ask = (title, body, btns) => { dlg.innerHTML = `<h2>${title}</h2><p>${body}</p><div class="row">${btns}</div>`; dlg.showModal(); $('#dkeep').onclick = () => dlg.close(); };
+  if (scr === 'set' && run && run.done.length) {
+    const n = run.done.length;
+    ask('Leave this practice set?', `Your ${n} answer${n==1?' is':'s are'} already saved to your stats. Leaving skips the rest of the set${run.instant ? '' : ' and its rationales'}. See results now to review what you've answered.`,
+      `<button class="btn pri" id="dkeep">Keep going</button><button class="btn ghost" id="dres">See results now</button><button class="btn ghost" id="dhome">Leave set</button>`);
+    $('#dres').onclick = () => { dlg.close(); summary(); };
+    $('#dhome').onclick = () => { dlg.close(); home(); };
+    return;
+  }
+  if (scr === 'mock' && S.mock && !S.mock.pausedAt) {
+    const m = S.mock;
+    ask('Leave the mock for now?', `Your mock is saved and you can resume it from the home page. ${m.canPause ? 'You can pause the clock while you\'re away.' : 'The clock keeps running while you\'re away, like the real exam.'}`,
+      `<button class="btn pri" id="dkeep">Keep going</button>${m.canPause ? '<button class="btn ghost" id="dpz">Pause and go home</button>' : ''}<button class="btn ghost" id="dhome">Go home</button>`);
+    if ($('#dpz')) $('#dpz').onclick = () => { dlg.close(); m.pausedAt = Date.now(); m.everPaused = true; save(); home(); };
+    $('#dhome').onclick = () => { dlg.close(); home(); };
+    return;
+  }
+  home();
+}
+$('#homebtn').onclick = goHome;
 function finishMock(end){
   stopTick(); const m = S.mock; if (!m) return home();
   const now = Date.now(), d = [];
