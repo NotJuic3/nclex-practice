@@ -19,7 +19,7 @@ It's made by a student, for students. I'm studying for the same NCLEX you are. T
 
 It fits in the gaps. It works on your phone with no login, so you can answer a few questions on a break at clinicals, taking the bus, or before bed.
 
-You can check every answer agaist verifed sources. After you answer, tap "Sources" to see where each fact came from: free OpenStax nursing textbooks, FDA drug labels, and the official NCLEX test plan. You don't have to take my word for it.
+You can check every answer against verified sources. After you answer, tap "Sources" to see where each fact came from: free OpenStax nursing textbooks, FDA drug labels, and the official NCLEX test plan. You don't have to take my word for it.
 
 And I'm open about how it's made, specifically my role vs AI's. The next two sections show exactly how, including the mistakes we caught and fixed.`},
 
@@ -47,7 +47,7 @@ Case studies get even more of my time. I write the patient's story, and I approv
 
 If you're right, I fix the question or pull it from the bank. A fix goes through the same checks as a new question, so a correction doesn't sneak in a new mistake.
 
-If you leave answer sharing on, your anonymous answers also show me which questions are too easy, too hard, or might have the wrong answer key. You can turn it off any time. (But it helps me a ton if you don't)`},
+If you leave answer sharing on, your anonymous answers also show me which questions are too easy, too hard, or might have the wrong answer key. You can turn it off any time. (But it helps me a ton if you don't.)`},
 
   // DRAFT (Claude, 2026-12-20). Owen to rewrite: these are his habits and his lesson.
   {heading: "How to use AI well (what I learned)", text: `A lot of people worry that AI makes students lazy or teaches wrong information. Both can happen. Here are the habits that made this project work, and they work for studying too.
