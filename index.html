@@ -251,6 +251,19 @@ footer a{color:var(--teal2)}
 .rules{padding-left:20px;margin:6px 0 10px}.rules li{margin-bottom:8px}
 .past{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:15px}.past b{font:600 15px var(--mono)}
 .about h2{margin-top:22px}.about h2:first-child{margin-top:0}
+.about h2{scroll-margin-top:16px}
+.toc{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 6px;padding:0 0 12px;border-bottom:1.5px solid var(--line)}
+.toc .link{min-height:36px;padding:2px 0}
+/* About diagrams: one column of step boxes joined by a short line. Teal tag = AI, script or source; gold box = Owen. */
+.flowd{list-style:none;padding:0;margin:14px 0 12px}
+.flowd li{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:20px}
+.flowd li:last-child{margin-bottom:0}
+.flowd li:not(:last-child)::after{content:"";position:absolute;left:26px;bottom:-19.5px;width:2px;height:18px;background:var(--mute)}
+.flowd b{display:block;padding-right:4px}.flowd span{display:block;font-size:15px;color:var(--mute)}
+.flowd .who{float:right;margin:0 0 4px 8px;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:99px;background:var(--tealbg);color:var(--teal2)}
+.flowd li.me{background:var(--you);border-color:var(--youedge)}.flowd li.me .who{background:var(--youedge);color:var(--suntext)}
+.flowcap{font-size:14px;color:var(--mute);margin:0 0 12px}
+.aboutnote{border:1.5px dashed var(--mute);border-radius:12px;padding:10px 12px;margin:0 0 12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1042,13 +1055,23 @@ function chMockBonus(){
     if (n && r.added) { n.textContent = `+${r.added} weekly challenge points for finishing a mock this week.`; n.hidden = false; } }).catch(() => {});
 }
 
-// ---- About page (text lives in about.js).
+// ---- About page (text lives in about.js). A section can add a step diagram (flow) and more text after it (after).
 const ABOUT = (window.NCLEX_ABOUT || []).filter(x => x && String(x.text || '').trim());
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const aboutParas = t => String(t || '').trim().split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p.trim())}</p>`).join('');
+const aboutFlow = x => !Array.isArray(x.flow) || !x.flow.length ? '' :
+  (x.flowTitle ? `<p class="flowcap"><b>${esc(x.flowTitle)}</b></p>` : '')
+  + `<ol class="flowd">${x.flow.map(f => `<li${/^(me|owen)$/i.test(f.who || '') ? ' class="me"' : ''}>${f.who ? `<em class="who">${esc(f.who)}</em>` : ''}<b>${esc(f.title || '')}</b>${f.text ? `<span>${esc(f.text)}</span>` : ''}</li>`).join('')}</ol>`
+  + (x.flowNote ? `<p class="aboutnote">${esc(x.flowNote)}</p>` : '')
+  + `<p class="flowcap">Teal tag: AI, a script or a source. Gold box: me.</p>`;
 function about(){
   stopTick(); run = null; header('About', $('#appname').textContent); window.scrollTo(0,0);
-  app.innerHTML = `<section class="sheet about">${ABOUT.map(x => `<h2>${esc(x.heading)}</h2>${String(x.text).trim().split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('')}`).join('')}
-    <div class="row"><button class="btn ghost" id="home">Home</button></div></section>`;
+  const toc = ABOUT.length > 3 ? `<nav class="toc" aria-label="On this page">${ABOUT.map((x, i) => `<button class="link" data-go="${i}">${esc(x.heading)}</button>`).join('')}</nav>` : '';
+  app.innerHTML = `<section class="sheet about">${toc}${ABOUT.map((x, i) => `<h2 id="ab${i}" tabindex="-1">${esc(x.heading)}</h2>${aboutParas(x.text)}${aboutFlow(x)}${aboutParas(x.after)}`).join('')}
+    <div class="row"><button class="btn ghost" id="abtop">Back to top</button><button class="btn ghost" id="home">Home</button></div></section>`;
   $('#home').onclick = home;
+  $('#abtop').onclick = () => window.scrollTo({top: 0, behavior: smooth()});
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const h = $('#ab' + b.dataset.go); h.scrollIntoView({behavior: smooth()}); h.focus({preventScroll: true}); });
 }
 if (ABOUT.length) { const b = $('#aboutbtn'); b.hidden = false; b.onclick = about; }
 
