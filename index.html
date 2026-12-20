@@ -78,6 +78,9 @@ h2{font-size:20px;line-height:1.2;margin:0 0 10px}
 .setrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal);margin:0}
 /* Mock and challenge rows. */
 .acts{display:grid;gap:10px;margin-top:12px}
+#chtop{margin:0 0 14px}
+.note1{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:14px;color:var(--mute)}
+.note1 p{margin:0}.note1 b{color:var(--ink)}.note1 .row{gap:16px;margin-top:4px}.note1 .linkbtn{min-height:40px;padding:0;font-size:15px}
 .act{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;background:var(--sheet);border:1.5px solid var(--line);border-radius:16px;padding:14px}
 .act .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;grid-row:span 2}
 .act b{font-size:17px;display:block;line-height:1.25}
@@ -353,7 +356,7 @@ function countUp(){
 const markOf = x => x.ok ? 'ok' : x.sc.partial ? 'pt' : 'bad';
 
 // ---- Anonymous answer log (see supabase/README.md). Off when config.js is blank or the player turns it off.
-const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.8';
+const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.9';
 const logReady = () => !!(LOG.url && LOG.key);
 const logOn = () => logReady() && S.share !== false;
 function deviceId(){
@@ -427,12 +430,15 @@ function home(){
     <div class="row"><button class="btn sun" id="qgo">Start</button>${missed ? `<button class="linkbtn" id="miss">Retry ${missed} missed</button>` : ''}</div></section>
    <div class="setrow"><label>Questions <select id="cnt">${[5,10,20,50].map(n => `<option ${S.count==n?'selected':''}>${n}</option>`).join('')}</select></label>
     <label><input type="checkbox" id="inst" ${S.instant?'checked':''}>Show answers as I go</label></div>`;
-  const notice = logOn() && !S.noticed ? `<section class="sheet" id="notice"><h2>New: help improve the questions</h2><p style="margin:0">The app now shares your answers anonymously (no name or email) so we can find questions that are too hard, too easy, or keyed wrong. You can turn this off any time under <b>Your data</b> below.</p><div class="row"><button class="btn pri" id="nok">OK</button><button class="btn ghost" id="noff">Turn it off</button></div></section>` : '';
+  // One-line sharing notice (on by default, easy off) so Start stays on a phone's first screen.
+  const notice = logOn() && !S.noticed ? `<section class="note1" id="notice" aria-label="Answer sharing"><p>Your answers are shared anonymously (no name or email) to find questions that need fixing. Change it any time under <b>Your data</b>.</p><div class="row"><button class="linkbtn" id="nok">OK</button><button class="linkbtn" id="noff">Turn off</button></div></section>` : '';
   // Categories: answered ones weakest first, then the ones not started.
   const order = Object.keys(CATS).filter(cnt).sort((a,b) => { const x = cats[a], y = cats[b];
     if (!x || !y) return (!x) - (!y); return x.r/x.n - y.r/y.n; });
-  app.innerHTML = `${notice}${goHTML}
-  <div class="acts">${mockSheet()}${CASE.sheet()}${challengeSheet()}</div>
+  // A player who joined the class sees the challenge first; it drops back down when no week is coming (bindChallengeSheet).
+  const chTop = !!S.ch;
+  app.innerHTML = `${notice}${chTop ? `<div class="acts" id="chtop">${challengeSheet()}</div>` : ''}${goHTML}
+  <div class="acts" id="acts">${mockSheet()}${CASE.sheet()}${chTop ? '' : challengeSheet()}</div>
   <details class="custom" id="custom" ${openPick.custom?'open':''}><summary>Or pick categories and topics yourself</summary><div class="body">
    <p class="empty" style="margin:0;font-size:15px">Leave everything off for a random mix. Uses the question count above.</p>
    <details class="pick" data-pick="cn" ${openPick.cn?'open':''}><summary>Categories <span class="n" id="n-cn"></span></summary><div class="body">
@@ -831,11 +837,12 @@ function challengeSheet(){
 }
 function bindChallengeSheet(){
   if (!$('#chhome')) return;
-  if (!S.ch) { $('#chjoin').onclick = chJoin; $('#chback').onclick = chRestore; return; }
+  if (!S.ch) { $('#chjoin').onclick = () => chJoin(); $('#chback').onclick = chRestore; return; }
   chCall('challenge_week', {p_code: S.ch.code}).then(w => {
     const line = $('#chline'), btns = $('#chbtns'); if (!line) return;
     if (w.error === 'bad_code') { chForget(); return home(); }
-    if (w.none) { line.innerHTML = `No challenge this week.${w.next ? ` The next one starts Monday, ${esc(chDate(w.next))}.` : ''}<br>${esc(S.ch.nick)} · ${esc(S.ch.cls)}`;
+    if (w.none) { if (!w.next && $('#chtop')) { $('#acts').append($('#chhome')); $('#chtop').remove(); }
+      line.innerHTML = `No challenge this week.${w.next ? ` The next one starts Monday, ${esc(chDate(w.next))}.` : ''}<br>${esc(S.ch.nick)} · ${esc(S.ch.cls)}`;
       btns.innerHTML = '<button class="btn ghost" id="chb">Leaderboard</button>'; $('#chb').onclick = () => chBoard('season'); return; }
     const qs = chQs(w), done = (w.answers || []).length, pre = w.season === 'preseason';
     line.innerHTML = `<b style="display:inline;font-size:inherit">${esc(w.label)}</b>: ${done} of ${qs.length} done · ${chPts(w)} points<br>${esc(S.ch.nick)} · ${esc(S.ch.cls)} · ends ${esc(chSunday(w.week_start))}`
@@ -846,16 +853,27 @@ function bindChallengeSheet(){
   }).catch(() => { const l = $('#chline'); if (l) l.textContent = `${S.ch.nick} · ${S.ch.cls} · couldn't reach the server. Reload to try again.`; });
 }
 
-function chJoin(){
+// A ?join=CODE link opens the Join screen with the code filled in. The param is removed so a reload goes home.
+// Already joined: stay on home, where the challenge card is at the top.
+function joinLink(){
+  const u = new URL(location.href), code = u.searchParams.get('join'); if (code === null) return;
+  u.searchParams.delete('join'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+  if (chReady() && !S.ch) chJoin(code);
+}
+// code: from a ?join=CODE link in the class chat. Fills the code in and explains the site to a first-time visitor.
+function chJoin(code){
   stopTick(); run = null; header('Weekly class challenge', 'Join your class'); window.scrollTo(0,0);
+  code = typeof code === 'string' ? code.trim().slice(0, 20) : '';
   app.innerHTML = `<section class="sheet"><h2>Join your class</h2>
-    <label for="chc" class="grp" style="display:block">Class code</label><input id="chc" class="field" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">
+    ${code ? `<p style="font-size:15px;margin:0 0 10px">Shift Ready is free NCLEX practice. Each week your class gets the same 20 questions. Harder ones are worth more. Just for fun, not graded. Pick a nickname to join.</p>` : ''}
+    <label for="chc" class="grp" style="display:block">Class code</label><input id="chc" class="field" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" value="${esc(code)}">
     <label for="chn" class="grp" style="display:block">Nickname (shown on the leaderboard)</label><input id="chn" class="field" autocomplete="nickname" maxlength="20" placeholder="2 to 20 letters or numbers">
     <p class="empty" style="font-size:15px;margin:8px 0 0">Everyone in your class can see your nickname and points. Pick a name you're happy for classmates to see. It doesn't have to be your real name.</p>
     <details><summary>What is stored, and who sees it</summary><p style="font-size:15px">Your nickname, your class, and your challenge answers and points. No email, no account. Classmates see only nicknames and points on the board. The app's maintainer can see the stored data. You can leave the class and delete your scores at any time from the leaderboard. This is separate from the anonymous answer sharing under "Your data".</p></details>
     <p id="chmsg" class="empty" style="font-size:15px;color:var(--coral)"></p>
     <div class="row"><button class="btn pri" id="chgo">Join</button><button class="btn ghost" id="chx">Back</button></div></section>`;
   $('#chx').onclick = home;
+  if (code) $('#chn').focus({preventScroll: true});
   $('#chgo').onclick = () => {
     const b = $('#chgo'), m = $('#chmsg'); b.disabled = true; m.textContent = '';
     chCall('challenge_join', {p_class: $('#chc').value, p_nick: $('#chn').value})
@@ -882,6 +900,7 @@ function chRestore(){
     <p id="chmsg" class="empty" style="font-size:15px;color:var(--coral)"></p>
     <div class="row"><button class="btn pri" id="chgo">Continue</button><button class="btn ghost" id="chx">Back</button></div></section>`;
   $('#chx').onclick = home;
+  if (code) $('#chn').focus({preventScroll: true});
   $('#chgo').onclick = () => {
     const b = $('#chgo'), m = $('#chmsg'), code = $('#chr').value.trim().toLowerCase().replace(/[\s_]+/g, '-'); b.disabled = true; m.textContent = '';
     chCall('challenge_me', {p_code: code})
@@ -1039,7 +1058,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-fb]')) fee
 // Next Gen case studies (case.js). A missing or broken cases.json just means no case card.
 const CASE = window.NCLEXCases({ $, esc, header, app, save, home: () => home(), score: (q, p) => window.NCLEXScore.score(q, p), report: q => report(q), S: () => S });
 const casesLoaded = fetch('cases.json').then(r => r.ok ? r.json() : []).catch(() => []).then(c => CASE.setCases(c));
-fetch('questions.json').then(r => r.json()).then(qs => { ALL = Array.isArray(qs) ? qs : []; return casesLoaded; }).then(() => { home(); flushLog(); })
+fetch('questions.json').then(r => r.json()).then(qs => { ALL = Array.isArray(qs) ? qs : []; return casesLoaded; }).then(() => { home(); flushLog(); joinLink(); })
  .catch(() => { header('NCLEX Practice', 'The questions could not be loaded. Reload to try again.'); });
 
 }
