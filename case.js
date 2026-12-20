@@ -53,16 +53,25 @@
 
     function setCases(list) { CASES = Array.isArray(list) ? list : []; }
 
+    // Home: all cases sit in one collapsible group so the cards below them (the class challenge) stay in view.
+    // Closed by default; opens by itself while a case is half done, and remembers a tap until reload.
+    let grpOpen = null;
     function sheet() {
       const L = shown(); if (!L.length) return '';
       const ICO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></svg>';
-      return L.map(c => { const s = st(c.id), done = s && s.done, n = s ? s.picks.length : 0;
+      const busy = L.some(c => { const s = st(c.id); return s && !s.done && s.picks.length; });
+      const doneN = L.filter(c => (st(c.id) || {}).done).length;
+      const open = grpOpen === null ? busy : grpOpen;
+      const rows = L.map(c => { const s = st(c.id), done = s && s.done, n = s ? s.picks.length : 0;
         const line = done ? `Done: ${s.pct}% · review the rationales any time` : n ? `${n} of 6 answered` : `One client, 6 questions, the chart updates as you go`;
-        return `<section class="act"><span class="ico vio">${ICO}</span><b>Case study: ${esc(c.title)}${c.status !== 'live' ? ' (draft preview)' : ''}</b>
+        return `<div class="case1"><b>${esc(c.title)}${c.status !== 'live' ? ' (draft preview)' : ''}</b>
         <span class="al">${esc(line)}</span>
-        <div class="row"><button class="btn" data-case="${esc(c.id)}">${done ? 'Review' : n ? 'Continue' : 'Start case'}</button>${done ? `<button class="link" data-case-redo="${esc(c.id)}">Start over</button>` : ''}</div></section>`; }).join('');
+        <div class="row"><button class="btn" data-case="${esc(c.id)}">${done ? 'Review' : n ? 'Continue' : 'Start case'}</button>${done ? `<button class="link" data-case-redo="${esc(c.id)}">Start over</button>` : ''}</div></div>`; }).join('');
+      return `<details class="act casegrp" id="casegrp" ${open ? 'open' : ''}><summary><span class="ico vio">${ICO}</span><b>Case studies</b>
+        <span class="al">${L.length} Next Gen cases${doneN ? `, ${doneN} done` : ''}. Tap to see them.</span></summary>${rows}</details>`;
     }
     function bind() {
+      const g = app.querySelector('#casegrp'); if (g) g.ontoggle = () => { grpOpen = g.open; };
       app.querySelectorAll('[data-case]').forEach(b => b.onclick = () => open(b.dataset.case));
       app.querySelectorAll('[data-case-redo]').forEach(b => b.onclick = () => { delete S().cases[b.dataset.caseRedo]; save(); open(b.dataset.caseRedo); });
     }

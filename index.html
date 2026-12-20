@@ -87,6 +87,14 @@ h2{font-size:20px;line-height:1.2;margin:0 0 10px}
 .act .al{font-size:14px;color:var(--mute);display:block}
 .act .row{grid-column:2;margin-top:6px;gap:8px}
 .act .btn{min-height:44px;padding:8px 16px}
+details.casegrp{display:block;padding:0}
+.casegrp>summary{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;gap:4px 12px;padding:14px;list-style:none;cursor:pointer;border-radius:16px}
+.casegrp>summary::-webkit-details-marker{display:none}
+.casegrp>summary .ico{grid-row:span 2}.casegrp>summary b{color:var(--ink)}.casegrp>summary .al{grid-column:2;font-weight:400}
+.casegrp>summary::after{content:"";grid-column:3;grid-row:1 / span 2;align-self:center;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-top:-4px}
+.casegrp[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.case1{border-top:1.5px solid var(--line);padding:12px 14px 14px 66px}
+.case1 b{font-size:16px}.case1 .row{margin-top:6px;gap:8px}
 .ico.red{background:light-dark(#ffe7e0,#3f1f17)}.ico.red svg{stroke:light-dark(#b33d1c,#ff9b7d)}
 .ico.vio{background:light-dark(#ebe7ff,#2a2450)}.ico.vio svg{stroke:light-dark(#4b3aa8,#b5a8ff)}
 .ico.gold{background:light-dark(#fff1c2,#3a3112)}.ico.gold svg{stroke:light-dark(#8a5a00,#ffd166)}
@@ -357,7 +365,7 @@ function countUp(){
 const markOf = x => x.ok ? 'ok' : x.sc.partial ? 'pt' : 'bad';
 
 // ---- Anonymous answer log (see supabase/README.md). Off when config.js is blank or the player turns it off.
-const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.9';
+const LOG = window.NCLEX_LOG || {}, APP_VERSION = '2026.12.10';
 const logReady = () => !!(LOG.url && LOG.key);
 const logOn = () => logReady() && S.share !== false;
 function deviceId(){
@@ -439,7 +447,7 @@ function home(){
   // A player who joined the class sees the challenge first; it drops back down when no week is coming (bindChallengeSheet).
   const chTop = !!S.ch;
   app.innerHTML = `${notice}${chTop ? `<div class="acts" id="chtop">${challengeSheet()}</div>` : ''}${goHTML}
-  <div class="acts" id="acts">${mockSheet()}${CASE.sheet()}${chTop ? '' : challengeSheet()}</div>
+  <div class="acts" id="acts">${chTop ? '' : challengeSheet()}${mockSheet()}${CASE.sheet()}</div>
   <details class="custom" id="custom" ${openPick.custom?'open':''}><summary>Or pick categories and topics yourself</summary><div class="body">
    <p class="empty" style="margin:0;font-size:15px">Leave everything off for a random mix. Uses the question count above.</p>
    <details class="pick" data-pick="cn" ${openPick.cn?'open':''}><summary>Categories <span class="n" id="n-cn"></span></summary><div class="body">
@@ -842,7 +850,7 @@ function bindChallengeSheet(){
   chCall('challenge_week', {p_code: S.ch.code}).then(w => {
     const line = $('#chline'), btns = $('#chbtns'); if (!line) return;
     if (w.error === 'bad_code') { chForget(); return home(); }
-    if (w.none) { if (!w.next && $('#chtop')) { $('#acts').append($('#chhome')); $('#chtop').remove(); }
+    if (w.none) { if (!w.next && $('#chtop')) { $('#acts').prepend($('#chhome')); $('#chtop').remove(); }
       line.innerHTML = `No challenge this week.${w.next ? ` The next one starts Monday, ${esc(chDate(w.next))}.` : ''}<br>${esc(S.ch.nick)} · ${esc(S.ch.cls)}`;
       btns.innerHTML = '<button class="btn ghost" id="chb">Leaderboard</button>'; $('#chb').onclick = () => chBoard('season'); return; }
     const qs = chQs(w), done = (w.answers || []).length, pre = w.season === 'preseason';
