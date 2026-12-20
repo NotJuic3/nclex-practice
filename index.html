@@ -89,6 +89,7 @@ h2{font-size:20px;line-height:1.2;margin:0 0 10px}
 .act .btn{min-height:44px;padding:8px 16px}
 .ico.red{background:light-dark(#ffe7e0,#3f1f17)}.ico.red svg{stroke:light-dark(#b33d1c,#ff9b7d)}
 .ico.vio{background:light-dark(#ebe7ff,#2a2450)}.ico.vio svg{stroke:light-dark(#4b3aa8,#b5a8ff)}
+.ico.gold{background:light-dark(#fff1c2,#3a3112)}.ico.gold svg{stroke:light-dark(#8a5a00,#ffd166)}
 /* "Or pick categories and topics yourself" */
 .custom{margin-top:12px;border:1.5px dashed var(--edge);border-radius:16px;background:transparent}
 .custom>summary{padding:6px 16px;min-height:52px;justify-content:space-between;color:var(--teal2);list-style:none}
@@ -830,10 +831,10 @@ function chForget(){ S.ch = null; save(); }
 
 function challengeSheet(){
   if (!chReady()) return '';
-  if (!S.ch) return `<section class="act" id="chhome"><span class="ico vio">${ICON.cup}</span><b>Weekly class challenge</b>
+  if (!S.ch) return `<section class="act" id="chhome"><span class="ico gold">${ICON.cup}</span><b>Weekly class challenge</b>
     <span class="al">Your whole class gets the same 20 questions each week. Harder ones are worth more. Just for fun, not graded.</span>
     <div class="row"><button class="btn" id="chjoin">Join with a class code</button><button class="link" id="chback">I've played before</button></div></section>`;
-  return `<section class="act" id="chhome"><span class="ico vio">${ICON.cup}</span><b>Weekly class challenge</b><span class="al" id="chline">${esc(S.ch.nick)} · ${esc(S.ch.cls)} · loading this week…</span><div class="row" id="chbtns"></div></section>`;
+  return `<section class="act" id="chhome"><span class="ico gold">${ICON.cup}</span><b>Weekly class challenge</b><span class="al" id="chline">${esc(S.ch.nick)} · ${esc(S.ch.cls)} · loading this week…</span><div class="row" id="chbtns"></div></section>`;
 }
 function bindChallengeSheet(){
   if (!$('#chhome')) return;
