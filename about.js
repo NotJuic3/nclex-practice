@@ -13,19 +13,18 @@
 window.NCLEX_ABOUT = [
   {heading: "Who I am", text: `Hello! I'm Owen Jones and I'm the creator of this app. I'm a fourth year nursing student at the University of Cincinnati. I hope to start working in pediatrics after I graduate. Currently I work as an EMT on a Mobile ICU. I'm passionate about medicine and love learning and teaching others. And that's part of the reason I started this project.`},
   {heading: "Why I built this", text: `Before I found my passion for medicine, I firmly believed I was going to be a software engineer. This caused me to have a unique perspective (from both a tech and a medical point of view) on AI as it became such a dynamic and pivotal phenomenon in our society. And while that can be scary, I found myself more fascinated than afraid. I want to be able to use and teach people how to use this tool to help people rather than shun it. I wanted to not only further my knowledge of how to work with AI safely, efficiently, and effectively, but I also wanted to share with my peers what an amazing tool it could be when used properly. I think AI can transform medicine beyond education, and I made this app to teach people in just a small way what it can help create (like this app!).`},
-  // DRAFT (Claude, 2026-12-20). Owen to rewrite in his own words.
   {heading: "What makes this different", text: `It's free, and it always will be. There's no paid version and no sign-up.
 
-It's made by a classmate, for our class. I'm studying for the same NCLEX you are. The weekly class challenge means we can study together, and compete a little.
+It's made by a student, for students. I'm studying for the same NCLEX you are. The weekly class challenge means we can study together, and compete a little.
 
-It fits in the gaps. It works on your phone with no login, so you can answer a few questions on a break at clinicals.
+It fits in the gaps. It works on your phone with no login, so you can answer a few questions on a break at clinicals, taking the bus, or before bed.
 
-You can check every answer. After you answer, tap "Sources" to see where each fact came from: free OpenStax nursing textbooks, FDA drug labels, and the official NCLEX test plan. You don't have to take my word for it.
+You can check every answer agaist verifed sources. After you answer, tap "Sources" to see where each fact came from: free OpenStax nursing textbooks, FDA drug labels, and the official NCLEX test plan. You don't have to take my word for it.
 
-And I'm open about how it's made. AI helps me write the questions. The next two sections show exactly how, including the mistakes we caught and fixed.`},
+And I'm open about how it's made, specifically my role vs AI's. The next two sections show exactly how, including the mistakes we caught and fixed.`},
 
   // Claude updated this section (2026-12-20) to match how questions are made now, and added the diagram. Owen to approve or reword.
-  {heading: "How the questions get made", text: `Every question starts with AI, but none go live without passing a lot of checks first. Every fact in a question has to be cited back to a free, open source, and every draft is graded against a 12-point checklist I wrote. It checks that there is one clearly best answer, that every wrong answer is a mistake a real student might make, that the right answer is something an RN can actually do, and that the wording is original rather than copied from a textbook.`,
+  {heading: "How the questions get made", text: `Every question starts with AI, but none go live without passing a series of checks first. Every fact in a question has to be cited back to a free, open source, and every draft is graded against a 12-point checklist I wrote. It checks that there is one clearly best answer, that every wrong answer is a mistake a real student might make, that the right answer is something an RN can actually do, and that the wording is original rather than copied from a textbook.`,
     flowTitle: "How a new question is made",
     flow: [
       {who: "Sources", title: "Free, open sources", text: "OpenStax nursing textbooks, FDA drug labels, and the NCSBN's 2026 NCLEX test plan."},
@@ -44,11 +43,11 @@ The questions live today were made a little differently. They were drafted with 
 Case studies get even more of my time. I write the patient's story, and I approve the chart (vitals, labs, orders) before any question is written. After the reviewers finish, I take the whole case blind, like you would.`},
 
   // DRAFT (Claude, 2026-12-20). Owen to approve or reword.
-  {heading: "Found a mistake?", text: `Questions can still be wrong. If one looks off, tap "Report this question." It goes to a short anonymous form, and I read every report.
+  {heading: "Found a mistake?", text: `I make mistakes all the time, and I try to be transparent about all of them! So, questions can still be wrong. If one looks off, tap "Report this question." It goes to a short anonymous form, and I read every report.
 
 If you're right, I fix the question or pull it from the bank. A fix goes through the same checks as a new question, so a correction doesn't sneak in a new mistake.
 
-If you leave answer sharing on, your anonymous answers also show me which questions are too easy, too hard, or might have the wrong answer key. You can turn it off any time.`},
+If you leave answer sharing on, your anonymous answers also show me which questions are too easy, too hard, or might have the wrong answer key. You can turn it off any time. (But it helps me a ton if you don't)`},
 
   // DRAFT (Claude, 2026-12-20). Owen to rewrite: these are his habits and his lesson.
   {heading: "How to use AI well (what I learned)", text: `A lot of people worry that AI makes students lazy or teaches wrong information. Both can happen. Here are the habits that made this project work, and they work for studying too.
