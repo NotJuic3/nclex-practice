@@ -1,10 +1,13 @@
 # Supabase pauses free projects after about a week with little activity.
-# This pings the database once a day so the answer log stays awake (for example over winter break).
+# Its docs say "a few" database requests a day are usually enough, so this runs six times a day.
+# (One ping a day was not enough: it still drew a pause warning, even though every ping worked.)
+# Each run makes two calls: ping(), and a challenge lookup that reads a real table. The lookup uses a
+# made-up recovery code that can't match a player, so it changes nothing.
 # It reads the URL and publishable key from config.js and does nothing while those are blank.
 name: Keep database awake
 on:
   schedule:
-    - cron: "17 11 * * *"   # once a day
+    - cron: "17 */4 * * *"   # every 4 hours
   workflow_dispatch:         # lets you run it by hand from the Actions tab
 jobs:
   ping:
@@ -19,6 +22,10 @@ jobs:
           if (!url || !key) { console.log("config.js is blank: nothing to ping"); process.exit(0); }
           const h = { apikey: key, "Content-Type": "application/json" };
           if (key.startsWith("eyJ")) h.Authorization = "Bearer " + key;
-          fetch(url.replace(/\/+$/, "") + "/rest/v1/rpc/ping", { method: "POST", headers: h, body: "{}" })
-            .then(r => { console.log("Supabase answered", r.status); if (!r.ok) process.exit(1); })
-            .catch(e => { console.log(e.message); process.exit(1); });'
+          const call = (fn, body) => fetch(url.replace(/\/+$/, "") + "/rest/v1/rpc/" + fn, { method: "POST", headers: h, body: JSON.stringify(body) })
+            .then(r => { console.log(fn + ": Supabase answered", r.status); return r.ok; })
+            .catch(e => { console.log(fn + ":", e.message); return false; });
+          (async () => {
+            const ok = [await call("ping", {}), await call("challenge_week", { p_code: "keep-awake" })];
+            if (ok.includes(false)) process.exit(1);
+          })();'
