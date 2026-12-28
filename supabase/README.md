@@ -28,7 +28,7 @@ The publishable key is designed to be public. The **secret** key must never go i
 | `setup.sql` | Creates the table and the access rules. Run once in the SQL Editor. Safe to re-run. |
 | `analysis.sql` | Per-question difficulty report (read-only). Run whenever you want numbers. |
 | `../config.js` | Project URL and publishable key the app uses. Blank = logging off. |
-| `../.github/workflows/keep-awake.yml` | Daily ping so the free project doesn't pause. |
+| `../.github/workflows/keep-awake.yml` | Pings the database every 4 hours so the free project doesn't pause. |
 
 ## Reading the report
 
