@@ -1504,7 +1504,7 @@
       },
       {
         "key": "B",
-        "text": "\"My baby will ride in the seat facing toward the rear of the car.\""
+        "text": "\"My baby will ride in a car seat that faces the rear of the car.\""
       },
       {
         "key": "C",
@@ -1512,7 +1512,7 @@
       },
       {
         "key": "D",
-        "text": "\"When I pull hard on the seat after putting it in, an inch of movement is the most I should see.\""
+        "text": "\"When I pull hard on the car seat after putting it in, an inch of movement is the most I should see.\""
       }
     ],
     "answer": [
@@ -2865,7 +2865,7 @@
     "status": "live",
     "approved": "2026-12-01",
     "type": "mc",
-    "stem": "A 2-year-old is brought to the emergency department after what the parent describes as a fall from a couch. During the assessment, the nurse finds several bruises of different colors on the child's back and abdomen. Each time the parent is asked about the fall, the details change. The nurse suspects physical abuse. Which action best meets the nurse's responsibility?",
+    "stem": "A 2-year-old is brought to the emergency department after what the parent describes as a fall from a couch. During the assessment, the nurse finds several bruises on the child's back and abdomen. Each time the parent is asked about the fall, the details change. The nurse suspects physical abuse. Which action best meets the nurse's responsibility?",
     "options": [
       {
         "key": "A",
@@ -2888,10 +2888,10 @@
       "B"
     ],
     "rationales": {
-      "A": "Bruises in a walking toddler are easy to explain away, but the pattern here is not that of an ordinary fall. That easy explanation is how abusive bruising gets missed; here, bruises on the trunk of a child under 4, bruises of differing ages, and a story that keeps shifting are all warning signs that call for action, not reassurance.",
+      "A": "Bruises in a walking toddler are easy to explain away, but the pattern here is not that of an ordinary fall. That easy explanation is how abusive bruising gets missed; here, bruises on the trunk of a child under 4 and a story that keeps shifting are both warning signs that call for action, not reassurance.",
       "B": "As a mandated reporter, the nurse has a legal duty to act on suspicion; proof is not required before a report is made. The findings go in the record in neutral, factual terms, and the concern goes to the agency the state designates, commonly child protective services, following agency policy. Framework: Safety (protecting a child who cannot protect themself).",
       "C": "Waiting for proof can seem fair to the family, but the duty to report does not depend on confirmation. The duty is triggered by reasonable suspicion, and a nurse who waits and fails to report can be held liable. Investigation is the agency's job, not a precondition for reporting.",
-      "D": "Naming who caused the bruises can seem to make the report stronger, yet it moves the chart away from what was actually observed. The nurse documents what was seen and said (location and color of bruises, the parent's changing accounts) without assigning blame; findings should be charted in a nonjudgmental way, and an accusation in the chart is an interpretation, not an observation."
+      "D": "Naming who caused the bruises can seem to make the report stronger, yet it moves the chart away from what was actually observed. The nurse documents what was seen and said (location and appearance of bruises, the parent's changing accounts) without assigning blame; findings should be charted in a nonjudgmental way, and an accusation in the chart is an interpretation, not an observation."
     },
     "note": "",
     "framework": "Safety",
@@ -2911,10 +2911,6 @@
       {
         "fact": "Bruising is easy to miss because walking children fall often (basis for rejecting A)",
         "cite": "Population Health for Nurses 28.5 Family Violence"
-      },
-      {
-        "fact": "Injuries in various stages of healing (bruises of different colors) are a hallmark of abuse",
-        "cite": "Fundamentals of Nursing 39.3 Health Risks for Each Stage (QSEN: How to File a Report to Child Protective Services)"
       },
       {
         "fact": "Nurses are mandated reporters required by law to report suspected or known abuse; failure to report carries penalties",
@@ -5395,7 +5391,7 @@
       },
       {
         "key": "D",
-        "text": "Grips the outer surface of the second glove with the still-bare hand."
+        "text": "Steadies the second glove by holding its fingertips with the hand that is still bare."
       }
     ],
     "answer": [
@@ -5405,7 +5401,7 @@
       "A": "It can seem that bare skin must never touch a sterile glove, but there is one spot where it may. For the first glove, the folded cuff is the one place the ungloved hand is allowed to hold, because that surface ends up against the wrist.",
       "B": "The raised thumb can look awkward or careless, but it is a deliberate part of the technique. As the second glove is pulled over the still-bare hand and wrist, a thumb left pointing inward could graze that skin; angling it away is how the student protects the first glove.",
       "C": "It can seem that a gloved hand should stay away from the second glove, but the rule is about what touches what. Sliding gloved fingers under its cuff is correct: sterile touches sterile, and the bare hand never meets the glove's outside.",
-      "D": "This is the break. The moment the bare hand grips the glove's outer surface, that surface is contaminated. The nurse stops the student and has a new sterile pair put on before the catheter goes in. Framework: Safety (infection prevention)."
+      "D": "This is the break. The fingertips are part of the glove's sterile outside, so the moment the bare hand holds them, the glove is contaminated. The nurse stops the student and has a new sterile pair put on before the catheter goes in. Framework: Safety (infection prevention)."
     },
     "note": "",
     "framework": "Safety",
@@ -9966,7 +9962,7 @@
       },
       {
         "key": "C",
-        "text": "Coach a client 1 day after abdominal surgery, vital signs steady overnight, through hourly incentive spirometer use; report volumes"
+        "text": "Remind a client 1 day after abdominal surgery, vital signs steady overnight, to do the hourly incentive spirometer breaths the RN taught; report volumes"
       },
       {
         "key": "D",
@@ -9985,7 +9981,7 @@
     "rationales": {
       "A": "The RN has already assessed and redressed the wound, so nothing about this bath calls for nursing judgment; its only purpose is to get the client clean. Because the client is stable, the AP can take it on.",
       "B": "New slurred speech raises concern for a stroke, and a stroke can badly impair swallowing. Until the 1000 screen shows the client can swallow safely, nothing is given by mouth, because food could be aspirated. No one can take on this feeding yet.",
-      "C": "Coaching the hourly spirometer breaths is a routine task an AP can do for a client whose vital signs held steady overnight. The volumes the AP reports go to the RN, who stays responsible for judging the client's progress.",
+      "C": "The RN has already done the teaching, so what is left is a routine reminder, which an AP can give to a client whose vital signs held steady overnight. If the client seemed unsure how to use the device, the RN would reteach, because teaching stays with the RN. The volumes the AP reports go to the RN, who judges the client's progress.",
       "D": "Shakiness and sweating in a client with type 1 diabetes can mean low blood glucose. A client who had new symptoms 10 minutes ago is not stable, so the RN sees the client in person before handing off any care. Walking the client now could also lead to a fall.",
       "E": "Weighing is a routine task that may be delegated, and this client's condition has been unchanged, so the result is expected to be predictable. The RN interprets the weight."
     },
@@ -10009,6 +10005,10 @@
       {
         "fact": "A stable client's bath may be delegated when meant for cleanliness, not assessment",
         "cite": "Fundamentals of Nursing 25.3 The Nurse's Role in Hygiene, Delegation Considerations"
+      },
+      {
+        "fact": "Clients need the nurse and/or respiratory therapist to teach incentive spirometer use and check it by demonstration (teaching comes before the delegated task)",
+        "cite": "Fundamentals of Nursing 19.1 Respiratory System, Incentive Spirometer Patient Education"
       },
       {
         "fact": "Assessment requires clinical judgment and cannot be delegated",
